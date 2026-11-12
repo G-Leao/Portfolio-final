@@ -1,4 +1,4 @@
-Gustavo Leão — Portfolio
+Gustavo Leão — Portfolio Oficial
 
 <p align="center">
   <strong>Software Engineering Student • Front-end Developer</strong>
@@ -11,7 +11,7 @@ Gustavo Leão — Portfolio
 </p>
 
 
-👨‍💻 About Me
+About Me
 
 I'm a Software Engineering student and Front-end Developer from Brazil, passionate about building modern web applications and continuously improving my technical skills.
 
