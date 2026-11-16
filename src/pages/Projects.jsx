@@ -19,7 +19,8 @@ import Ar from "../assets/img/aresportes.png";
 import Cadastro from "../assets/img/cadastro.png";
 import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
-import PubliBus from "../assets/img/publibus.png"; 
+import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
+import PubliBus from "../assets/img/publibus.png";
 
 const PROJECTS = [
   {
@@ -45,7 +46,16 @@ const PROJECTS = [
   },
   {
     id: "publibus",
-    tech: ["React", "JavaScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Vercel", "Railway"],
+    tech: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Vercel",
+      "Railway",
+    ],
     image: PubliBus,
     github: "https://github.com/G-Leao/PUBLI-BUS",
     live: "https://publi-bus.vercel.app/",
@@ -152,10 +162,13 @@ function ProjectModal({ project, onClose }) {
           className="relative w-full max-w-3xl max-h-[85vh] overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#020617] shadow-[0_0_60px_rgba(34,211,238,0.12)]"
         >
           {/* Borda estática com gradiente — substitui o conic-gradient rotativo */}
-          <div className="absolute inset-0 rounded-2xl pointer-events-none"
+          <div
+            className="absolute inset-0 rounded-2xl pointer-events-none"
             style={{
-              background: "linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(168,85,247,0.1) 50%, transparent 100%)",
-              maskImage: "linear-gradient(white, white) content-box, linear-gradient(white, white)",
+              background:
+                "linear-gradient(135deg, rgba(34,211,238,0.15) 0%, rgba(168,85,247,0.1) 50%, transparent 100%)",
+              maskImage:
+                "linear-gradient(white, white) content-box, linear-gradient(white, white)",
               WebkitMaskComposite: "xor",
               maskComposite: "exclude",
               padding: "1px",
@@ -320,7 +333,10 @@ export default function Projects({ onNavigate }) {
   const wheelCooldown = useRef(null);
 
   const total = PROJECTS.length;
-  const project = { ...PROJECTS[index], ...getProjectItem(PROJECTS[index].id, t) };
+  const project = {
+    ...PROJECTS[index],
+    ...getProjectItem(PROJECTS[index].id, t),
+  };
 
   useEffect(() => {
     document.body.style.overflow = selectedProject ? "hidden" : "";
@@ -350,35 +366,45 @@ export default function Projects({ onNavigate }) {
     [total],
   );
 
-  const handleWheel = useCallback((e) => {
-    if (selectedProject) return;
-    e.preventDefault();
-    if (wheelCooldown.current) return;
+  const handleWheel = useCallback(
+    (e) => {
+      if (selectedProject) return;
+      e.preventDefault();
+      if (wheelCooldown.current) return;
 
-    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (Math.abs(delta) < 15) return;
+      const delta =
+        Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 15) return;
 
-    goTo(delta > 0 ? 1 : -1);
+      goTo(delta > 0 ? 1 : -1);
 
-    wheelCooldown.current = setTimeout(() => {
-      wheelCooldown.current = null;
-    }, 600);
-  }, [selectedProject, goTo]);
+      wheelCooldown.current = setTimeout(() => {
+        wheelCooldown.current = null;
+      }, 600);
+    },
+    [selectedProject, goTo],
+  );
 
-  const handleTouchStart = useCallback((e) => {
-    if (selectedProject) return;
-    touchStartX.current = e.touches[0].clientX;
-  }, [selectedProject]);
+  const handleTouchStart = useCallback(
+    (e) => {
+      if (selectedProject) return;
+      touchStartX.current = e.touches[0].clientX;
+    },
+    [selectedProject],
+  );
 
-  const handleTouchEnd = useCallback((e) => {
-    if (selectedProject) return;
-    if (touchStartX.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(deltaX) > 50) {
-      goTo(deltaX < 0 ? 1 : -1);
-    }
-    touchStartX.current = null;
-  }, [selectedProject, goTo]);
+  const handleTouchEnd = useCallback(
+    (e) => {
+      if (selectedProject) return;
+      if (touchStartX.current === null) return;
+      const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+      if (Math.abs(deltaX) > 50) {
+        goTo(deltaX < 0 ? 1 : -1);
+      }
+      touchStartX.current = null;
+    },
+    [selectedProject, goTo],
+  );
 
   return (
     <section
@@ -400,7 +426,9 @@ export default function Projects({ onNavigate }) {
             </div>
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[0.95]">
               {t("projects.title")}{" "}
-              <span className="text-gradient">{t("projects.titleHighlight")}</span>
+              <span className="text-gradient">
+                {t("projects.titleHighlight")}
+              </span>
             </h2>
           </div>
           <span className="font-mono text-cyan-400/60 text-sm hidden md:block">
@@ -560,6 +588,7 @@ export default function Projects({ onNavigate }) {
           onClose={() => setSelectedProject(null)}
         />
       )}
+      <ScrollHint />{/* TEMP-TEST */}
     </section>
   );
 }
