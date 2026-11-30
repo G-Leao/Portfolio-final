@@ -21,8 +21,64 @@ import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import PubliBus from "../assets/img/publibus.png";
-
+import Lumen from "../assets/img/lumen.png";
+import Mercurio from "../assets/img/mercurio.webp";
+import Finanly from "../assets/img/finanly.png";
+import Crm from "../assets/img/crm.png";
 const PROJECTS = [
+  {
+    id: "lumen",
+    tech: [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Canvas API",
+      "WebGL2",
+      "GLSL ES 3.00",
+      "LocalStorage",
+    ],
+    image: Lumen,
+    live: "https://lumen-lab-six.vercel.app/",
+  },
+  {
+    id: "mercurio",
+    tech: ["HTML", "CSS", "JavaScript", "WebGL", "GLSL", "Three.js"],
+    image: Mercurio,
+    github: "https://github.com/G-Leao/Mercurio-Interact",
+    live: "https://mercurio-interact.vercel.app/",
+  },
+  {
+    id: "finanly",
+    tech: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "CSS",
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    image: Finanly,
+    github: "https://github.com/G-Leao/Finanly",
+  },
+  {
+    id: "crm",
+    tech: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "CSS",
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    image: Crm,
+    github: "https://github.com/G-Leao/CRM-de-Vendas",
+  },
   {
     id: "portfolio",
     tech: ["React", "Vite", "CSS", "JavaScript"],
@@ -246,39 +302,57 @@ function ProjectModal({ project, onClose }) {
                 </ul>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <div className="flex items-center gap-2 mb-3 text-purple-300">
-                    <Wrench className="w-4 h-4" />
-                    <h4 className="font-mono text-xs tracking-[0.2em] uppercase">
-                      {t("projects.modal.challenge")}
-                    </h4>
-                  </div>
-                  <p className="text-slate-400 text-sm leading-relaxed">
-                    {project.challenges}
-                  </p>
-                </div>
+              {project.technicalDifferential && (
                 <div>
                   <div className="flex items-center gap-2 mb-3 text-purple-300">
                     <Target className="w-4 h-4" />
                     <h4 className="font-mono text-xs tracking-[0.2em] uppercase">
-                      {t("projects.modal.solution")}
+                      {t("projects.modal.differential")}
                     </h4>
                   </div>
                   <p className="text-slate-400 text-sm leading-relaxed">
-                    {project.solution}
+                    {project.technicalDifferential}
                   </p>
                 </div>
-              </div>
+              )}
 
-              <div>
-                <h4 className="font-mono text-xs tracking-[0.2em] uppercase text-cyan-300 mb-3">
-                  {t("projects.modal.objective")}
-                </h4>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {project.objective}
-                </p>
-              </div>
+              {project.challenges && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <div className="flex items-center gap-2 mb-3 text-purple-300">
+                      <Wrench className="w-4 h-4" />
+                      <h4 className="font-mono text-xs tracking-[0.2em] uppercase">
+                        {t("projects.modal.challenge")}
+                      </h4>
+                    </div>
+                    <p className="text-slate-400 text-sm leading-relaxed">
+                      {project.challenges}
+                    </p>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-3 text-purple-300">
+                      <Target className="w-4 h-4" />
+                      <h4 className="font-mono text-xs tracking-[0.2em] uppercase">
+                        {t("projects.modal.solution")}
+                      </h4>
+                    </div>
+                    <p className="text-slate-400 text-sm leading-relaxed">
+                      {project.solution}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {project.objective && (
+                <div>
+                  <h4 className="font-mono text-xs tracking-[0.2em] uppercase text-cyan-300 mb-3">
+                    {t("projects.modal.objective")}
+                  </h4>
+                  <p className="text-slate-400 text-sm leading-relaxed">
+                    {project.objective}
+                  </p>
+                </div>
+              )}
 
               <div>
                 <h4 className="font-mono text-xs tracking-[0.2em] uppercase text-cyan-300 mb-3">
@@ -297,24 +371,28 @@ function ProjectModal({ project, onClose }) {
               </div>
 
               <div className="flex items-center gap-4 pt-2 border-t border-white/10">
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200 transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  {t("projects.live")}
-                </a>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
-                >
-                  <Github className="w-4 h-4" />
-                  {t("projects.code")}
-                </a>
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {t("projects.live")}
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    {t("projects.code")}
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -530,25 +608,29 @@ export default function Projects({ onNavigate }) {
                 </div>
 
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200 transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    {t("projects.live")}
-                  </a>
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-cyan-300 hover:text-cyan-200 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      {t("projects.live")}
+                    </a>
+                  )}
 
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    {t("projects.code")}
-                  </a>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      {t("projects.code")}
+                    </a>
+                  )}
 
                   <button
                     onClick={() => setSelectedProject(project)}
@@ -588,7 +670,8 @@ export default function Projects({ onNavigate }) {
           onClose={() => setSelectedProject(null)}
         />
       )}
-      <ScrollHint />{/* TEMP-TEST */}
+      <ScrollHint />
+      {/* TEMP-TEST */}
     </section>
   );
 }

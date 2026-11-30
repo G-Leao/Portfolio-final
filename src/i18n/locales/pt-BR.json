@@ -180,7 +180,9 @@
       "webapp": "Web App",
       "webappReact": "Web App React",
       "fullstack": "Sistema Web Full Stack",
-      "uix": "UI/UX"
+      "uix": "UI/UX",
+      "interactiveLab": "Laboratório Web Interativo",
+      "visualExperience": "Experiência Visual Interativa"
     },
     "modal": {
       "description": "Descrição",
@@ -188,9 +190,74 @@
       "challenge": "Desafio",
       "solution": "Solução",
       "objective": "Objetivo / Foco",
-      "tech": "Tecnologias"
+      "tech": "Tecnologias",
+      "differential": "Diferencial técnico"
     },
     "items": {
+      "lumen": {
+        "title": "LUMEN LAB",
+        "categoryKey": "interactiveLab",
+        "description": "Laboratório interativo para explorar animações, computação gráfica e experiências visuais direto no navegador, com 15 experiências entre partículas, física, shaders, 3D e animações generativas.",
+        "fullDescription": "Um laboratório interativo dedicado à exploração de animações, computação gráfica e experiências visuais diretamente no navegador. Reúne 15 experiências divididas em categorias como partículas, física, shaders, renderização 3D e animações generativas.",
+        "features": [
+          "15 experiências gráficas interativas",
+          "Simulações de partículas e física",
+          "Shaders GLSL e renderização com WebGL2",
+          "Playground com editor de shaders",
+          "Editor de animações JavaScript",
+          "Modificação de parâmetros em tempo real",
+          "Visualização e cópia do código-fonte",
+          "Sistema de favoritos",
+          "Exportação de experiências como HTML independente"
+        ],
+        "technicalDifferential": "Utiliza um motor gráfico compartilhado que gerencia renderização, matemática, cenas, interações e o ciclo de vida das animações. Demonstra conhecimentos de JavaScript, programação gráfica, matemática aplicada e desenvolvimento de experiências interativas, sem dependência de frameworks gráficos externos."
+      },
+      "mercurio": {
+        "title": "MERCÚRIO INTERACT",
+        "categoryKey": "visualExperience",
+        "description": "Laboratório visual interativo com cinco experimentos em tempo real que exploram física, movimento, partículas e transformação de matéria, incluindo metal líquido calculado pixel a pixel na GPU.",
+        "fullDescription": "Um laboratório visual interativo que explora conceitos de física, movimento, partículas e transformação de matéria por meio de experiências digitais em tempo real. O projeto reúne cinco experimentos independentes.",
+        "features": [
+          "MERCÚRIO: metal líquido calculado pixel a pixel na GPU, reagindo ao cursor",
+          "ESTILHAÇO: dez mil partículas que desmontam e reorganizam formas em letras",
+          "ÓRBITA: gotas que giram, se atraem e se fundem",
+          "MARÉ: galáxia de partículas em espiral, com explosões ao clicar",
+          "REFLUXO: desafio de precisão baseado no tempo dos pulsos",
+          "Controles deslizantes e personalização de cores"
+        ],
+        "technicalDifferential": "Explora computação gráfica, simulações visuais, interação em tempo real e comportamentos inspirados em fenômenos físicos."
+      },
+      "finanly": {
+        "title": "Finan.ly",
+        "categoryKey": "fullstack",
+        "description": "Plataforma de gestão financeira pessoal que centraliza informações, organiza movimentações e transforma dados em decisões melhores, com dashboard, gráficos e análise de gastos.",
+        "fullDescription": "Uma plataforma de gestão financeira pessoal desenvolvida para centralizar informações financeiras, organizar movimentações e transformar dados em decisões melhores. A aplicação apresenta um dashboard com indicadores, gráficos, receitas, despesas, categorias e análise das movimentações.",
+        "features": [
+          "Dashboard financeiro com indicadores",
+          "Visualização de receitas e despesas",
+          "Acompanhamento do saldo líquido",
+          "Gráficos financeiros",
+          "Organização por categorias e análise de gastos",
+          "Visualização de despesas recorrentes"
+        ],
+        "technicalDifferential": "Aplicação full stack com separação entre frontend e backend, modelagem de dados e integração com banco de dados relacional. O backend está conectado ao PostgreSQL e o dashboard é integrado à aplicação."
+      },
+      "crm": {
+        "title": "CRM de Vendas",
+        "categoryKey": "fullstack",
+        "description": "Plataforma de gestão comercial para organizar clientes, acompanhar atendimentos e oportunidades e visualizar resultados de vendas, com interface otimizada para dispositivos móveis.",
+        "fullDescription": "Uma plataforma de gestão comercial desenvolvida para organizar relacionamentos com clientes, acompanhar atendimentos, gerenciar oportunidades e visualizar resultados individuais de vendas. A interface é otimizada para dispositivos móveis, com dashboard comercial e navegação entre as áreas da aplicação.",
+        "features": [
+          "Dashboard de desempenho comercial",
+          "Indicadores de clientes e atendimentos",
+          "Quantidade de vendas, faturamento e taxa de conversão",
+          "Oportunidades abertas",
+          "Gráfico de faturamento mensal",
+          "Próximos compromissos",
+          "Navegação entre início, clientes, agenda e funil"
+        ],
+        "technicalDifferential": "Aplicação full stack com integração entre frontend, backend e banco de dados PostgreSQL, voltada à organização de processos comerciais e ao acompanhamento de indicadores. O backend alimenta os indicadores com dados reais."
+      },
       "portfolio": {
         "title": "Portfólio Profissional",
         "categoryKey": "react",

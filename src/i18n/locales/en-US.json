@@ -180,7 +180,9 @@
       "webapp": "Web App",
       "webappReact": "React Web App",
       "fullstack": "Full Stack Web App",
-      "uix": "UI/UX"
+      "uix": "UI/UX",
+      "interactiveLab": "Interactive Web Laboratory",
+      "visualExperience": "Interactive Visual Experience"
     },
     "modal": {
       "description": "Description",
@@ -188,9 +190,74 @@
       "challenge": "Challenge",
       "solution": "Solution",
       "objective": "Objective / Focus",
-      "tech": "Technologies"
+      "tech": "Technologies",
+      "differential": "Technical differentiator"
     },
     "items": {
+      "lumen": {
+        "title": "LUMEN LAB",
+        "categoryKey": "interactiveLab",
+        "description": "An interactive lab for exploring animation, computer graphics and visual experiences right in the browser, with 15 experiences across particles, physics, shaders, 3D and generative animation.",
+        "fullDescription": "An interactive laboratory dedicated to exploring animation, computer graphics and visual experiences directly in the browser. It brings together 15 experiences split into categories such as particles, physics, shaders, 3D rendering and generative animation.",
+        "features": [
+          "15 interactive graphics experiences",
+          "Particle and physics simulations",
+          "GLSL shaders and WebGL2 rendering",
+          "Playground with a shader editor",
+          "JavaScript animation editor",
+          "Real-time parameter tweaking",
+          "Source code viewing and copying",
+          "Favorites system",
+          "Export experiences as standalone HTML"
+        ],
+        "technicalDifferential": "Uses a shared graphics engine that manages rendering, math, scenes, interactions and the animation lifecycle. Demonstrates JavaScript, graphics programming, applied math and interactive experience development, with no dependency on external graphics frameworks."
+      },
+      "mercurio": {
+        "title": "MERCÚRIO INTERACT",
+        "categoryKey": "visualExperience",
+        "description": "An interactive visual lab with five real-time experiments exploring physics, motion, particles and the transformation of matter, including liquid metal computed pixel by pixel on the GPU.",
+        "fullDescription": "An interactive visual laboratory that explores concepts of physics, motion, particles and the transformation of matter through real-time digital experiences. The project brings together five independent experiments.",
+        "features": [
+          "MERCÚRIO: liquid metal computed pixel by pixel on the GPU, reacting to the cursor",
+          "ESTILHAÇO: ten thousand particles that break apart and reform into letters",
+          "ÓRBITA: droplets that spin, attract each other and merge",
+          "MARÉ: a spiral particle galaxy with click-triggered explosions",
+          "REFLUXO: a precision challenge based on pulse timing",
+          "Sliders and color customization"
+        ],
+        "technicalDifferential": "Explores computer graphics, visual simulation, real-time interaction and behaviors inspired by physical phenomena."
+      },
+      "finanly": {
+        "title": "Finan.ly",
+        "categoryKey": "fullstack",
+        "description": "A personal finance platform that centralizes information, organizes transactions and turns data into better decisions, with a dashboard, charts and spending analysis.",
+        "fullDescription": "A personal finance management platform built to centralize financial information, organize transactions and turn data into better decisions. The app features a dashboard with indicators, charts, income, expenses, categories and transaction analysis.",
+        "features": [
+          "Financial dashboard with indicators",
+          "Income and expense visualization",
+          "Net balance tracking",
+          "Financial charts",
+          "Category organization and spending analysis",
+          "Recurring expenses view"
+        ],
+        "technicalDifferential": "A full stack application with separate frontend and backend, data modeling and relational database integration. The backend is connected to PostgreSQL and the dashboard is integrated with the application."
+      },
+      "crm": {
+        "title": "Sales CRM",
+        "categoryKey": "fullstack",
+        "description": "A sales management platform to organize customers, track interactions and opportunities, and view sales results, with a mobile-optimized interface.",
+        "fullDescription": "A sales management platform built to organize customer relationships, track interactions, manage opportunities and view individual sales results. The interface is mobile-optimized, with a sales dashboard and navigation between the app's areas.",
+        "features": [
+          "Sales performance dashboard",
+          "Customer and interaction indicators",
+          "Sales count, revenue and conversion rate",
+          "Open opportunities",
+          "Monthly revenue chart",
+          "Upcoming appointments",
+          "Navigation between home, customers, agenda and funnel"
+        ],
+        "technicalDifferential": "A full stack application integrating frontend, backend and a PostgreSQL database, focused on organizing sales processes and tracking indicators. The backend feeds the indicators with real data."
+      },
       "portfolio": {
         "title": "Professional Portfolio",
         "categoryKey": "react",
