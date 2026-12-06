@@ -27,7 +27,10 @@
   },
   "hero": {
     "available": "DISPONÍVEL PARA PROJETOS",
-    "headline": ["DESENVOLVEDOR", "FRONT-END"],
+    "headline": [
+      "DESENVOLVEDOR",
+      "FRONT-END"
+    ],
     "description": "Desenvolvedor focado na criação de aplicações web modernas, responsivas e funcionais. Transformo ideias em experiências digitais utilizando React, JavaScript e tecnologias atuais.",
     "viewProjects": "Ver Projetos",
     "contact": "Contato",
@@ -65,15 +68,6 @@
         "desc": "Sempre aprendendo e evoluindo, construindo interfaces que não apenas funcionam, mas entregam valor real aos usuários."
       }
     },
-    "knowledge": {
-      "sectionLabel": "// NÍVEL DE CONHECIMENTO",
-      "title": "Tecnologias que domino",
-      "responsive": "Responsividade"
-    },
-    "stack": {
-      "sectionLabel": "// STACK",
-      "title": "Ferramentas do dia a dia"
-    },
     "process": {
       "sectionLabel": "// COMO EU TRABALHO",
       "title": "Meu processo",
@@ -102,63 +96,55 @@
     "sectionLabel": "// EXPERIÊNCIA",
     "titleStart": "A",
     "titleHighlight": "Trajetória",
-    "description": "Estudante de Engenharia de Software pela UniCesumar, com foco em front-end — React, TypeScript, JavaScript, HTML e CSS. Construo projetos reais, do zero à lógica de negócio, sempre priorizando código limpo e acessibilidade. Buscando estágio ou oportunidade júnior em desenvolvimento web.",
-    "branchProfessional": "Profissional",
+    "description": "Estudante de Engenharia de Software (4º período) na UniCesumar, com foco em front-end — React, JavaScript, HTML5 e CSS3 — evoluindo para full-stack com Node.js, TypeScript e PostgreSQL. Buscando estágio ou posição júnior em desenvolvimento web, front-end ou software.",
     "branchEducation": "Formação",
-    "certifications": "Certificações",
     "mergeText": "Vamos construir algo",
     "roles": {
-      "salesConsultant": {
-        "period": "2025 — Presente",
-        "role": "Consultor de Vendas",
-        "company": "Gravina Jóias e Relógios",
-        "desc": "Atendimento ao cliente, organização, negociação e desenvolvimento de habilidades interpessoais essenciais.",
+      "freelance": {
+        "period": "Em paralelo à graduação",
+        "role": "Desenvolvedor Front-end Freelancer",
+        "company": "Projetos autônomos",
+        "badge": "Freelance",
+        "desc": "Projetos autônomos, em paralelo à graduação.",
         "achievements": [
-          "Atendimento ao cliente",
-          "Organização e gestão",
-          "Negociação",
-          "Relacionamento com clientes",
-          "Trabalho em equipe",
-          "Resolução de problemas"
+          "Desenvolvimento de interfaces web responsivas e aplicações com React, JavaScript, HTML5 e CSS3, com atenção à experiência do usuário.",
+          "Criação e publicação de sites e aplicações.",
+          "Código versionado em Git e GitHub, com projetos organizados por componentes."
+        ]
+      },
+      "salesConsultant": {
+        "period": "2025 — Atualmente",
+        "role": "Assistente de Vendas e Atendimento Consultivo",
+        "company": "C. Gravina Jóias e Relógios",
+        "highlight": true,
+        "desc": "Prática aplicável a requisitos e comunicação técnica.",
+        "achievements": [
+          "Atendimento consultivo com levantamento de necessidades e recomendação personalizada.",
+          "Organização e controle de informações de produtos e estoque, com atenção a detalhes e raciocínio analítico.",
+          "Reconhecido pela liderança por dedicação e domínio técnico do portfólio de produtos."
         ]
       }
     },
     "education": {
       "softwareEngineering": {
-        "period": "Mai 2025 — Mai 2029",
-        "role": "Engenharia de Software",
+        "period": "2025 — em andamento",
+        "role": "Bacharelado em Engenharia de Software",
         "company": "UniCesumar",
-        "desc": "Foco em desenvolvimento front-end — React, TypeScript, JavaScript, HTML e CSS. Construindo projetos reais, do zero à lógica de negócio, sempre priorizando código limpo e acessibilidade.",
         "highlight": true,
-        "achievements": [
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "HTML & CSS",
-          "Acessibilidade e boas práticas"
-        ]
-      },
-      "itProjectManagement": {
-        "period": "Fev 2023 — Dez 2024",
-        "role": "Gestão de Projetos de TI",
-        "company": "Alura",
-        "desc": "Formação complementar em gestão de projetos de tecnologia.",
-        "achievements": ["Gestão de projetos", "Metodologias ágeis"]
-      },
-      "complementary": {
-        "period": "Out 2023",
-        "role": "Curso complementar",
-        "company": "Alura",
-        "desc": "Curso de curta duração na trilha de tecnologia.",
+        "desc": "Conclusão prevista: 2029. Disciplinas relevantes abaixo.",
         "achievements": []
       }
     },
-    "certificationsList": [
-      "Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)",
-      "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
-      "GitHub: compartilhando seus projetos",
-      "HTML e CSS: praticando HTML/CSS",
-      "HTML e CSS: responsividade com mobile-first"
+    "branchFreelance": "Freelance",
+    "branchWork": "Profissional",
+    "disciplines": [
+      "Lógica de Programação",
+      "Programação Orientada a Objetos",
+      "Estruturas de Dados",
+      "Engenharia de Requisitos",
+      "Banco de Dados",
+      "Algoritmos",
+      "Desenvolvimento de Aplicações Web"
     ]
   },
   "projects": {
@@ -406,5 +392,73 @@
     "adminNote": "Nota do Administrador",
     "adminContent": "Isso pode significar que a IA ainda não implementou esta página. Peça para implementá-la no chat.",
     "backHome": "Voltar ao Início"
+  },
+  "skills": {
+    "sectionLabel": "// DOMÍNIO TÉCNICO",
+    "title": "Mapa de domínio técnico",
+    "subtitle": "Cada tecnologia orbita conforme meu nível atual: base consolidada, uso em projetos ou aprendizado em curso. Explore, filtre por categoria e veja onde apliquei cada uma.",
+    "filterLabel": "Filtrar por categoria",
+    "all": "Tudo",
+    "indicators": "Indicadores de domínio",
+    "categories": {
+      "languages": "Linguagens",
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "data": "Dados",
+      "tools": "Ferramentas"
+    },
+    "tiers": {
+      "consolidated": {
+        "label": "Consolidado",
+        "short": "Consolidado",
+        "desc": "Uso recorrente em vários projetos e fundamentos sólidos; seguem em evolução.",
+        "ring": "Anel interno: base sólida, usada com frequência."
+      },
+      "practice": {
+        "label": "Em prática",
+        "short": "Em prática",
+        "desc": "Já utilizado em projetos, ainda ganhando profundidade.",
+        "ring": "Anel central: aplicado em projetos."
+      },
+      "learning": {
+        "label": "Em aprendizado",
+        "short": "Aprendendo",
+        "desc": "Em estudo ativo ou formação; uso inicial ou acadêmico.",
+        "ring": "Anel externo: em estudo ou formação."
+      }
+    },
+    "evidence": "Evidências no currículo",
+    "evidenceNone": "Listada no currículo; ainda sem projeto específico associado.",
+    "noPercent": "Percentual ainda não definido — apresento apenas o nível.",
+    "disclaimer": "Os percentuais são uma autoavaliação baseada nos projetos e cursos citados no currículo. Não são métricas objetivas nem certificações."
+  },
+  "credentials": {
+    "title": "Cursos e certificações",
+    "ifrsSummary": "120 h · concluídos em out/2026",
+    "score": "aproveitamento",
+    "completed": "Formação complementar",
+    "ariaLabel": "Cursos e certificações",
+    "prev": "Anterior",
+    "next": "Próximo"
+  },
+  "recognitions": {
+    "title": "Reconhecimentos acadêmicos",
+    "name": "Excelente Desempenho Acadêmico",
+    "issued": "Emitido em",
+    "r1": "1º bimestre de 2026",
+    "r2": "2º bimestre do 1º semestre de 2026"
+  },
+  "languages": {
+    "title": "Idiomas",
+    "pt": {
+      "name": "Português",
+      "level": "Nativo",
+      "note": ""
+    },
+    "en": {
+      "name": "Inglês",
+      "level": "Intermediário",
+      "note": "Leitura técnica de documentações oficiais (React, MDN) e materiais de estudo."
+    }
   }
 }

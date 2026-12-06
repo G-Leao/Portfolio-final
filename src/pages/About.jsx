@@ -8,7 +8,6 @@ import {
   useTransform,
   useReducedMotion,
   useInView,
-  animate,
 } from "framer-motion";
 import {
   Target,
@@ -20,19 +19,7 @@ import {
   Code2,
   TrendingUp,
 } from "lucide-react";
-import {
-  SiReact,
-  SiJavascript,
-  SiTypescript,
-  SiHtml5,
-  SiCss,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiGit,
-  SiGithub,
-  SiVite,
-  SiPostgresql,
-} from "react-icons/si";
+import SkillOrbit from "@/components/SkillOrbit";
 import { useTranslation } from "react-i18next";
 import ABOUT_IMAGE from "../assets/img/gustavo.jpeg";
 
@@ -40,33 +27,6 @@ const VALUES = [
   { id: "precision", icon: Target },
   { id: "quality", icon: Sparkles },
   { id: "vision", icon: Compass },
-];
-
-const KNOWLEDGE = [
-  { name: "HTML5", level: 85 },
-  { name: "CSS3", level: 80 },
-  { name: "Responsividade", i18nKey: "about.knowledge.responsive", level: 60 },
-  { name: "JavaScript", level: 50 },
-  { name: "React", level: 45 },
-  { name: "Git", level: 40 },
-  { name: "Tailwind CSS", level: 25 },
-  { name: "APIs REST", level: 15 },
-  { name: "TypeScript", level: 10 },
-  { name: "SQL", level: 10 },
-];
-
-const STACK = [
-  { name: "React", Icon: SiReact, color: "#61DAFB" },
-  { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
-  { name: "HTML5", Icon: SiHtml5, color: "#E34F26" },
-  { name: "CSS3", Icon: SiCss, color: "#1572B6" },
-  { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#38BDF8" },
-  { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
-  { name: "Git", Icon: SiGit, color: "#F05033" },
-  { name: "GitHub", Icon: SiGithub, color: "#E5E7EB" },
-  { name: "Vite", Icon: SiVite, color: "#8B8FF7" },
-  { name: "PostgreSQL", Icon: SiPostgresql, color: "#4B8BBE" },
 ];
 
 const PROCESS = [
@@ -125,119 +85,6 @@ function TerminalTypeline({ text }) {
       <span className="text-slate-400">{text.slice(0, chars)}</span>
       {done && <BlinkCursor />}
     </div>
-  );
-}
-
-function ViewCounter({ value, delay = 0 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (shouldReduceMotion) {
-      setDisplay(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 1,
-      delay,
-      ease: [0.23, 1, 0.32, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value, delay, shouldReduceMotion]);
-
-  return <span ref={ref}>{display}%</span>;
-}
-
-// Indicador circular — backdrop-blur removido do card (era o mais pesado nos 10 cards simultâneos)
-function RadialSkill({ name, level, index }) {
-  const shouldReduceMotion = useReducedMotion();
-  const size = 92;
-  const stroke = 6;
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{
-        delay: index * 0.06,
-        duration: 0.6,
-        ease: [0.23, 1, 0.32, 1],
-      }}
-      className="group relative flex flex-col items-center gap-3 p-4 rounded-2xl border border-white/[0.07] bg-slate-950/70 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-all duration-500 overflow-hidden hover:-translate-y-2 hover:border-cyan-400/30 hover:bg-slate-900/80 hover:shadow-[0_22px_45px_rgba(34,211,238,0.13)]"
-    >
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="-rotate-90">
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="rgba(255,255,255,0.06)"
-            strokeWidth={stroke}
-          />
-          <motion.circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="url(#knowledgeGradient)"
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            whileInView={{
-              strokeDashoffset: circumference - (level / 100) * circumference,
-            }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{
-              delay: index * 0.06 + 0.15,
-              duration: 1,
-              ease: [0.23, 1, 0.32, 1],
-            }}
-          />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-sm font-mono font-semibold text-slate-100 tabular-nums">
-            <ViewCounter value={level} delay={index * 0.06 + 0.15} />
-          </span>
-        </div>
-      </div>
-      <span className="text-xs text-slate-300 text-center leading-tight">
-        {name}
-      </span>
-    </motion.div>
-  );
-}
-
-// StackCard otimizado: sem useMotionValue por card (era 11 pares de springs simultâneos)
-// Mantém o efeito hover via CSS transform — visualmente idêntico, muito mais leve
-function StackCard({ name, Icon, color, index }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ delay: index * 0.05, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-      className="group relative flex flex-col items-center justify-center gap-2 p-4 sm:p-5 rounded-2xl border border-white/[0.08] bg-slate-950/70 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-all duration-500 overflow-hidden hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400/40 hover:bg-slate-900/80 hover:shadow-[0_20px_45px_rgba(34,211,238,0.16)] cursor-default"
-    >
-      <div className="pointer-events-none absolute inset-x-4 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <Icon
-        className="w-6 h-6 sm:w-7 sm:h-7 relative z-10 transition-transform duration-500 group-hover:scale-110"
-        style={{ color }}
-      />
-      <span className="text-[10px] sm:text-[11px] font-mono text-slate-400 group-hover:text-slate-200 transition-colors duration-500 relative z-10 text-center leading-tight">
-        {name}
-      </span>
-    </motion.div>
   );
 }
 
@@ -354,16 +201,6 @@ export default function About({ onNavigate, activePage }) {
       onMouseMove={handleSectionMouseMove}
       className="relative w-full min-h-screen py-24 md:py-28 px-6 md:px-10 lg:px-16 overflow-hidden"
     >
-      {/* Gradiente usado nos indicadores circulares */}
-      <svg width="0" height="0" className="absolute">
-        <defs>
-          <linearGradient id="knowledgeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#22d3ee" />
-            <stop offset="100%" stopColor="#6366f1" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       {/* Spotlight cursor — apenas desktop sem reduced motion */}
       {tiltEnabled && (
         <motion.div
@@ -514,7 +351,7 @@ export default function About({ onNavigate, activePage }) {
           </motion.div>
         </div>
 
-        {/* NÍVEL DE CONHECIMENTO */}
+        {/* MAPA DE DOMÍNIO TÉCNICO */}
         <div>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -522,49 +359,16 @@ export default function About({ onNavigate, activePage }) {
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.7 }}
           >
-            <SectionLabel>{t("about.knowledge.sectionLabel")}</SectionLabel>
-            <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight mb-10">
-              {t("about.knowledge.title")}
+            <SectionLabel>{t("skills.sectionLabel")}</SectionLabel>
+            <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight mb-3">
+              {t("skills.title")}
             </h3>
+            <p className="text-sm text-slate-400 max-w-2xl mb-10 leading-relaxed">
+              {t("skills.subtitle")}
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 md:gap-5">
-            {KNOWLEDGE.map((skill, i) => (
-              <RadialSkill
-                key={skill.name}
-                name={skill.i18nKey ? t(skill.i18nKey) : skill.name}
-                level={skill.level}
-                index={i}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* STACK */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7 }}
-          >
-            <SectionLabel>{t("about.stack.sectionLabel")}</SectionLabel>
-            <h3 className="font-heading text-2xl md:text-3xl font-bold tracking-tight mb-10">
-              {t("about.stack.title")}
-            </h3>
-          </motion.div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 md:gap-4">
-            {STACK.map(({ name, Icon, color }, i) => (
-              <StackCard
-                key={name}
-                name={name}
-                Icon={Icon}
-                color={color}
-                index={i}
-              />
-            ))}
-          </div>
+          <SkillOrbit />
         </div>
 
         {/* COMO EU TRABALHO */}

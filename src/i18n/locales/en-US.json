@@ -27,7 +27,10 @@
   },
   "hero": {
     "available": "AVAILABLE FOR PROJECTS",
-    "headline": ["FRONT-END", "DEVELOPER"],
+    "headline": [
+      "FRONT-END",
+      "DEVELOPER"
+    ],
     "description": "Developer focused on building modern, responsive, and functional web applications. I turn ideas into digital experiences using React, JavaScript, and current technologies.",
     "viewProjects": "View Projects",
     "contact": "Contact",
@@ -65,15 +68,6 @@
         "desc": "Always learning and evolving, building interfaces that don't just work but deliver real value to users."
       }
     },
-    "knowledge": {
-      "sectionLabel": "// KNOWLEDGE LEVEL",
-      "title": "Technologies I master",
-      "responsive": "Responsive Design"
-    },
-    "stack": {
-      "sectionLabel": "// STACK",
-      "title": "Daily tools"
-    },
     "process": {
       "sectionLabel": "// HOW I WORK",
       "title": "My process",
@@ -102,63 +96,55 @@
     "sectionLabel": "// EXPERIENCE",
     "titleStart": "The",
     "titleHighlight": "Journey",
-    "description": "Software Engineering student at UniCesumar, focused on front-end — React, TypeScript, JavaScript, HTML, and CSS. I build real projects from scratch through business logic, always prioritizing clean code and accessibility. Looking for an internship or junior role in web development.",
-    "branchProfessional": "Professional",
+    "description": "Software Engineering student (4th term) at UniCesumar, focused on front-end — React, JavaScript, HTML5 and CSS3 — growing into full-stack with Node.js, TypeScript and PostgreSQL. Looking for an internship or junior role in web, front-end or software development.",
     "branchEducation": "Education",
-    "certifications": "Certifications",
     "mergeText": "Let's build something",
     "roles": {
+      "freelance": {
+        "period": "Alongside my degree",
+        "role": "Freelance Front-end Developer",
+        "company": "Independent projects",
+        "badge": "Freelance",
+        "desc": "Independent projects, alongside my degree.",
+        "achievements": [
+          "Building responsive web interfaces and applications with React, JavaScript, HTML5 and CSS3, with attention to user experience.",
+          "Creating and publishing websites and applications.",
+          "Code versioned with Git and GitHub, projects organized by components."
+        ]
+      },
       "salesConsultant": {
         "period": "2025 — Present",
-        "role": "Sales Consultant",
-        "company": "Gravina Jóias e Relógios",
-        "desc": "Customer service, organization, negotiation, and the development of essential interpersonal skills.",
+        "role": "Sales and Consultative Service Assistant",
+        "company": "C. Gravina Jóias e Relógios",
+        "highlight": true,
+        "desc": "Experience that carries over to requirements gathering and technical communication.",
         "achievements": [
-          "Customer service",
-          "Organization and management",
-          "Negotiation",
-          "Customer relationships",
-          "Teamwork",
-          "Problem-solving"
+          "Consultative service: needs assessment and personalized recommendations.",
+          "Organizing and tracking product and inventory information, with attention to detail and analytical thinking.",
+          "Recognized by leadership for dedication and technical command of the product portfolio."
         ]
       }
     },
     "education": {
       "softwareEngineering": {
-        "period": "May 2025 — May 2029",
-        "role": "Software Engineering",
+        "period": "2025 — ongoing",
+        "role": "B.Sc. in Software Engineering",
         "company": "UniCesumar",
-        "desc": "Focused on front-end development — React, TypeScript, JavaScript, HTML, and CSS. Building real projects from scratch through business logic, always prioritizing clean code and accessibility.",
         "highlight": true,
-        "achievements": [
-          "React",
-          "TypeScript",
-          "JavaScript",
-          "HTML & CSS",
-          "Accessibility and best practices"
-        ]
-      },
-      "itProjectManagement": {
-        "period": "Feb 2023 — Dec 2024",
-        "role": "IT Project Management",
-        "company": "Alura",
-        "desc": "Complementary training in technology project management.",
-        "achievements": ["Project management", "Agile methodologies"]
-      },
-      "complementary": {
-        "period": "Oct 2023",
-        "role": "Complementary Course",
-        "company": "Alura",
-        "desc": "Short-term course on the technology track.",
+        "desc": "Expected graduation: 2029. Relevant courses below.",
         "achievements": []
       }
     },
-    "certificationsList": [
-      "Potencializando Seus Estudos e Carreira com IA (Chatbots, Copilotos e Agentes)",
-      "Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes",
-      "GitHub: compartilhando seus projetos",
-      "HTML e CSS: praticando HTML/CSS",
-      "HTML e CSS: responsividade com mobile-first"
+    "branchFreelance": "Freelance",
+    "branchWork": "Professional",
+    "disciplines": [
+      "Programming Logic",
+      "Object-Oriented Programming",
+      "Data Structures",
+      "Requirements Engineering",
+      "Databases",
+      "Algorithms",
+      "Web Application Development"
     ]
   },
   "projects": {
@@ -406,5 +392,73 @@
     "adminNote": "Admin Note",
     "adminContent": "This may mean that the AI hasn't implemented this page yet. Ask for it in the chat.",
     "backHome": "Back to Home"
+  },
+  "skills": {
+    "sectionLabel": "// TECHNICAL MAP",
+    "title": "Technical skill map",
+    "subtitle": "Each technology orbits according to my current level: consolidated base, used in projects, or being learned. Explore, filter by category and see where I've applied each one.",
+    "filterLabel": "Filter by category",
+    "all": "All",
+    "indicators": "Skill indicators",
+    "categories": {
+      "languages": "Languages",
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "data": "Data",
+      "tools": "Tools"
+    },
+    "tiers": {
+      "consolidated": {
+        "label": "Consolidated",
+        "short": "Consolidated",
+        "desc": "Used repeatedly across several projects, with solid fundamentals; still evolving.",
+        "ring": "Inner ring: solid base, used often."
+      },
+      "practice": {
+        "label": "In practice",
+        "short": "In practice",
+        "desc": "Already used in projects, still gaining depth.",
+        "ring": "Middle ring: applied in projects."
+      },
+      "learning": {
+        "label": "Learning",
+        "short": "Learning",
+        "desc": "Active study or training; early or academic use.",
+        "ring": "Outer ring: being studied."
+      }
+    },
+    "evidence": "Evidence from my résumé",
+    "evidenceNone": "Listed on my résumé; no specific project attached yet.",
+    "noPercent": "No percentage defined yet — showing level only.",
+    "disclaimer": "Percentages are a self-assessment based on the projects and courses listed on my résumé. They are not objective metrics or certifications."
+  },
+  "credentials": {
+    "title": "Courses & certifications",
+    "ifrsSummary": "120 h · completed Oct 2026",
+    "score": "score",
+    "completed": "Complementary training",
+    "ariaLabel": "Courses and certifications",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "recognitions": {
+    "title": "Academic recognition",
+    "name": "Excellent Academic Performance",
+    "issued": "Issued",
+    "r1": "1st bimester of 2026",
+    "r2": "2nd bimester of 1st semester 2026"
+  },
+  "languages": {
+    "title": "Languages",
+    "pt": {
+      "name": "Portuguese",
+      "level": "Native",
+      "note": ""
+    },
+    "en": {
+      "name": "English",
+      "level": "Intermediate",
+      "note": "Technical reading of official documentation (React, MDN) and study materials."
+    }
   }
 }
