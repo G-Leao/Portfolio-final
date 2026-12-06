@@ -15,9 +15,6 @@ import WatchHub from "../assets/img/WATCHHUB.png";
 import { useTranslation } from "react-i18next";
 import Port from "../assets/img/Portfolio.png";
 import Gestao from "../assets/img/siSTEMAGESTAO.png";
-import Ar from "../assets/img/aresportes.png";
-import Cadastro from "../assets/img/cadastro.png";
-import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import PubliBus from "../assets/img/publibus.png";
@@ -61,7 +58,7 @@ const PROJECTS = [
       "PostgreSQL",
     ],
     image: Finanly,
-    github: "https://github.com/G-Leao/Finanly",
+    github: "https://github.com/G-Leao/Finan.ly",
   },
   {
     id: "crm",
@@ -77,7 +74,7 @@ const PROJECTS = [
       "PostgreSQL",
     ],
     image: Crm,
-    github: "https://github.com/G-Leao/CRM-de-Vendas",
+    github: "https://github.com/G-Leao/CRM-Vendas",
   },
   {
     id: "portfolio",
@@ -117,32 +114,11 @@ const PROJECTS = [
     live: "https://publi-bus.vercel.app/",
   },
   {
-    id: "aresportes",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: Ar,
-    github: "https://github.com/G-Leao/ar-esportes-landing-page",
-    live: "https://ar-hazel-tau.vercel.app/",
-  },
-  {
     id: "advocacia",
     tech: ["HTML", "CSS", "JavaScript"],
     image: Advocacia,
     github: "https://github.com/G-Leao/advocacia",
     live: "https://www.bilobranpalaciadvogados.com.br/",
-  },
-  {
-    id: "cadastro",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: Cadastro,
-    github: "https://github.com/G-Leao/pagina-de-cadastro",
-    live: "https://pagina-de-cadastro-nu.vercel.app/",
-  },
-  {
-    id: "login",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: login,
-    github: "https://github.com/G-Leao/login",
-    live: "https://login-page-eight-blush.vercel.app/",
   },
 ];
 
