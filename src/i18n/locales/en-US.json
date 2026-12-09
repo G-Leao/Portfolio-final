@@ -430,7 +430,25 @@
     "evidence": "Evidence from my résumé",
     "evidenceNone": "Listed on my résumé; no specific project attached yet.",
     "noPercent": "No percentage defined yet — showing level only.",
-    "disclaimer": "Percentages are a self-assessment based on the projects and courses listed on my résumé. They are not objective metrics or certifications."
+    "disclaimer": "Percentages are a self-assessment based on the projects and courses listed on my résumé. They are not objective metrics or certifications.",
+    "projectsTitle": "Where I used each technology",
+    "projectsHint": "Tap a project to see the technologies involved.",
+    "clearFilter": "Clear filter",
+    "viewProjects": "See in Projects tab",
+    "usedIn": "{{p}} project(s) · {{c}} course(s)",
+    "panorama": "Growth overview",
+    "panoramaHint": "How many technologies of each area sit at each stage.",
+    "related": "Often used together with",
+    "tapHint": "Tap a technology to see details.",
+    "inProject": "in this project",
+    "tech": "technologies",
+    "projects": {
+      "crm": "Full-stack sales management system: customers, service records, opportunities, goals and agenda. Node/Express API with PostgreSQL via Prisma and a React front end built with Vite.",
+      "lumen": "30 interactive animations with real-time controls and a GLSL shader playground. No external dependencies, with automated tests.",
+      "mercurio": "Five interactive experiments in liquid matter and particle simulation, driven by mouse, clicks and live settings.",
+      "watchhub": "Watch catalog with a responsive interface, React component architecture and REST API consumption.",
+      "portfolio": "This personal site, built with React and Vite, focused on performance, responsiveness and user experience."
+    }
   },
   "credentials": {
     "title": "Courses & certifications",

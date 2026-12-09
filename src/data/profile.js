@@ -63,6 +63,9 @@ export const EVIDENCE = {
   uni: { kind: "course", label: "UniCesumar" },
 };
 
+// Projetos do currículo (descrições em i18n: skills.projects.<id>)
+export const PROJECTS = ["crm", "lumen", "mercurio", "watchhub", "portfolio"];
+
 export const SKILLS = [
   // ── Linguagens
   { id: "js", name: "JavaScript (ES6+)", short: "JavaScript", cat: "languages", tier: "consolidated", level: 65, prev: 50, status: "revised", Icon: SiJavascript, color: "#F7DF1E", evidence: ["lumen", "mercurio", "watchhub", "crm", "portfolio"] },

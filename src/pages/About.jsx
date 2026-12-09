@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -20,6 +20,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import SkillOrbit from "@/components/SkillOrbit";
+import { ScrollContainerContext } from "@/lib/ScrollContainer";
 import { useTranslation } from "react-i18next";
 import ABOUT_IMAGE from "../assets/img/gustavo.jpeg";
 
@@ -166,7 +167,9 @@ export default function About({ onNavigate, activePage }) {
   };
 
   // useScroll apenas para blobs de fundo — sem scroll observer no ProcessStep
+  const scrollContainer = useContext(ScrollContainerContext);
   const { scrollYProgress } = useScroll({
+    container: scrollContainer || undefined,
     target: sectionRef,
     offset: ["start end", "end start"],
   });
@@ -368,7 +371,7 @@ export default function About({ onNavigate, activePage }) {
             </p>
           </motion.div>
 
-          <SkillOrbit />
+          <SkillOrbit onNavigate={onNavigate} />
         </div>
 
         {/* COMO EU TRABALHO */}

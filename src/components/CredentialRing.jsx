@@ -25,8 +25,8 @@ function CredentialCard({ c, t, active }) {
         <div className="mt-3">
           <div className="mb-1 flex justify-between text-[10px] font-mono text-slate-500">
             <span>{c.hours} h</span>
-            <span style={{ color }}>
-              {t("credentials.score")} {String(c.score).replace(".", ",")}%
+            <span style={{ color }} title={t("credentials.score")} aria-label={`${t("credentials.score")} ${String(c.score).replace(".", ",")}%`}>
+              {String(c.score).replace(".", ",")}%
             </span>
           </div>
           <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
@@ -113,6 +113,7 @@ export default function CredentialRing() {
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
       }}
+      data-no-swipe
       role="region"
       aria-roledescription="carousel"
       aria-label={t("credentials.ariaLabel")}

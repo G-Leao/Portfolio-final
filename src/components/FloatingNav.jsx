@@ -20,6 +20,7 @@ const NAV_ITEMS = [
 export default function FloatingNav({
   activePage,
   onNavigate,
+  onPrewarm,
   fixed = true,
 }) {
   const { t } = useTranslation();
@@ -46,6 +47,9 @@ export default function FloatingNav({
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
+                onPointerEnter={() => onPrewarm?.({ id: item.id })}
+                onFocus={() => onPrewarm?.({ id: item.id })}
+                onTouchStart={() => onPrewarm?.({ id: item.id })}
                 className="relative flex-1 md:flex-none px-2 md:px-4 py-3 md:py-2 rounded-xl text-sm font-medium transition-colors duration-300 group focus:outline-none"
                 aria-current={isActive ? "page" : undefined}
                 aria-label={label}

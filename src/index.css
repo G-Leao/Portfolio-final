@@ -409,3 +409,42 @@ section {
 .fixed {
   isolation: isolate;
 }
+
+/* ───────── Navegação em cubo 3D ───────── */
+.cube-root { position: absolute; inset: 0; }
+.cube-face {
+  position: absolute; inset: 0;
+  display: none;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.cube-face[data-active="true"] { display: block; }
+/* página pré-aquecida: montada e com layout, porém invisível e sem interação */
+.cube-face[data-warm="true"] { display: block; visibility: hidden; pointer-events: none; }
+.cube-inner { position: absolute; inset: 0; }
+.cube-face-frame, .cube-face-shade { position: absolute; inset: 0; pointer-events: none; }
+.cube-face-frame {
+  opacity: 0; transition: opacity .3s ease;
+  border: 1px solid rgba(34, 211, 238, .22);
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, .30), rgba(2, 6, 23, .62));
+  box-shadow: inset 0 0 90px rgba(34, 211, 238, .08);
+}
+.cube-face-shade { background: #000; opacity: 0; }
+
+/* Durante a rotação: cena 3D ativa */
+.cube-stage[data-moving="true"] { perspective: var(--persp); }
+.cube-stage[data-moving="true"] .cube-root { transform-style: preserve-3d; will-change: transform; }
+.cube-stage[data-moving="true"] .cube-face { display: none; visibility: visible; }
+.cube-stage[data-moving="true"] .cube-face[data-role] { display: block; transform: var(--ft); }
+.cube-stage[data-moving="true"] .cube-face-frame { opacity: 1; }
+.cube-stage[data-moving="true"] .cube-scroll { overflow: hidden; pointer-events: none; }
+
+/* Container rolável de cada face */
+.cube-scroll {
+  position: absolute; inset: 0;
+  overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  outline: none; padding-bottom: 4rem; box-sizing: border-box;
+}
+@media (min-width: 768px) { .cube-scroll { padding-bottom: 0; } }
+.cube-scroll .min-h-screen { min-height: 100%; }
+.cube-scroll .h-screen { height: 100%; }

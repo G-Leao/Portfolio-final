@@ -15,6 +15,9 @@ import WatchHub from "../assets/img/WATCHHUB.png";
 import { useTranslation } from "react-i18next";
 import Port from "../assets/img/Portfolio.png";
 import Gestao from "../assets/img/siSTEMAGESTAO.png";
+import Ar from "../assets/img/aresportes.png";
+import Cadastro from "../assets/img/cadastro.png";
+import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import PubliBus from "../assets/img/publibus.png";
@@ -88,7 +91,7 @@ const PROJECTS = [
     tech: ["HTML", "CSS", "JavaScript"],
     image: Gestao,
     github: "https://github.com/G-Leao/Sistema-de-gestao-de-vendas",
-    live: "https://sistema-de-gestao-de-vendas-black.vercel.app/",
+    live: "https://sistemapro.vercel.app/",
   },
   {
     id: "watchhub",
@@ -113,12 +116,27 @@ const PROJECTS = [
     github: "https://github.com/G-Leao/PUBLI-BUS",
     live: "https://publi-bus.vercel.app/",
   },
+
   {
     id: "advocacia",
     tech: ["HTML", "CSS", "JavaScript"],
     image: Advocacia,
     github: "https://github.com/G-Leao/advocacia",
     live: "https://www.bilobranpalaciadvogados.com.br/",
+  },
+  {
+    id: "cadastro",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: Cadastro,
+    github: "https://github.com/G-Leao/pagina-de-cadastro",
+    live: "https://pagina-de-cadastro-nu.vercel.app/",
+  },
+  {
+    id: "login",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: login,
+    github: "https://github.com/G-Leao/login",
+    live: "https://login-page-eight-blush.vercel.app/",
   },
 ];
 

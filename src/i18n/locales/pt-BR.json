@@ -430,7 +430,25 @@
     "evidence": "Evidências no currículo",
     "evidenceNone": "Listada no currículo; ainda sem projeto específico associado.",
     "noPercent": "Percentual ainda não definido — apresento apenas o nível.",
-    "disclaimer": "Os percentuais são uma autoavaliação baseada nos projetos e cursos citados no currículo. Não são métricas objetivas nem certificações."
+    "disclaimer": "Os percentuais são uma autoavaliação baseada nos projetos e cursos citados no currículo. Não são métricas objetivas nem certificações.",
+    "projectsTitle": "Onde usei cada tecnologia",
+    "projectsHint": "Toque num projeto para ver as tecnologias envolvidas.",
+    "clearFilter": "Limpar filtro",
+    "viewProjects": "Ver na aba Projetos",
+    "usedIn": "{{p}} projeto(s) · {{c}} curso(s)",
+    "panorama": "Panorama de evolução",
+    "panoramaHint": "Quantas tecnologias de cada área estão em cada estágio.",
+    "related": "Costuma aparecer junto com",
+    "tapHint": "Toque numa tecnologia para ver detalhes.",
+    "inProject": "neste projeto",
+    "tech": "tecnologias",
+    "projects": {
+      "crm": "Sistema full-stack de gestão comercial: clientes, atendimentos, oportunidades, metas e agenda. API Node/Express com PostgreSQL via Prisma e front em React com Vite.",
+      "lumen": "30 animações interativas com controles em tempo real e playground de shaders GLSL. Sem dependências externas e com testes automatizados.",
+      "mercurio": "Cinco experimentos interativos de matéria líquida e simulação de partículas, controlados por mouse, cliques e ajustes em tempo real.",
+      "watchhub": "Catálogo de relógios com interface responsiva, arquitetura de componentes React e consumo de API REST.",
+      "portfolio": "Este site pessoal em React e Vite, com foco em performance, responsividade e experiência do usuário."
+    }
   },
   "credentials": {
     "title": "Cursos e certificações",

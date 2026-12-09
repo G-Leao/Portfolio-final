@@ -41,6 +41,7 @@ const BackgroundLayers = memo(function BackgroundLayers() {
 function Experience() {
   const [loading, setLoading] = useState(true);
   const [activePage, setActivePage] = useState("home");
+  const [warm, setWarm] = useState(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2200);
@@ -50,7 +51,7 @@ function Experience() {
   const handleNavigate = (page) => setActivePage(page);
 
   return (
-    <div className="relative min-h-screen w-full bg-[#020617] text-slate-100">
+    <div className="relative h-[100dvh] w-full overflow-hidden bg-[#020617] text-slate-100">
       <BackgroundLayers />
 
       <ParticleField />
@@ -62,9 +63,10 @@ function Experience() {
           <FloatingNav
             activePage={activePage}
             onNavigate={handleNavigate}
+            onPrewarm={setWarm}
           />
           <div className="relative pb-16 md:pb-0" style={{ zIndex: 2 }}>
-            <CubeStage activePage={activePage} onNavigate={handleNavigate} />
+            <CubeStage activePage={activePage} onNavigate={handleNavigate} warm={warm} />
           </div>
 
           {/* Corner brand mark */}
