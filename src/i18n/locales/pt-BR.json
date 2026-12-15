@@ -168,7 +168,8 @@
       "fullstack": "Sistema Web Full Stack",
       "uix": "UI/UX",
       "interactiveLab": "Laboratório Web Interativo",
-      "visualExperience": "Experiência Visual Interativa"
+      "visualExperience": "Experiência Visual Interativa",
+      "aiTool": "Ferramenta com IA"
     },
     "modal": {
       "description": "Descrição",
@@ -180,6 +181,36 @@
       "differential": "Diferencial técnico"
     },
     "items": {
+      "ironlog": {
+        "title": "IRON.LOG",
+        "categoryKey": "fullstack",
+        "description": "Sistema de evolução pessoal que transforma planejamento, treinos e hábitos em progresso mensurável, com missões, XP, níveis e patentes controlados por regras no backend.",
+        "fullDescription": "Aplicação web full stack voltada à construção de consistência. Conecta o que foi planejado ao que foi executado: organiza a rotina por disponibilidade semanal, gera missões, registra atividades e acompanha a evolução por XP, níveis e patentes.",
+        "features": [
+          "Missões com ciclo de status e histórico de alterações",
+          "Sugestões automáticas com base na disponibilidade semanal",
+          "Registro de treinos: calistenia, musculação, corrida e judô",
+          "Progressão por XP, níveis e patentes, com estorno ao corrigir registros",
+          "Cadastro, login, sessões no banco e redefinição de senha por token",
+          "Isolamento dos dados por usuário e limitação de tentativas de login"
+        ],
+        "technicalDifferential": "A concessão de XP passa por um serviço de domínio que aplica validação temporal, idempotência e limites diários, bloqueando o perfil com SELECT ... FOR UPDATE para evitar concessões duplicadas em requisições concorrentes. O schema é versionado com Flyway e os testes de backend rodam com Testcontainers e GitHub Actions."
+      },
+      "codereview": {
+        "title": "Code Review AI",
+        "categoryKey": "aiTool",
+        "description": "Ferramenta de revisão de código que combina análise estática e IA (Google Gemini) para apontar problemas, avaliar a qualidade e sugerir melhorias em Python, HTML, CSS e JavaScript.",
+        "fullDescription": "Aplicação que analisa código-fonte, identifica possíveis problemas e explica por que eles importam, quais consequências podem gerar e como corrigi-los. Cada revisão gera um relatório com nota de qualidade, gravidade, nível de certeza, trecho de código e sugestão de correção.",
+        "features": [
+          "Análise estática de Python, HTML, CSS e JavaScript",
+          "Análise integrada de front-end (HTML, CSS e JS em conjunto)",
+          "Revisão contextual com Google Gemini e versão melhorada do código",
+          "Relatório com nota, gravidade, certeza, linha e sugestão",
+          "Funciona só com análise estática quando a IA não está configurada",
+          "Testes automatizados com Pytest"
+        ],
+        "technicalDifferential": "A IA complementa as regras estáticas em vez de substituí-las: as respostas do Gemini passam por validação e sanitização, linhas inválidas são descartadas e a IA não pode marcar um problema como confirmado. Se a API falhar, o relatório estático é mantido."
+      },
       "lumen": {
         "title": "LUMEN LAB",
         "categoryKey": "interactiveLab",
@@ -443,6 +474,8 @@
     "inProject": "neste projeto",
     "tech": "tecnologias",
     "projects": {
+      "ironlog": "Aplicação full stack em Java/Spring Boot, React e PostgreSQL: missões, treinos e progressão por XP com regras de domínio no backend.",
+      "codereview": "Revisor de código em FastAPI que une análise estática e Google Gemini, com relatório de qualidade e testes em Pytest.",
       "crm": "Sistema full-stack de gestão comercial: clientes, atendimentos, oportunidades, metas e agenda. API Node/Express com PostgreSQL via Prisma e front em React com Vite.",
       "lumen": "30 animações interativas com controles em tempo real e playground de shaders GLSL. Sem dependências externas e com testes automatizados.",
       "mercurio": "Cinco experimentos interativos de matéria líquida e simulação de partículas, controlados por mouse, cliques e ajustes em tempo real.",

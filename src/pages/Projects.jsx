@@ -25,7 +25,28 @@ import Lumen from "../assets/img/lumen.png";
 import Mercurio from "../assets/img/mercurio.webp";
 import Finanly from "../assets/img/finanly.png";
 import Crm from "../assets/img/crm.png";
+import IronLog from "../assets/img/ironlog.svg";
+import CodeReview from "../assets/img/codereview.svg";
 const PROJECTS = [
+  {
+    id: "ironlog",
+    tech: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Flyway",
+      "Docker",
+      "GitHub Actions",
+    ],
+    image: IronLog,
+  },
+  {
+    id: "codereview",
+    tech: ["Python", "FastAPI", "Pydantic", "Google Gemini", "Pytest", "Ruff"],
+    image: CodeReview,
+  },
   {
     id: "lumen",
     tech: [

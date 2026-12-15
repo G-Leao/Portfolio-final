@@ -168,7 +168,8 @@
       "fullstack": "Full Stack Web App",
       "uix": "UI/UX",
       "interactiveLab": "Interactive Web Laboratory",
-      "visualExperience": "Interactive Visual Experience"
+      "visualExperience": "Interactive Visual Experience",
+      "aiTool": "AI-Powered Tool"
     },
     "modal": {
       "description": "Description",
@@ -180,6 +181,36 @@
       "differential": "Technical differentiator"
     },
     "items": {
+      "ironlog": {
+        "title": "IRON.LOG",
+        "categoryKey": "fullstack",
+        "description": "A personal progress system that turns planning, training and habits into measurable progress, with missions, XP, levels and ranks driven by backend rules.",
+        "fullDescription": "A full stack web application built around consistency. It connects what was planned to what was actually done: it organizes the routine by weekly availability, generates missions, records activities and tracks progress through XP, levels and ranks.",
+        "features": [
+          "Missions with a status lifecycle and change history",
+          "Automatic suggestions based on weekly availability",
+          "Workout logging: calisthenics, weight training, running and judo",
+          "XP, levels and ranks, with reversal when records are corrected",
+          "Sign-up, login, database-backed sessions and token-based password reset",
+          "Per-user data isolation and login attempt limiting"
+        ],
+        "technicalDifferential": "XP grants go through a domain service that applies time validation, idempotency and daily limits, locking the profile with SELECT ... FOR UPDATE to prevent duplicate grants under concurrent requests. The schema is versioned with Flyway and backend tests run with Testcontainers and GitHub Actions."
+      },
+      "codereview": {
+        "title": "Code Review AI",
+        "categoryKey": "aiTool",
+        "description": "A code review tool that combines static analysis and AI (Google Gemini) to flag problems, score quality and suggest improvements for Python, HTML, CSS and JavaScript.",
+        "fullDescription": "An application that analyzes source code, flags potential problems and explains why they matter, what consequences they can cause and how to fix them. Each review produces a report with a quality score, severity, confidence level, code snippet and fix suggestion.",
+        "features": [
+          "Static analysis for Python, HTML, CSS and JavaScript",
+          "Integrated front-end analysis (HTML, CSS and JS together)",
+          "Contextual review with Google Gemini and an improved version of the code",
+          "Report with score, severity, confidence, line and suggestion",
+          "Works with static analysis alone when AI is not configured",
+          "Automated tests with Pytest"
+        ],
+        "technicalDifferential": "AI complements the static rules instead of replacing them: Gemini responses are validated and sanitized, invalid lines are discarded and the AI cannot mark a problem as confirmed. If the API fails, the static report is kept."
+      },
       "lumen": {
         "title": "LUMEN LAB",
         "categoryKey": "interactiveLab",
@@ -443,6 +474,8 @@
     "inProject": "in this project",
     "tech": "technologies",
     "projects": {
+      "ironlog": "Full stack app in Java/Spring Boot, React and PostgreSQL: missions, workouts and XP progression with domain rules on the backend.",
+      "codereview": "FastAPI code reviewer that combines static analysis and Google Gemini, with a quality report and Pytest tests.",
       "crm": "Full-stack sales management system: customers, service records, opportunities, goals and agenda. Node/Express API with PostgreSQL via Prisma and a React front end built with Vite.",
       "lumen": "30 interactive animations with real-time controls and a GLSL shader playground. No external dependencies, with automated tests.",
       "mercurio": "Five interactive experiments in liquid matter and particle simulation, driven by mouse, clicks and live settings.",
