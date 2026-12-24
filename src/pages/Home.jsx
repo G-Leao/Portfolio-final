@@ -14,9 +14,11 @@ import {
   Code2,
   Braces,
   FileCode2,
+  Download,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import MagneticButton from "@/components/MagneticButton";
+import { downloadResume } from "@/lib/downloadResume";
 
 const NAME = "Gustavo Leão";
 
@@ -27,7 +29,7 @@ const STATS = [
     counter: true,
     size: "text-xl md:text-2xl",
   },
-  { id: "technology", value: "React", size: "text-base md:text-xl" },
+  { id: "technology", value: "React · Node · Java", size: "text-[0.65rem] leading-tight sm:text-xs md:text-sm" },
   {
     id: "education",
     valueKey: "hero.stats.values.education",
@@ -37,8 +39,8 @@ const STATS = [
 
 const FLOATING_TAGS = [
   { label: "React", icon: Code2, className: "top-[16%] left-[6%] xl:left-[10%]", duration: 6, delay: 0 },
-  { label: "JavaScript", icon: Braces, className: "top-[22%] right-[5%] xl:right-[9%]", duration: 7, delay: 0.4 },
-  { label: "TypeScript", icon: FileCode2, className: "bottom-[20%] right-[9%] xl:right-[13%]", duration: 6.5, delay: 0.8 },
+  { label: "Node.js", icon: Braces, className: "top-[22%] right-[5%] xl:right-[9%]", duration: 7, delay: 0.4 },
+  { label: "Java", icon: FileCode2, className: "bottom-[20%] right-[9%] xl:right-[13%]", duration: 6.5, delay: 0.8 },
 ];
 
 // Pontos do background — gerados uma vez, no cliente, para evitar mismatch de hydration.
@@ -96,10 +98,10 @@ export default function Home({ onNavigate, activePage }) {
 
   useEffect(() => {
     if (!mounted || shouldReduceMotion) {
-      setCount(10);
+      setCount(17);
       return;
     }
-    const controls = animate(0, 10, {
+    const controls = animate(0, 17, {
       duration: 1.1,
       delay: 1.35,
       ease: "easeOut",
@@ -357,6 +359,15 @@ export default function Home({ onNavigate, activePage }) {
             </MagneticButton>
           </motion.div>
         </motion.div>
+
+        <motion.button
+          variants={fadeUp}
+          onClick={downloadResume}
+          className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.15em] text-cyan-300 hover:text-cyan-200 border border-cyan-400/30 hover:border-cyan-400/60 rounded-full px-4 py-1.5 transition-all duration-300"
+        >
+          <Download className="w-3.5 h-3.5" />
+          {t("hero.downloadResume")}
+        </motion.button>
 
         {/* Estatísticas */}
         <motion.div

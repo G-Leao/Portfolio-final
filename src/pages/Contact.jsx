@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Mail, Linkedin, Github, Copy, Check, Terminal as TerminalIcon } from "lucide-react";
+import { Mail, Linkedin, Github, Copy, Check, Download, Terminal as TerminalIcon } from "lucide-react";
+import { downloadResume } from "@/lib/downloadResume";
 
 const CONTACT_DATA = {
   email: "dev.g.leao@gmail.com",
@@ -227,6 +228,20 @@ export default function Contact({ onNavigate }) {
           <p className="text-slate-400 max-w-md mx-auto leading-relaxed text-sm">
             {t("contact.subtitle")}
           </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <a href={`mailto:${CONTACT_DATA.email}`} className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full border border-cyan-400/30 text-cyan-200 hover:border-cyan-400/60 transition-colors">
+              <Mail className="w-3.5 h-3.5" /> {CONTACT_DATA.email}
+            </a>
+            <a href={CONTACT_DATA.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 text-slate-200 hover:border-cyan-400/40 transition-colors">
+              <Linkedin className="w-3.5 h-3.5" /> {t("contact.linkedinLabel")}
+            </a>
+            <a href={CONTACT_DATA.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 text-slate-200 hover:border-cyan-400/40 transition-colors">
+              <Github className="w-3.5 h-3.5" /> {t("contact.githubLabel")}
+            </a>
+            <button onClick={downloadResume} className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full border border-cyan-400/30 text-cyan-200 hover:border-cyan-400/60 transition-colors">
+              <Download className="w-3.5 h-3.5" /> {t("contact.downloadResume")}
+            </button>
+          </div>
         </motion.div>
 
         <motion.div

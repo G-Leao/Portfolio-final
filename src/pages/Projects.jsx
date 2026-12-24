@@ -15,7 +15,6 @@ import WatchHub from "../assets/img/WATCHHUB.png";
 import { useTranslation } from "react-i18next";
 import Port from "../assets/img/Portfolio.png";
 import Gestao from "../assets/img/siSTEMAGESTAO.png";
-import Ar from "../assets/img/aresportes.png";
 import Cadastro from "../assets/img/cadastro.png";
 import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
@@ -27,39 +26,79 @@ import Finanly from "../assets/img/finanly.png";
 import Crm from "../assets/img/crm.png";
 import IronLog from "../assets/img/ironlog.svg";
 import CodeReview from "../assets/img/codereview.svg";
+import Equinos from "../assets/img/equinos.svg";
+import Dashboard from "../assets/img/dashboard.svg";
+import Seiko from "../assets/img/seiko.svg";
+import Holding from "../assets/img/holding.svg";
+// Destaques primeiro: os 6 projetos que melhor representam o trabalho atual.
+// O restante fica em "Outros projetos" — nada foi removido da vitrine.
 const PROJECTS = [
   {
+    id: "publibus",
+    featured: true,
+    tech: ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "JWT", "Zod"],
+    image: PubliBus,
+    github: "https://github.com/G-Leao/PUBLI-BUS",
+    live: "https://publi-bus.vercel.app/",
+  },
+  {
+    id: "finanly",
+    featured: true,
+    tech: ["React", "TypeScript", "Tailwind", "Node.js", "Express", "Prisma", "PostgreSQL"],
+    image: Finanly,
+    github: "https://github.com/G-Leao/Finan.ly",
+    live: "https://finan-ly.vercel.app/",
+  },
+  {
+    id: "crm",
+    featured: true,
+    tech: ["React", "JavaScript", "Vite", "Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL"],
+    image: Crm,
+    github: "https://github.com/G-Leao/Crm-Vendas",
+    live: "https://crm-vendas-virid.vercel.app/",
+    demoAccount: "demo@crmvendas.dev / Demo@2026",
+  },
+  {
+    id: "equinos",
+    featured: true,
+    tech: ["React", "Vite", "Tailwind", "Node.js", "Express", "Prisma", "PostgreSQL", "IA de visão"],
+    image: Equinos,
+    privateRepo: true,
+  },
+  {
     id: "ironlog",
-    tech: [
-      "Java",
-      "Spring Boot",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Flyway",
-      "Docker",
-      "GitHub Actions",
-    ],
+    featured: true,
+    tech: ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Flyway", "Docker", "GitHub Actions"],
     image: IronLog,
+    github: "https://github.com/G-Leao/ironlog",
+    live: "https://ironlog-pivm.onrender.com/",
+  },
+  {
+    id: "lumen",
+    featured: true,
+    tech: ["HTML5", "CSS3", "JavaScript", "Canvas 2D", "WebGL2", "GLSL", "PWA"],
+    image: Lumen,
+    github: "https://github.com/G-Leao/LuMen",
+    live: "https://lumen-lab-six.vercel.app/",
+  },
+  {
+    id: "gestao",
+    tech: ["HTML", "CSS", "JavaScript", "localStorage"],
+    image: Gestao,
+    github: "https://github.com/G-Leao/Sistema-PRO",
+    live: "https://sistemapro.vercel.app/",
   },
   {
     id: "codereview",
     tech: ["Python", "FastAPI", "Pydantic", "Google Gemini", "Pytest", "Ruff"],
     image: CodeReview,
+    github: "https://github.com/G-Leao/Code-review-ai",
   },
   {
-    id: "lumen",
-    tech: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Canvas API",
-      "WebGL2",
-      "GLSL ES 3.00",
-      "LocalStorage",
-    ],
-    image: Lumen,
-    live: "https://lumen-lab-six.vercel.app/",
+    id: "dashboard",
+    tech: ["React 19", "Vite", "Python", "FastAPI", "PostgreSQL", "Google Gemini"],
+    image: Dashboard,
+    github: "https://github.com/G-Leao/Github-Dev-dashboard",
   },
   {
     id: "mercurio",
@@ -69,36 +108,23 @@ const PROJECTS = [
     live: "https://mercurio-interact.vercel.app/",
   },
   {
-    id: "finanly",
-    tech: [
-      "React",
-      "JavaScript",
-      "Vite",
-      "CSS",
-      "Node.js",
-      "Express",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-    ],
-    image: Finanly,
-    github: "https://github.com/G-Leao/Finan.ly",
+    id: "advocacia",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: Advocacia,
+    github: "https://github.com/G-Leao/advocacia",
+    live: "https://www.bilobranpalaciadvogados.com.br/",
   },
   {
-    id: "crm",
-    tech: [
-      "React",
-      "JavaScript",
-      "Vite",
-      "CSS",
-      "Node.js",
-      "Express",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-    ],
-    image: Crm,
-    github: "https://github.com/G-Leao/CRM-Vendas",
+    id: "seiko",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: Seiko,
+    github: "https://github.com/G-Leao/Catalogo_seiko_joalheria",
+  },
+  {
+    id: "holding",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: Holding,
+    github: "https://github.com/G-Leao/Holding-Vera-Global",
   },
   {
     id: "portfolio",
@@ -108,42 +134,11 @@ const PROJECTS = [
     live: "https://gustavol.vercel.app/",
   },
   {
-    id: "gestao",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: Gestao,
-    github: "https://github.com/G-Leao/Sistema-de-gestao-de-vendas",
-    live: "https://sistemapro.vercel.app/",
-  },
-  {
     id: "watchhub",
     tech: ["React", "Vite", "CSS", "JavaScript"],
     image: WatchHub,
     github: "https://github.com/G-Leao/watch-hub",
     live: "https://watch-hub-nine.vercel.app/",
-  },
-  {
-    id: "publibus",
-    tech: [
-      "React",
-      "JavaScript",
-      "Node.js",
-      "Express",
-      "Prisma",
-      "PostgreSQL",
-      "Vercel",
-      "Railway",
-    ],
-    image: PubliBus,
-    github: "https://github.com/G-Leao/PUBLI-BUS",
-    live: "https://publi-bus.vercel.app/",
-  },
-
-  {
-    id: "advocacia",
-    tech: ["HTML", "CSS", "JavaScript"],
-    image: Advocacia,
-    github: "https://github.com/G-Leao/advocacia",
-    live: "https://www.bilobranpalaciadvogados.com.br/",
   },
   {
     id: "cadastro",
@@ -408,6 +403,16 @@ function ProjectModal({ project, onClose }) {
                     {t("projects.code")}
                   </a>
                 )}
+                {project.demoAccount && (
+                  <span className="text-xs font-mono px-3 py-1 rounded-full border border-cyan-400/30 text-cyan-200 bg-cyan-400/5">
+                    {t("projects.demoAccount")}: {project.demoAccount}
+                  </span>
+                )}
+                {project.privateRepo && (
+                  <span className="text-xs font-mono px-3 py-1 rounded-full border border-white/15 text-slate-300">
+                    {t("projects.privateRepo")}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -420,15 +425,26 @@ function ProjectModal({ project, onClose }) {
 export default function Projects({ onNavigate }) {
   const { t } = useTranslation();
   const [[index, direction], setIndexState] = useState([0, 0]);
+  const [filter, setFilter] = useState("featured");
+  const visibleProjects =
+    filter === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => (filter === "featured" ? p.featured : !p.featured));
   const [selectedProject, setSelectedProject] = useState(null);
   const isAnimating = useRef(false);
   const touchStartX = useRef(null);
   const wheelCooldown = useRef(null);
 
-  const total = PROJECTS.length;
+  const total = visibleProjects.length;
+  const current = visibleProjects[Math.min(index, total - 1)];
   const project = {
-    ...PROJECTS[index],
-    ...getProjectItem(PROJECTS[index].id, t),
+    ...current,
+    ...getProjectItem(current.id, t),
+  };
+
+  const changeFilter = (next) => {
+    setFilter(next);
+    setIndexState([0, 0]);
   };
 
   useEffect(() => {
@@ -529,6 +545,28 @@ export default function Projects({ onNavigate }) {
             {String(total).padStart(2, "0")}
           </span>
         </motion.div>
+
+        <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label={t("projects.title")}>
+          {[
+            ["featured", t("projects.featured")],
+            ["others", t("projects.others")],
+            ["all", t("projects.all")],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              role="tab"
+              aria-selected={filter === value}
+              onClick={() => changeFilter(value)}
+              className={`text-xs font-mono px-4 py-1.5 rounded-full border transition-all duration-300 ${
+                filter === value
+                  ? "border-cyan-400/60 text-cyan-200 bg-cyan-400/10"
+                  : "border-white/10 text-slate-400 hover:border-cyan-400/30 hover:text-cyan-300"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="relative w-full aspect-[4/3]">
@@ -653,6 +691,17 @@ export default function Projects({ onNavigate }) {
                   >
                     {t("projects.details")}
                   </button>
+
+                  {project.demoAccount && (
+                    <span className="text-xs font-mono px-3 py-1 rounded-full border border-cyan-400/30 text-cyan-200 bg-cyan-400/5">
+                      {t("projects.demoAccount")}: {project.demoAccount}
+                    </span>
+                  )}
+                  {project.privateRepo && (
+                    <span className="text-xs font-mono px-3 py-1 rounded-full border border-white/15 text-slate-300">
+                      {t("projects.privateRepo")}
+                    </span>
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>
