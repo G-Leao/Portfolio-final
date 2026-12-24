@@ -287,7 +287,7 @@ export default function About({ onNavigate, activePage }) {
             >
               <img
                 src={ABOUT_IMAGE}
-                alt="Gustavo Leão - Desenvolvedor Front-end"
+                alt="Gustavo Leão - Desenvolvedor Full-Stack"
                 loading="lazy"
                 className="w-full aspect-[4/5] object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
               />
