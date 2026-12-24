@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Portfolio | Gustavo Leão",
-    "description": "Gustavo Leão — Front-end Developer specialized in React, Vite, and modern interfaces. Creating high-quality digital experiences focused on performance and UX.",
-    "keywords": "Gustavo Leão, Front-end Developer, React, JavaScript, HTML, CSS, Vite, UI/UX, Portfolio",
-    "ogTitle": "Gustavo Leão — Front-end Developer",
-    "ogDescription": "Front-end Developer specialized in React and modern technologies. I build fast, intuitive interfaces."
+    "title": "Gustavo Leão — Full-Stack Developer",
+    "description": "Gustavo Leão — Full-Stack Developer (React, TypeScript, Node.js and Java) in Ponta Grossa, Brazil, looking for an internship or junior role, on-site or remote. Projects with live demos, APIs, PostgreSQL and applied AI.",
+    "keywords": "Gustavo Leão, Full-Stack Developer, React, TypeScript, Node.js, Java, Spring Boot, PostgreSQL, Portfolio",
+    "ogTitle": "Gustavo Leão — Full-Stack Developer",
+    "ogDescription": "React · TypeScript · Node.js · Java. Looking for an internship/junior role in Ponta Grossa or remote — full-stack projects with live demos."
   },
   "language": {
     "selectorLabel": "Select language",
@@ -23,37 +23,38 @@
   },
   "loader": {
     "loading": "LOADING PORTFOLIO",
-    "role": "FRONT-END DEVELOPER"
+    "role": "FULL-STACK DEVELOPER"
   },
   "hero": {
-    "available": "AVAILABLE FOR PROJECTS",
+    "available": "LOOKING FOR INTERNSHIP/JUNIOR · PONTA GROSSA OR REMOTE",
     "headline": [
-      "FRONT-END",
+      "FULL-STACK",
       "DEVELOPER"
     ],
-    "description": "Developer focused on building modern, responsive, and functional web applications. I turn ideas into digital experiences using React, JavaScript, and current technologies.",
+    "description": "I build complete web applications — interface, API and database — with React, TypeScript, Node.js and Java. Software Engineering student in Ponta Grossa, Brazil, looking for an internship or junior role, on-site or remote.",
     "viewProjects": "View Projects",
     "contact": "Contact",
     "scrollDown": "LEARN MORE",
     "stats": {
       "labels": {
         "projects": "Projects",
-        "technology": "Technology",
+        "technology": "Stack",
         "education": "Education"
       },
       "values": {
         "education": "Software Engineering"
       }
-    }
+    },
+    "downloadResume": "Download résumé"
   },
   "about": {
     "sectionLabel": "// ABOUT ME",
-    "badge": "FRONT-END DEVELOPER",
-    "terminalLine": "const dev = { name: 'Gustavo Leão', focus: 'front-end', status: 'in progress' };",
-    "titleStart": "Front-end",
+    "badge": "FULL-STACK DEVELOPER",
+    "terminalLine": "const dev = { name: 'Gustavo Leão', focus: 'full-stack', status: 'looking for internship/junior' };",
+    "titleStart": "Full-Stack",
     "titleHighlight": "Developer",
-    "paragraph1": "I'm a Software Engineering student and developer focused on building modern, responsive, and functional web applications. I enjoy turning ideas into well-structured interfaces and simple-to-use experiences.",
-    "paragraph2": "Right now, I'm deepening my knowledge of React, TypeScript, APIs, and full stack development — always putting learning into practice through my own projects.",
+    "paragraph1": "I'm a Software Engineering student and full-stack developer: I build complete web applications, from the React interface to the API and database. I like turning ideas into products that actually work, with public demos and open code.",
+    "paragraph2": "Today I work with React and TypeScript on the front-end, Node.js/Express and Java/Spring Boot on the back-end, PostgreSQL with Prisma and Flyway for data — and applied AI in projects like Equinos and Code Review AI. I'm looking for an internship or junior role in Ponta Grossa or remote.",
     "values": {
       "precision": {
         "title": "Precision",
@@ -96,13 +97,13 @@
     "sectionLabel": "// EXPERIENCE",
     "titleStart": "The",
     "titleHighlight": "Journey",
-    "description": "Software Engineering student (4th term) at UniCesumar, focused on front-end — React, JavaScript, HTML5 and CSS3 — growing into full-stack with Node.js, TypeScript and PostgreSQL. Looking for an internship or junior role in web, front-end or software development.",
+    "description": "Software Engineering student (4th term) at UniCesumar and full-stack developer — React, TypeScript, Node.js, Java and PostgreSQL. Looking for an internship or junior role in Ponta Grossa or remote, available mornings and afternoons until 6:30 pm.",
     "branchEducation": "Education",
     "mergeText": "Let's build something",
     "roles": {
       "freelance": {
         "period": "Alongside my degree",
-        "role": "Freelance Front-end Developer",
+        "role": "Freelance Full-Stack Developer",
         "company": "Independent projects",
         "badge": "Freelance",
         "desc": "Independent projects, alongside my degree.",
@@ -214,8 +215,8 @@
       "lumen": {
         "title": "LUMEN LAB",
         "categoryKey": "interactiveLab",
-        "description": "An interactive lab for exploring animation, computer graphics and visual experiences right in the browser, with 15 experiences across particles, physics, shaders, 3D and generative animation.",
-        "fullDescription": "An interactive laboratory dedicated to exploring animation, computer graphics and visual experiences directly in the browser. It brings together 15 experiences split into categories such as particles, physics, shaders, 3D rendering and generative animation.",
+        "description": "An interactive lab for exploring animation, computer graphics and visual experiences right in the browser, with 36 animations across particles, physics, shaders, 3D and generative animation.",
+        "fullDescription": "An interactive laboratory dedicated to exploring animation, computer graphics and visual experiences directly in the browser. It brings together 36 animations split into categories such as particles, physics, shaders, 3D rendering and generative animation.",
         "features": [
           "15 interactive graphics experiences",
           "Particle and physics simulations",
@@ -247,22 +248,22 @@
       "finanly": {
         "title": "Finan.ly",
         "categoryKey": "fullstack",
-        "description": "A personal finance platform that centralizes information, organizes transactions and turns data into better decisions, with a dashboard, charts and spending analysis.",
-        "fullDescription": "A personal finance management platform built to centralize financial information, organize transactions and turn data into better decisions. The app features a dashboard with indicators, charts, income, expenses, categories and transaction analysis.",
+        "description": "Full-stack personal finance: imports your bank statement PDF, categorizes every entry, splits essential from non-essential and shows where the money goes — with goals, limits and AI analysis.",
+        "fullDescription": "Personal finance platform (React/TypeScript + Node/Express + PostgreSQL/Prisma) that imports bank statements in PDF, categorizes automatically with a per-line confidence level and assisted review, learns from user corrections and splits essential from non-essential spending. It has goals, per-category limits, change history with undo and an AI that analyzes the data and answers questions about your finances.",
         "features": [
-          "Financial dashboard with indicators",
-          "Income and expense visualization",
-          "Net balance tracking",
-          "Financial charts",
-          "Category organization and spending analysis",
-          "Recurring expenses view"
+          "PDF bank statement import with automatic categorization",
+          "Per-line confidence and review queue with batch accept",
+          "Direction learning: the system learns from corrections",
+          "Essential vs non-essential, goals and per-category limits",
+          "Change history with undo",
+          "AI analysis and chat over your finances, installable PWA"
         ],
-        "technicalDifferential": "A full stack application with separate frontend and backend, data modeling and relational database integration. The backend is connected to PostgreSQL and the dashboard is integrated with the application."
+        "technicalDifferential": "Import pipeline with PDF parsing, confidence-based categorization rules, learning from user corrections and optimistic updates in review — TypeScript front and back, with automated tests and CI."
       },
       "crm": {
         "title": "Sales CRM",
         "categoryKey": "fullstack",
-        "description": "A sales management platform to organize customers, track interactions and opportunities, and view sales results, with a mobile-optimized interface.",
+        "description": "A sales management platform to organize customers, track interactions and opportunities, and view sales results, with a mobile-optimized interface. Public demo with a test account — sign in and explore.",
         "fullDescription": "A sales management platform built to organize customer relationships, track interactions, manage opportunities and view individual sales results. The interface is mobile-optimized, with a sales dashboard and navigation between the app's areas.",
         "features": [
           "Sales performance dashboard",
@@ -291,19 +292,22 @@
         "objective": "Serve as a technical business card, demonstrating mastery of React, animations, and UI/UX best practices."
       },
       "gestao": {
-        "title": "Sales Management System",
+        "title": "Sistema-PRO · Pro Vendas",
         "categoryKey": "webapp",
-        "description": "A web system designed to organize sales, customers, and business information in a single platform.",
-        "fullDescription": "A web app built for sales teams, making it possible to register customers, record sales, and track daily commercial flow in an organized way. The goal was to replace manual controls (scattered spreadsheets) with one centralized interface.",
+        "description": "Sales management in 100% front-end HTML, CSS and vanilla JavaScript — no build, no database: data in the browser, backup, demo seed and printable receipt.",
+        "fullDescription": "Sales management system built with pure HTML, CSS and JavaScript — no framework, no build, no server. Sales with stock deduction and commission, products with SKU and minimum stock, salespeople with goals, KPI dashboard with hand-rolled SVG charts and light/dark themes. Data lives in localStorage with snapshot and rollback; the system exports/imports validated JSON backups, exports the filtered history as CSV, has a restorable demo seed, undo for deletions, keyboard shortcuts, archiving without erasing history, commissions by period and a printable receipt. Its own signature: a “REGISTERED” stamp when a sale is recorded and a cash-register tape on the sidebar.",
         "features": [
-          "Customer registration and management",
-          "Sales history and logging",
-          "Whole sales flow organized in one screen",
-          "Interface designed for quick daily use"
+          "Sales with stock deduction, commission and printable receipt (80mm)",
+          "Validated JSON backup and filtered-history CSV export",
+          "Restorable demo seed and undo deletions via toast",
+          "Archive products/salespeople without erasing sales history",
+          "Commissions by period and negative-margin alerts",
+          "Keyboard shortcuts, currency mask and mobile navigation",
+          "“REGISTERED” stamp and cash-register tape — its own identity"
         ],
-        "challenges": "Structuring sales and customer data neatly using only base technologies (plain HTML, CSS, and JavaScript) with no framework to manage state.",
-        "solution": "Careful data modeling in JavaScript and direct DOM manipulation to keep the interface reactive and synchronized with stored information.",
-        "objective": "Ease the sales team's routine by reducing errors and rework caused by scattered manual controls."
+        "challenges": "Keeping a complete, trustworthy sales system in the browser alone: data integrity without a database, legacy format migrations and no sale lost when records are deleted.",
+        "solution": "Layered architecture (core/store/services/ui) with snapshot and rollback on every write, migration with prior backup, soft delete and a functional test suite covering backup, seed, undo and sales logic.",
+        "objective": "Prove a complete commercial product can be built on the web platform alone — and showcase logic, UX and care with data."
       },
       "watchhub": {
         "title": "Watch Hub",
@@ -323,15 +327,14 @@
       "publibus": {
         "title": "PUBLI-BUS",
         "categoryKey": "fullstack",
-        "description": "A platform for managing bus advertising, controlling advertisers, campaigns, and ad spaces.",
+        "description": "Full-stack transit-advertising platform: advertisers, campaigns and bus advertising spaces, with JWT authentication, access roles and a media player.",
         "fullDescription": "A system designed to simplify the management of advertising campaigns on buses. The platform centralizes advertiser, campaign, and ad-space data, offering an admin interface to track and organize operations more efficiently.",
         "features": [
-          "Advertiser registration and management",
-          "Campaign creation and management",
-          "Control of display spaces and devices",
-          "Authentication and user management system",
-          "Dashboard for tracking key information",
-          "Frontend, API, and database integration"
+          "Advertisers, campaigns and ad spaces with access roles",
+          "JWT authentication with bcrypt and Zod validation",
+          "Validated media uploads (Multer + Supabase Storage)",
+          "FREE/PLUS/PRO plans and offline media player",
+          "API smoke tests and REST API documented in code"
         ],
         "challenges": "Building a complete application that connects the frontend to the backend and the database while keeping data secure, organized, and in sync.",
         "solution": "A full stack architecture using React on the frontend, Node.js and Express on the backend, Prisma for database access, and authentication for access control.",
@@ -396,25 +399,85 @@
         "challenges": "Creating an authentication experience that feels modern and pleasant without overdoing visual elements that could hurt usability.",
         "solution": "Subtle CSS/JS micro-interactions, clear visual hierarchy between fields and buttons, and usability tests focused on reducing fill friction.",
         "objective": "Demonstrate UI/UX best practices applied to a critical flow: user sign-in."
+      },
+      "equinos": {
+        "title": "Equinos",
+        "categoryKey": "aiTool",
+        "description": "Full-stack PWA that analyzes horses from a photograph with vision AI: apparent identification, body condition score from 1 to 9, conformation, posture and attention points.",
+        "fullDescription": "Mobile-first application (React/Vite/Tailwind + Node/Express/Prisma/PostgreSQL) where the user photographs or uploads a picture of the horse and receives a structured analysis generated by vision AI (Anthropic Claude): apparent identification, body condition score on a 1–9 scale, conformation and posture, and attention points to follow up. Uploads validated by magic bytes, JWT auth with refresh, rate limiting and photos in S3-compatible storage with disk fallback. Private repository — happy to present the code and demo in an interview.",
+        "features": [
+          "Photo analysis with vision AI (Anthropic Claude)",
+          "Body score 1–9, conformation, posture and attention points",
+          "Magic-byte upload validation and rate limiting",
+          "JWT with refresh token and Zod validation",
+          "Mobile-first PWA with camera capture"
+        ],
+        "technicalDifferential": "Vision AI applied to a real domain with structured, validated output — not a generic chat: the model answers in a fixed schema the UI renders as a report."
+      },
+      "dashboard": {
+        "title": "GitHub Dev Dashboard",
+        "categoryKey": "fullstack",
+        "description": "Dashboard that analyzes GitHub profiles and repositories with activity metrics and AI-generated summaries (Gemini).",
+        "fullDescription": "React 19/Vite application with a Python/FastAPI API and PostgreSQL that collects GitHub API data, computes repository and activity metrics and generates summaries with Google Gemini. It has automated tests and CI; the public demo is front-end only and needs its own backend for live data.",
+        "features": [
+          "Repository and activity metrics via the GitHub API",
+          "Summaries and insights generated with Google Gemini",
+          "FastAPI API with PostgreSQL and automated tests",
+          "CI on GitHub Actions"
+        ],
+        "technicalDifferential": "GitHub API integration combined with AI to turn raw repository data into a fast read of a technical profile."
+      },
+      "seiko": {
+        "title": "Seiko Catalog",
+        "categoryKey": "webapp",
+        "description": "Digital Seiko watch catalog for a jewelry store: a model showcase with navigation designed for customers at the counter and on mobile.",
+        "fullDescription": "Real delivery for jewelry and watch retail: a digital catalog of Seiko models with visual product presentation, organization by line and fast navigation, built to support in-person service and sharing with customers.",
+        "features": [
+          "Model showcase organized by line",
+          "Fast, responsive mobile navigation",
+          "Product-focused visual presentation"
+        ],
+        "objective": "Support the jewelry store's service with an agile digital catalog instead of outdated printed material."
+      },
+      "holding": {
+        "title": "Holding Vera Global",
+        "categoryKey": "webapp",
+        "description": "Corporate website for a holding company: company presentation, areas of activity and contact channels with a corporate identity.",
+        "fullDescription": "Real delivery of a corporate website for Holding Vera Global, presenting the company and its areas of activity, with corporate visual identity and contact channels in a responsive layout.",
+        "features": [
+          "Corporate presentation and areas of activity",
+          "Corporate visual identity",
+          "Responsive layout and contact channels"
+        ],
+        "objective": "Give the holding a professional digital presence, with credibility for partners and clients."
       }
-    }
+    },
+    "featured": "Featured",
+    "others": "Other projects",
+    "all": "All",
+    "demoAccount": "Demo account",
+    "privateRepo": "Private repository — happy to present it in an interview"
   },
   "contact": {
     "sectionLabel": "CONTACTS",
     "title": "Let's build",
     "titleHighlight": "something",
-    "subtitle": "I'm not a fan of forms. Talk to me through the terminal.",
+    "subtitle": "Talk to me through the terminal — or directly via the links below.",
     "terminalTitle": "gustavo@contato — zsh",
     "boot": "system ready. type 'help' to see available commands.",
     "placeholder": "type 'help'...",
     "commandError": "command not found: \"{{cmd}}\". type 'help'.",
     "helpCommand": "available commands:",
     "whoami": [
-      "Gustavo Leão — Software Engineering student (UniCesumar).",
-      "Front-end focus: React, TypeScript, JavaScript, HTML & CSS.",
-      "Ponta Grossa, Paraná — looking for an internship or junior role."
+      "Gustavo Leão — Full-Stack Developer and Software Engineering student (UniCesumar).",
+      "React · TypeScript · Node.js · Java · PostgreSQL.",
+      "Ponta Grossa, Paraná, Brazil — looking for an internship or junior role, on-site or remote."
     ],
-    "skills": "React · TypeScript · JavaScript · HTML · CSS · Responsive Web Design"
+    "skills": "React · TypeScript · Node.js · Java · Spring Boot · PostgreSQL · Prisma",
+    "downloadResume": "Download résumé (PDF)",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub"
   },
   "notFound": {
     "title": "Page Not Found",
@@ -460,8 +523,8 @@
     },
     "evidence": "Evidence from my résumé",
     "evidenceNone": "Listed on my résumé; no specific project attached yet.",
-    "noPercent": "No percentage defined yet — showing level only.",
-    "disclaimer": "Percentages are a self-assessment based on the projects and courses listed on my résumé. They are not objective metrics or certifications.",
+    "noPercent": "Qualitative level, no percentage.",
+    "disclaimer": "Levels are qualitative (consolidated, in practice, learning) and based on the projects and courses listed — no self-assessment percentages.",
     "projectsTitle": "Where I used each technology",
     "projectsHint": "Tap a project to see the technologies involved.",
     "clearFilter": "Clear filter",
@@ -477,10 +540,14 @@
       "ironlog": "Full stack app in Java/Spring Boot, React and PostgreSQL: missions, workouts and XP progression with domain rules on the backend.",
       "codereview": "FastAPI code reviewer that combines static analysis and Google Gemini, with a quality report and Pytest tests.",
       "crm": "Full-stack sales management system: customers, service records, opportunities, goals and agenda. Node/Express API with PostgreSQL via Prisma and a React front end built with Vite.",
-      "lumen": "30 interactive animations with real-time controls and a GLSL shader playground. No external dependencies, with automated tests.",
+      "lumen": "36 interactive animations with real-time controls, a GLSL shader playground and studio. Zero runtime dependencies, offline PWA.",
       "mercurio": "Five interactive experiments in liquid matter and particle simulation, driven by mouse, clicks and live settings.",
       "watchhub": "Watch catalog with a responsive interface, React component architecture and REST API consumption.",
-      "portfolio": "This personal site, built with React and Vite, focused on performance, responsiveness and user experience."
+      "portfolio": "This personal site, built with React and Vite, focused on performance, responsiveness and user experience.",
+      "publibus": "Full-stack transit-advertising platform: advertisers, campaigns and spaces, with JWT, access roles, validated uploads and API tests.",
+      "finanly": "Full-stack personal finance: imports PDF bank statements, categorizes with per-line confidence, splits essential vs non-essential, goals and AI analysis.",
+      "equinos": "Full-stack PWA that analyzes horses from photos with vision AI: body score, conformation and attention points. Private repository.",
+      "sistemapro": "Sales management in pure HTML/CSS/JS: JSON backup, demo seed, undo deletions, shortcuts, commissions by period and printable receipt."
     }
   },
   "credentials": {

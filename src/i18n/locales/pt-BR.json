@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Gustavo Leão — Desenvolvedor Front-end",
-    "description": "Gustavo Leão — Desenvolvedor Front-end especializado em React, Vite e interfaces modernas. Criando experiências digitais de alta qualidade com foco em performance e UX.",
-    "keywords": "Gustavo Leão, Desenvolvedor Front-end, React, JavaScript, HTML, CSS, Vite, UI/UX, Portfólio",
-    "ogTitle": "Gustavo Leão — Desenvolvedor Front-end",
-    "ogDescription": "Desenvolvedor Front-end especializado em React e tecnologias modernas. Construo interfaces rápidas e intuitivas."
+    "title": "Gustavo Leão — Desenvolvedor Full-Stack",
+    "description": "Gustavo Leão — Desenvolvedor Full-Stack (React, TypeScript, Node.js e Java) em Ponta Grossa, buscando estágio ou vaga júnior, presencial ou remoto. Projetos com demos ao vivo, APIs, PostgreSQL e IA aplicada.",
+    "keywords": "Gustavo Leão, Desenvolvedor Full-Stack, React, TypeScript, Node.js, Java, Spring Boot, PostgreSQL, Ponta Grossa, Portfólio",
+    "ogTitle": "Gustavo Leão — Desenvolvedor Full-Stack",
+    "ogDescription": "React · TypeScript · Node.js · Java. Buscando estágio/júnior em Ponta Grossa ou remoto — projetos full-stack com demos ao vivo."
   },
   "language": {
     "selectorLabel": "Selecionar idioma",
@@ -23,37 +23,38 @@
   },
   "loader": {
     "loading": "CARREGANDO PORTFÓLIO",
-    "role": "DESENVOLVEDOR FRONT-END"
+    "role": "DESENVOLVEDOR FULL-STACK"
   },
   "hero": {
-    "available": "DISPONÍVEL PARA PROJETOS",
+    "available": "BUSCANDO ESTÁGIO/JÚNIOR · PONTA GROSSA OU REMOTO",
     "headline": [
       "DESENVOLVEDOR",
-      "FRONT-END"
+      "FULL-STACK"
     ],
-    "description": "Desenvolvedor focado na criação de aplicações web modernas, responsivas e funcionais. Transformo ideias em experiências digitais utilizando React, JavaScript e tecnologias atuais.",
+    "description": "Construo aplicações web completas — interface, API e banco de dados — com React, TypeScript, Node.js e Java. Estudante de Engenharia de Software em Ponta Grossa, buscando estágio ou vaga júnior, presencial ou remoto.",
     "viewProjects": "Ver Projetos",
     "contact": "Contato",
     "scrollDown": "SAIBA MAIS",
     "stats": {
       "labels": {
         "projects": "Projetos",
-        "technology": "Tecnologia",
+        "technology": "Stack",
         "education": "Formação"
       },
       "values": {
         "education": "Engenharia de Software"
       }
-    }
+    },
+    "downloadResume": "Baixar currículo"
   },
   "about": {
     "sectionLabel": "// SOBRE MIM",
-    "badge": "DESENVOLVEDOR FRONT-END",
-    "terminalLine": "const dev = { nome: 'Gustavo Leão', foco: 'front-end', status: 'em evolução' };",
+    "badge": "DESENVOLVEDOR FULL-STACK",
+    "terminalLine": "const dev = { nome: 'Gustavo Leão', foco: 'full-stack', status: 'buscando estágio/júnior' };",
     "titleStart": "Desenvolvedor",
-    "titleHighlight": "Front-end",
-    "paragraph1": "Sou estudante de Engenharia de Software e desenvolvedor focado em criar aplicações web modernas, responsivas e funcionais. Gosto de transformar ideias em interfaces bem estruturadas e experiências simples de utilizar.",
-    "paragraph2": "Atualmente, estou aprofundando meus conhecimentos em React, TypeScript, APIs e desenvolvimento Full Stack, sempre colocando o aprendizado em prática através de projetos próprios.",
+    "titleHighlight": "Full-Stack",
+    "paragraph1": "Sou estudante de Engenharia de Software e desenvolvedor full-stack: construo aplicações web completas, da interface em React à API e ao banco de dados. Gosto de transformar ideias em produtos que funcionam de verdade, com demos públicas e código aberto.",
+    "paragraph2": "Hoje trabalho com React e TypeScript no front-end, Node.js/Express e Java/Spring Boot no back-end, PostgreSQL com Prisma e Flyway nos dados — e IA aplicada em projetos como o Equinos e o Code Review AI. Busco estágio ou vaga júnior em Ponta Grossa ou remoto.",
     "values": {
       "precision": {
         "title": "Precisão",
@@ -96,13 +97,13 @@
     "sectionLabel": "// EXPERIÊNCIA",
     "titleStart": "A",
     "titleHighlight": "Trajetória",
-    "description": "Estudante de Engenharia de Software (4º período) na UniCesumar, com foco em front-end — React, JavaScript, HTML5 e CSS3 — evoluindo para full-stack com Node.js, TypeScript e PostgreSQL. Buscando estágio ou posição júnior em desenvolvimento web, front-end ou software.",
+    "description": "Estudante de Engenharia de Software (4º período) na UniCesumar e desenvolvedor full-stack — React, TypeScript, Node.js, Java e PostgreSQL. Buscando estágio ou posição júnior em Ponta Grossa ou remoto, com disponibilidade manhã e tarde até 18h30.",
     "branchEducation": "Formação",
     "mergeText": "Vamos construir algo",
     "roles": {
       "freelance": {
         "period": "Em paralelo à graduação",
-        "role": "Desenvolvedor Front-end Freelancer",
+        "role": "Desenvolvedor Full-Stack Freelancer",
         "company": "Projetos autônomos",
         "badge": "Freelance",
         "desc": "Projetos autônomos, em paralelo à graduação.",
@@ -214,10 +215,10 @@
       "lumen": {
         "title": "LUMEN LAB",
         "categoryKey": "interactiveLab",
-        "description": "Laboratório interativo para explorar animações, computação gráfica e experiências visuais direto no navegador, com 15 experiências entre partículas, física, shaders, 3D e animações generativas.",
-        "fullDescription": "Um laboratório interativo dedicado à exploração de animações, computação gráfica e experiências visuais diretamente no navegador. Reúne 15 experiências divididas em categorias como partículas, física, shaders, renderização 3D e animações generativas.",
+        "description": "Laboratório interativo para explorar animações, computação gráfica e experiências visuais direto no navegador, com 36 animações entre partículas, física, shaders, 3D e animações generativas.",
+        "fullDescription": "Um laboratório interativo dedicado à exploração de animações, computação gráfica e experiências visuais diretamente no navegador. Reúne 36 animações divididas em categorias como partículas, física, shaders, renderização 3D e animações generativas.",
         "features": [
-          "15 experiências gráficas interativas",
+          "36 animações interativas (Canvas 2D, WebGL2 e GLSL)",
           "Simulações de partículas e física",
           "Shaders GLSL e renderização com WebGL2",
           "Playground com editor de shaders",
@@ -247,22 +248,22 @@
       "finanly": {
         "title": "Finan.ly",
         "categoryKey": "fullstack",
-        "description": "Plataforma de gestão financeira pessoal que centraliza informações, organiza movimentações e transforma dados em decisões melhores, com dashboard, gráficos e análise de gastos.",
-        "fullDescription": "Uma plataforma de gestão financeira pessoal desenvolvida para centralizar informações financeiras, organizar movimentações e transformar dados em decisões melhores. A aplicação apresenta um dashboard com indicadores, gráficos, receitas, despesas, categorias e análise das movimentações.",
+        "description": "Finanças pessoais full-stack: importa o extrato em PDF, categoriza cada lançamento, separa essencial de não essencial e mostra para onde o dinheiro vai — com metas, limites e IA de análise.",
+        "fullDescription": "Plataforma de gestão financeira pessoal (React/TypeScript + Node/Express + PostgreSQL/Prisma) que importa extratos bancários em PDF, categoriza automaticamente com nível de confiança por linha e revisão assistida, aprende com as correções do usuário e separa gastos essenciais de não essenciais. Tem metas, limites por categoria, histórico com desfazer e uma IA que analisa os dados e responde perguntas sobre as finanças.",
         "features": [
-          "Dashboard financeiro com indicadores",
-          "Visualização de receitas e despesas",
-          "Acompanhamento do saldo líquido",
-          "Gráficos financeiros",
-          "Organização por categorias e análise de gastos",
-          "Visualização de despesas recorrentes"
+          "Importação de extrato bancário em PDF com categorização automática",
+          "Confiança por linha e fila de revisão com aceite em lote",
+          "Aprendizado de direção: o sistema aprende com as correções",
+          "Essencial × não essencial, metas e limites por categoria",
+          "Histórico de alterações com desfazer",
+          "IA de análise e chat sobre as finanças, PWA instalável"
         ],
-        "technicalDifferential": "Aplicação full stack com separação entre frontend e backend, modelagem de dados e integração com banco de dados relacional. O backend está conectado ao PostgreSQL e o dashboard é integrado à aplicação."
+        "technicalDifferential": "Pipeline de importação com parsing de PDF, regras de categorização com confiança, aprendizado a partir das correções do usuário e atualização otimista na revisão — front e back em TypeScript, com testes automatizados e CI."
       },
       "crm": {
         "title": "CRM de Vendas",
         "categoryKey": "fullstack",
-        "description": "Plataforma de gestão comercial para organizar clientes, acompanhar atendimentos e oportunidades e visualizar resultados de vendas, com interface otimizada para dispositivos móveis.",
+        "description": "Plataforma de gestão comercial para organizar clientes, acompanhar atendimentos e oportunidades e visualizar resultados de vendas, com interface otimizada para dispositivos móveis. Demo pública com conta de teste — entre e explore.",
         "fullDescription": "Uma plataforma de gestão comercial desenvolvida para organizar relacionamentos com clientes, acompanhar atendimentos, gerenciar oportunidades e visualizar resultados individuais de vendas. A interface é otimizada para dispositivos móveis, com dashboard comercial e navegação entre as áreas da aplicação.",
         "features": [
           "Dashboard de desempenho comercial",
@@ -291,19 +292,22 @@
         "objective": "Servir como cartão de visitas técnico, demonstrando domínio de React, animações e boas práticas de UI/UX."
       },
       "gestao": {
-        "title": "Sistema de Gestão de Vendas",
+        "title": "Sistema-PRO · Pro Vendas",
         "categoryKey": "webapp",
-        "description": "Sistema web desenvolvido para organizar vendas, clientes e informações comerciais em uma única plataforma.",
-        "fullDescription": "Sistema web voltado para times comerciais, permitindo cadastrar clientes, registrar vendas e acompanhar o fluxo comercial do dia a dia de forma organizada. O objetivo foi substituir controles manuais (planilhas soltas) por uma interface única e centralizada.",
+        "description": "Gestão comercial 100% front-end em HTML, CSS e JavaScript puro, sem build e sem banco: dados no navegador, backup, demo e recibo imprimível.",
+        "fullDescription": "Sistema de gestão comercial construído só com HTML, CSS e JavaScript puros — sem framework, sem build, sem servidor. Vendas com baixa de estoque e comissão, produtos com SKU e estoque mínimo, vendedores com metas, dashboard de KPIs com gráficos SVG próprios e temas claro/escuro. Os dados vivem no localStorage com snapshot e rollback, e o sistema exporta/importa backup em JSON com validação, exporta o histórico filtrado em CSV, tem seed de demonstração restaurável, desfazer exclusões, atalhos de teclado, arquivamento sem apagar histórico, comissões por período e recibo imprimível em cupom. Assinatura própria: carimbo “REGISTRADO” ao registrar venda e fita do caixa na lateral.",
         "features": [
-          "Cadastro e gerenciamento de clientes",
-          "Registro e histórico de vendas",
-          "Organização do fluxo comercial em uma única tela",
-          "Interface pensada para uso rápido no dia a dia"
+          "Vendas com baixa de estoque, comissão e recibo imprimível (cupom 80mm)",
+          "Backup em JSON com validação e CSV do histórico filtrado",
+          "Seed de demonstração restaurável e desfazer exclusões pelo toast",
+          "Arquivar produto/vendedor sem apagar o histórico de vendas",
+          "Comissões acumuladas por período e alerta de margem negativa",
+          "Atalhos de teclado, máscara de moeda e navegação mobile",
+          "Carimbo “REGISTRADO” e fita do caixa — identidade própria"
         ],
-        "challenges": "Estruturar os dados de vendas e clientes de forma organizada usando apenas tecnologias base (HTML, CSS e JavaScript puro), sem um framework para gerenciar estado.",
-        "solution": "Modelagem cuidadosa dos dados em JavaScript e manipulação direta do DOM para manter a interface reativa e sincronizada com as informações cadastradas.",
-        "objective": "Facilitar a rotina do time comercial, reduzindo erros e retrabalho causados por controles manuais dispersos."
+        "challenges": "Manter um sistema comercial completo e confiável só no navegador: integridade dos dados sem banco, migrações de formatos antigos e nenhuma venda perdida ao excluir cadastros.",
+        "solution": "Arquitetura em camadas (core/store/services/ui) com snapshot e rollback a cada escrita, migração com backup prévio, soft delete e suíte de testes funcionais cobrindo backup, seed, undo e lógica comercial.",
+        "objective": "Provar que dá para entregar produto comercial completo com a base da web — e servir de vitrine de lógica, UX e cuidado com dados."
       },
       "watchhub": {
         "title": "Watch Hub",
@@ -323,15 +327,14 @@
       "publibus": {
         "title": "PUBLI-BUS",
         "categoryKey": "fullstack",
-        "description": "Plataforma para gerenciamento de publicidade em ônibus, permitindo controlar anunciantes, campanhas e espaços publicitários.",
+        "description": "Plataforma full-stack de publicidade em transporte coletivo: anunciantes, campanhas e espaços em ônibus, com autenticação JWT, papéis de acesso e player de mídia.",
         "fullDescription": "Sistema desenvolvido para facilitar o gerenciamento de campanhas publicitárias veiculadas em ônibus. A plataforma centraliza informações de anunciantes, campanhas e espaços publicitários, oferecendo uma interface administrativa para acompanhar e organizar as operações de forma mais prática e eficiente.",
         "features": [
-          "Cadastro e gerenciamento de anunciantes",
-          "Criação e gerenciamento de campanhas publicitárias",
-          "Controle de espaços e dispositivos de exibição",
-          "Sistema de autenticação e gerenciamento de usuários",
-          "Dashboard para acompanhamento das informações",
-          "Integração entre frontend, API e banco de dados"
+          "Anunciantes, campanhas e espaços publicitários com papéis de acesso",
+          "Autenticação JWT com bcrypt e validação com Zod",
+          "Upload de mídia validado (Multer + Supabase Storage)",
+          "Planos FREE/PLUS/PRO e player de mídia offline",
+          "Testes de API (smoke) e API REST documentada no código"
         ],
         "challenges": "Criar uma aplicação completa que conectasse o frontend ao backend e ao banco de dados, mantendo os dados seguros, organizados e sincronizados.",
         "solution": "Desenvolvimento de uma arquitetura full stack utilizando React no frontend, Node.js e Express no backend, Prisma para comunicação com o banco de dados e autenticação para controle de acesso.",
@@ -396,25 +399,85 @@
         "challenges": "Criar uma experiência de autenticação que parecesse moderna e agradável sem exagerar em elementos visuais que atrapalhassem a usabilidade.",
         "solution": "Uso de microinterações discretas em CSS/JS, hierarquia visual clara entre os campos e botões, e testes de usabilidade focados em reduzir a fricção do preenchimento.",
         "objective": "Demonstrar boas práticas de UI/UX aplicadas a um fluxo crítico: a entrada do usuário no sistema."
+      },
+      "equinos": {
+        "title": "Equinos",
+        "categoryKey": "aiTool",
+        "description": "PWA full-stack que analisa cavalos por fotografia com IA de visão: identificação aparente, escore corporal de 1 a 9, conformação, postura e pontos de atenção.",
+        "fullDescription": "Aplicação mobile-first (React/Vite/Tailwind + Node/Express/Prisma/PostgreSQL) em que o usuário fotografa ou envia a foto do cavalo e recebe uma análise estruturada gerada por IA de visão (Anthropic Claude): identificação aparente, escore corporal na escala de 1 a 9, conformação e postura e pontos de atenção para acompanhamento. Upload validado por magic bytes, autenticação JWT com refresh, rate limiting e fotos em armazenamento S3 compatível com fallback em disco. Repositório privado — apresento o código e a demo em entrevista.",
+        "features": [
+          "Análise por foto com IA de visão (Anthropic Claude)",
+          "Escore corporal 1–9, conformação, postura e pontos de atenção",
+          "Upload validado por magic bytes e rate limiting",
+          "JWT com refresh token e validação com Zod",
+          "PWA mobile-first com captura pela câmera"
+        ],
+        "technicalDifferential": "IA de visão aplicada a um domínio real, com saída estruturada e validada — não um chat genérico: o modelo responde num esquema fixo que a interface renderiza como laudo."
+      },
+      "dashboard": {
+        "title": "GitHub Dev Dashboard",
+        "categoryKey": "fullstack",
+        "description": "Dashboard que analisa perfis e repositórios do GitHub com métricas de atividade e resumos gerados por IA (Gemini).",
+        "fullDescription": "Aplicação React 19/Vite com API em Python/FastAPI e PostgreSQL que coleta dados da API do GitHub, calcula métricas de repositórios e atividade e gera resumos com Google Gemini. Tem testes automatizados e CI; a demo pública é só o front-end e exige backend próprio para os dados ao vivo.",
+        "features": [
+          "Métricas de repositórios e atividade via API do GitHub",
+          "Resumos e insights gerados com Google Gemini",
+          "API FastAPI com PostgreSQL e testes automatizados",
+          "CI no GitHub Actions"
+        ],
+        "technicalDifferential": "Integração com a API do GitHub combinada a IA para transformar dados brutos de repositórios em leitura rápida de perfil técnico."
+      },
+      "seiko": {
+        "title": "Catálogo Seiko",
+        "categoryKey": "webapp",
+        "description": "Catálogo digital de relógios Seiko para joalheria: vitrine de modelos com navegação pensada para o cliente no balcão e no celular.",
+        "fullDescription": "Entrega real para o varejo de joalheria e relojoaria: catálogo digital dos modelos Seiko com apresentação visual dos relógios, organização por linha e navegação rápida, feito para apoiar o atendimento presencial e o compartilhamento com clientes.",
+        "features": [
+          "Vitrine de modelos organizada por linha",
+          "Navegação rápida e responsiva para celular",
+          "Apresentação visual focada no produto"
+        ],
+        "objective": "Apoiar o atendimento da joalheria com um catálogo digital ágil, no lugar de material impresso desatualizado."
+      },
+      "holding": {
+        "title": "Holding Vera Global",
+        "categoryKey": "webapp",
+        "description": "Site institucional para holding: apresentação da empresa, áreas de atuação e canais de contato com identidade corporativa.",
+        "fullDescription": "Entrega real de site institucional para a Holding Vera Global, com apresentação da empresa e de suas áreas de atuação, identidade visual corporativa e canais de contato, em layout responsivo.",
+        "features": [
+          "Apresentação institucional e áreas de atuação",
+          "Identidade visual corporativa",
+          "Layout responsivo e canais de contato"
+        ],
+        "objective": "Dar presença digital profissional à holding, com credibilidade para parceiros e clientes."
       }
-    }
+    },
+    "featured": "Destaques",
+    "others": "Outros projetos",
+    "all": "Todos",
+    "demoAccount": "Conta demo",
+    "privateRepo": "Repositório privado — apresento em entrevista"
   },
   "contact": {
     "sectionLabel": "CONTATOS",
     "title": "Vamos construir",
     "titleHighlight": "algo",
-    "subtitle": "Não gosto de formulários. Fale comigo pelo terminal.",
+    "subtitle": "Fale comigo pelo terminal — ou direto pelos links abaixo.",
     "terminalTitle": "gustavo@contato — zsh",
     "boot": "sistema pronto. digite 'help' para ver os comandos.",
     "placeholder": "digite 'help'...",
     "commandError": "comando não encontrado: \"{{cmd}}\". digite 'help'.",
     "helpCommand": "comandos disponíveis:",
     "whoami": [
-      "Gustavo Leão — Estudante de Engenharia de Software (UniCesumar).",
-      "Foco em front-end: React, TypeScript, JavaScript, HTML e CSS.",
-      "Ponta Grossa, Paraná — buscando estágio ou vaga júnior."
+      "Gustavo Leão — Desenvolvedor Full-Stack e estudante de Engenharia de Software (UniCesumar).",
+      "React · TypeScript · Node.js · Java · PostgreSQL.",
+      "Ponta Grossa, Paraná — buscando estágio ou vaga júnior, presencial ou remoto."
     ],
-    "skills": "React · TypeScript · JavaScript · HTML · CSS · Web Design Responsivo"
+    "skills": "React · TypeScript · Node.js · Java · Spring Boot · PostgreSQL · Prisma",
+    "downloadResume": "Baixar currículo (PDF)",
+    "emailLabel": "E-mail",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub"
   },
   "notFound": {
     "title": "Página Não Encontrada",
@@ -460,8 +523,8 @@
     },
     "evidence": "Evidências no currículo",
     "evidenceNone": "Listada no currículo; ainda sem projeto específico associado.",
-    "noPercent": "Percentual ainda não definido — apresento apenas o nível.",
-    "disclaimer": "Os percentuais são uma autoavaliação baseada nos projetos e cursos citados no currículo. Não são métricas objetivas nem certificações.",
+    "noPercent": "Nível qualitativo, sem percentual.",
+    "disclaimer": "Os níveis são qualitativos (consolidado, em prática, em aprendizado) e baseados nos projetos e cursos citados — sem percentuais de autoavaliação.",
     "projectsTitle": "Onde usei cada tecnologia",
     "projectsHint": "Toque num projeto para ver as tecnologias envolvidas.",
     "clearFilter": "Limpar filtro",
@@ -477,10 +540,14 @@
       "ironlog": "Aplicação full stack em Java/Spring Boot, React e PostgreSQL: missões, treinos e progressão por XP com regras de domínio no backend.",
       "codereview": "Revisor de código em FastAPI que une análise estática e Google Gemini, com relatório de qualidade e testes em Pytest.",
       "crm": "Sistema full-stack de gestão comercial: clientes, atendimentos, oportunidades, metas e agenda. API Node/Express com PostgreSQL via Prisma e front em React com Vite.",
-      "lumen": "30 animações interativas com controles em tempo real e playground de shaders GLSL. Sem dependências externas e com testes automatizados.",
+      "lumen": "36 animações interativas com controles em tempo real, playground e Estúdio de shaders GLSL. Zero dependências em runtime, PWA offline.",
       "mercurio": "Cinco experimentos interativos de matéria líquida e simulação de partículas, controlados por mouse, cliques e ajustes em tempo real.",
       "watchhub": "Catálogo de relógios com interface responsiva, arquitetura de componentes React e consumo de API REST.",
-      "portfolio": "Este site pessoal em React e Vite, com foco em performance, responsividade e experiência do usuário."
+      "portfolio": "Este site pessoal em React e Vite, com foco em performance, responsividade e experiência do usuário.",
+      "publibus": "Plataforma full-stack de publicidade em transporte coletivo: anunciantes, campanhas e espaços, com JWT, papéis de acesso, upload validado e testes de API.",
+      "finanly": "Finanças pessoais full-stack: importa extrato em PDF, categoriza com confiança por linha, separa essencial de não essencial, metas e IA de análise.",
+      "equinos": "PWA full-stack de análise de cavalos por fotografia com IA de visão: escore corporal, conformação e pontos de atenção. Repositório privado.",
+      "sistemapro": "Gestão comercial 100% front-end (HTML/CSS/JS puro): backup JSON, seed demo, desfazer exclusões, atalhos, comissões por período e recibo imprimível."
     }
   },
   "credentials": {
