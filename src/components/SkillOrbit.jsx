@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useReducedMotion, useInView, animate } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useReducedMotion, } from "framer-motion";
 import { ArrowUpRight, Info, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CATEGORIES, SKILLS, EVIDENCE, TIERS, PROJECTS } from "@/data/profile";
@@ -48,54 +48,6 @@ function useMediaQuery(q) {
     return () => mq.removeEventListener("change", h);
   }, [q]);
   return m;
-}
-
-function Counter({ value }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const [v, setV] = useState(reduce ? value : 0);
-  useEffect(() => {
-    if (!inView || reduce) return setV(value);
-    const c = animate(0, value, { duration: 0.9, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
-    return () => c.stop();
-  }, [inView, value, reduce]);
-  return <span ref={ref}>{v}%</span>;
-}
-
-// Indicador circular com marcas de escala e brilho na cor do nível
-function LevelRing({ level, size = 92, stroke = 6, tier = "consolidated" }) {
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const col = TIER_COLOR[tier];
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r - stroke - 2} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="2" strokeDasharray="1 4.2" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={stroke} />
-        <motion.circle
-          key={level}
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke={col}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          style={{ filter: `drop-shadow(0 0 5px ${col}99)` }}
-          initial={{ strokeDashoffset: c }}
-          animate={{ strokeDashoffset: c - (level / 100) * c }}
-          transition={{ duration: 0.9, ease: EASE }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-sm font-mono font-semibold text-slate-100 tabular-nums">
-          <Counter key={level} value={level} />
-        </span>
-      </div>
-    </div>
-  );
 }
 
 function TierChip({ tier, t }) {
@@ -162,11 +114,9 @@ function DetailPanel({ skill, t, onProject, activeProject, onPick }) {
             <span className="text-xs font-mono text-slate-500">{t("skills.usedIn", { p: nProj, c: nCourse })}</span>
           </div>
         </div>
-        {skill.level != null && <LevelRing level={skill.level} size={76} stroke={5} tier={skill.tier} />}
       </div>
 
       <p className="mt-4 text-[13px] leading-relaxed text-slate-400">{t(`skills.tiers.${skill.tier}.desc`)}</p>
-      {skill.level == null && <p className="mt-2 text-xs font-mono text-slate-500">{t("skills.noPercent")}</p>}
 
       <div className="mt-5">
         <div className="mb-2 text-[11px] font-mono tracking-[0.2em] text-slate-500 uppercase">{t("skills.evidence")}</div>
@@ -298,7 +248,7 @@ function Panorama({ t }) {
 }
 
 function Indicators({ t, cat, selectedId, dimSet, onPick, mobile }) {
-  const list = SKILLS.filter((s) => s.level != null && (cat === "all" || s.cat === cat));
+  const list = SKILLS.filter((s) => cat === "all" || s.cat === cat);
   return (
     <div>
       <div className="mb-3 text-[11px] font-mono tracking-[0.2em] text-slate-500 uppercase">{t("skills.indicators")}</div>
@@ -316,17 +266,7 @@ function Indicators({ t, cat, selectedId, dimSet, onPick, mobile }) {
             >
               <s.Icon className="h-4 w-4 shrink-0" style={{ color: s.color }} />
               <span className="w-[104px] shrink-0 text-[13px] text-slate-200">{s.short}</span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                <motion.span
-                  className="block h-full rounded-full"
-                  style={{ background: TIER_COLOR[s.tier], boxShadow: `0 0 10px ${TIER_COLOR[s.tier]}88` }}
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${s.level}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, ease: EASE }}
-                />
-              </span>
-              <span className="w-10 text-right font-mono text-xs text-slate-300">{s.level}%</span>
+              <span className="ml-auto"><TierChip tier={s.tier} t={t} /></span>
             </button>
           ))}
         </div>
@@ -344,7 +284,8 @@ function Indicators({ t, cat, selectedId, dimSet, onPick, mobile }) {
                 s.id === selectedId ? "border-cyan-400/40 bg-slate-900/80" : "border-white/[0.07] bg-slate-950/70"
               }`}
             >
-              <LevelRing level={s.level} size={72} stroke={5} tier={s.tier} />
+              <s.Icon className="h-8 w-8" style={{ color: s.color }} />
+              <TierChip tier={s.tier} t={t} />
               <span className="text-xs leading-tight text-slate-300">{s.short}</span>
             </motion.button>
           ))}
@@ -436,9 +377,7 @@ function OrbitView({ t, selected, selectedId, setSelectedId, cat, dimSet, active
             <span className="mt-0.5 font-mono text-[11px]" style={{ color: TIER_COLOR[selected.tier] }}>
               {activeProject
                 ? `${projectMembers.length} ${t("skills.tech")}`
-                : selected.level != null
-                  ? `${selected.level}%`
-                  : t(`skills.tiers.${selected.tier}.short`)}
+                : t(`skills.tiers.${selected.tier}.short`)}
             </span>
           </div>
 
@@ -531,7 +470,6 @@ function LaneView({ t, cat, selectedId, setSelectedId, dimSet, detail }) {
             >
               <s.Icon className="h-6 w-6" style={{ color: s.color }} />
               <span className="text-center text-xs leading-tight text-slate-200">{s.short}</span>
-              {s.level != null && <span className="font-mono text-[11px]" style={{ color: TIER_COLOR[tier] }}>{s.level}%</span>}
             </button>,
           );
           if (i === rowEnd) {
