@@ -4,7 +4,7 @@
   <strong>Desenvolvedor Full-Stack • Estudante de Engenharia de Software</strong>
 </p>
 <p align="center">
-  React · TypeScript · Node.js · Java · PostgreSQL — Ponta Grossa, PR · buscando estágio/júnior, presencial ou remoto
+  React · TypeScript · Node.js · PostgreSQL — Ponta Grossa, PR · buscando estágio/júnior, presencial ou remoto
 </p>
 <p align="center">
   <a href="https://gustavol.vercel.app/">Portfólio ao vivo</a> •
@@ -28,7 +28,7 @@ Construo aplicações web completas — interface, API e banco de dados. Este po
 ## Stack
 
 - **Front-end:** React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite
-- **Back-end:** Node.js, Express, Java, Spring Boot, Python, FastAPI, APIs REST, JWT
+- **Back-end:** Node.js, Express, PostgreSQL, Prisma, APIs REST, JWT (estudando Java/Spring Boot e Python/FastAPI)
 - **Dados:** PostgreSQL, Prisma, Flyway
 - **Ferramentas:** Git/GitHub, GitHub Actions, Docker, Vercel, Render
 

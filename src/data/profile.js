@@ -103,7 +103,7 @@ export const SKILLS = [
   // ── Back-end
   { id: "node", name: "Node.js", short: "Node.js", cat: "backend", tier: "practice", Icon: SiNodedotjs, color: "#5FA04E", evidence: ["ifrsNode", "publibus", "finanly", "crm", "equinos"] },
   { id: "express", name: "Express.js", short: "Express", cat: "backend", tier: "practice", Icon: SiExpress, color: "#E5E7EB", evidence: ["publibus", "finanly", "crm", "equinos"] },
-  { id: "springboot", name: "Spring Boot", short: "Spring Boot", cat: "backend", tier: "practice", Icon: SiSpringboot, color: "#6DB33F", evidence: ["ironlog", "uni"] },
+  { id: "springboot", name: "Spring Boot", short: "Spring Boot", cat: "backend", tier: "learning", Icon: SiSpringboot, color: "#6DB33F", evidence: ["ironlog", "uni"] },
   { id: "fastapi", name: "FastAPI", short: "FastAPI", cat: "backend", tier: "practice", Icon: SiFastapi, color: "#009688", evidence: ["codereview"] },
   { id: "auth", name: "Autenticação e sessões (Spring Security)", short: "Autenticação", cat: "backend", tier: "practice", Icon: SiSpringsecurity, color: "#6DB33F", evidence: ["ironlog"] },
   { id: "gemini", name: "Google Gemini (IA aplicada)", short: "Gemini", cat: "backend", tier: "practice", Icon: SiGooglegemini, color: "#8E75B2", evidence: ["codereview"] },

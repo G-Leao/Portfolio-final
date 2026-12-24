@@ -10,7 +10,6 @@ import {
 import {
   ArrowRight,
   Mail,
-  Sparkles,
   Code2,
   Braces,
   FileCode2,
@@ -23,24 +22,18 @@ import { downloadResume } from "@/lib/downloadResume";
 const NAME = "Gustavo Leão";
 
 const STATS = [
-  {
-    id: "projects",
-    suffix: "+",
-    counter: true,
-    size: "text-xl md:text-2xl",
-  },
-  { id: "technology", value: "React · Node · Java", size: "text-[0.65rem] leading-tight sm:text-xs md:text-sm" },
-  {
-    id: "education",
-    valueKey: "hero.stats.values.education",
-    size: "text-[0.6rem] leading-tight sm:text-xs md:text-sm",
-  },
+  { id: "projects", suffix: "+", counter: true },
+  { id: "demos", value: "6+" },
+  { id: "education", valueKey: "hero.stats.values.education" },
 ];
+
+// Stack principal — só o que ele domina e usa nos projetos.
+const STACK_CHIPS = ["React", "TypeScript", "Node.js", "PostgreSQL"];
 
 const FLOATING_TAGS = [
   { label: "React", icon: Code2, className: "top-[16%] left-[6%] xl:left-[10%]", duration: 6, delay: 0 },
   { label: "Node.js", icon: Braces, className: "top-[22%] right-[5%] xl:right-[9%]", duration: 7, delay: 0.4 },
-  { label: "Java", icon: FileCode2, className: "bottom-[20%] right-[9%] xl:right-[13%]", duration: 6.5, delay: 0.8 },
+  { label: "TypeScript", icon: FileCode2, className: "bottom-[20%] right-[9%] xl:right-[13%]", duration: 6.5, delay: 0.8 },
 ];
 
 // Pontos do background — gerados uma vez, no cliente, para evitar mismatch de hydration.
@@ -138,7 +131,7 @@ export default function Home({ onNavigate, activePage }) {
       ref={sectionRef}
       
       data-active={activePage}
-      className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-14 pb-4"
+      className="relative w-full min-h-[100svh] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-24 pb-20"
     >
       {/* ===== BACKGROUND ===== */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -258,15 +251,18 @@ export default function Home({ onNavigate, activePage }) {
         {/* Badge */}
         <motion.div
           variants={fadeUp}
-          className="group inline-flex items-center gap-2 px-4 py-1 rounded-full border border-cyan-400/20 bg-cyan-500/5 backdrop-blur-sm mb-3 md:mb-5 transition-colors duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
+          className="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-2 sm:px-5 rounded-2xl sm:rounded-full border border-cyan-400/20 bg-cyan-500/5 backdrop-blur-sm mb-6 md:mb-8 max-w-full transition-colors duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10"
         >
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75 animate-ping" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300" />
           </span>
-          <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-          <span className="text-[11px] font-mono tracking-[0.25em] text-cyan-300/90">
-            {t("hero.available")}
+          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-cyan-200">
+            {t("hero.availableRole")}
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline-block h-3 w-px bg-cyan-400/30" />
+          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-cyan-300/70">
+            {t("hero.availablePlace")}
           </span>
         </motion.div>
 
@@ -313,23 +309,41 @@ export default function Home({ onNavigate, activePage }) {
         {/* Nome */}
         <motion.h2
           variants={fadeUp}
-          className="mt-2 md:mt-3 text-lg sm:text-2xl md:text-3xl lg:text-4xl font-heading font-medium text-slate-100"
+          className="mt-4 md:mt-5 flex items-center gap-3 sm:gap-4 text-lg sm:text-2xl md:text-3xl font-heading font-medium text-slate-100"
         >
+          <span aria-hidden="true" className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-cyan-400/60" />
           {NAME}
+          <span aria-hidden="true" className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-cyan-400/60" />
         </motion.h2>
 
         {/* Descrição */}
         <motion.p
           variants={fadeUp}
-          className="mt-3 md:mt-4 text-xs sm:text-sm md:text-base text-slate-400 max-w-xl mx-auto leading-relaxed px-2"
+          className="mt-4 md:mt-5 text-sm md:text-base text-slate-400 max-w-xl mx-auto leading-relaxed px-2 text-balance"
         >
           {t("hero.description")}
         </motion.p>
 
+        {/* Stack principal */}
+        <motion.ul
+          variants={fadeUp}
+          aria-label="Stack principal"
+          className="mt-6 flex flex-wrap items-center justify-center gap-2"
+        >
+          {STACK_CHIPS.map((tech) => (
+            <li
+              key={tech}
+              className="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm text-xs font-mono tracking-wider text-slate-200"
+            >
+              {tech}
+            </li>
+          ))}
+        </motion.ul>
+
         {/* Botões */}
         <motion.div
           variants={fadeUp}
-          className="mt-4 md:mt-6 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 md:gap-4 justify-center w-full sm:w-auto"
+          className="mt-8 flex flex-col sm:flex-row flex-wrap items-center gap-3 justify-center w-full sm:w-auto"
         >
           <motion.div
             whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
@@ -358,21 +372,26 @@ export default function Home({ onNavigate, activePage }) {
               <Mail className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </MagneticButton>
           </motion.div>
+          <motion.div
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="w-full sm:w-auto"
+          >
+            <MagneticButton
+              onClick={downloadResume}
+              variant="secondary"
+              className="group w-full sm:w-auto"
+            >
+              <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              {t("hero.downloadResume")}
+            </MagneticButton>
+          </motion.div>
         </motion.div>
-
-        <motion.button
-          variants={fadeUp}
-          onClick={downloadResume}
-          className="mt-3 inline-flex items-center gap-2 text-xs font-mono tracking-[0.15em] text-cyan-300 hover:text-cyan-200 border border-cyan-400/30 hover:border-cyan-400/60 rounded-full px-4 py-1.5 transition-all duration-300"
-        >
-          <Download className="w-3.5 h-3.5" />
-          {t("hero.downloadResume")}
-        </motion.button>
 
         {/* Estatísticas */}
         <motion.div
           variants={fadeUp}
-          className="mt-5 md:mt-8 grid grid-cols-3 gap-3 sm:gap-8 md:gap-16 w-full max-w-lg"
+          className="mt-10 md:mt-12 grid grid-cols-3 w-full max-w-xl border-t border-white/5 pt-6 md:pt-8"
         >
           {STATS.map((s, i) => (
             <motion.div
@@ -380,16 +399,16 @@ export default function Home({ onNavigate, activePage }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.15 + i * 0.12, duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-              className="text-center"
+              className={`text-center px-2 ${i > 0 ? "border-l border-white/5" : ""}`}
             >
-              <div className={`font-heading font-bold text-gradient-subtle ${s.size}`}>
+              <div className="font-heading font-bold text-gradient-subtle text-xl sm:text-2xl md:text-3xl leading-none">
                 {s.counter
                   ? `${count}${s.suffix ?? ""}`
                   : s.valueKey
                     ? t(s.valueKey)
                     : s.value}
               </div>
-              <div className="text-[10px] font-mono tracking-[0.2em] text-slate-500 mt-1">
+              <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500 mt-2">
                 {t(`hero.stats.labels.${s.id}`).toUpperCase()}
               </div>
             </motion.div>

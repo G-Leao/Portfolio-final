@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Gustavo Leão — Full-Stack Developer",
-    "description": "Gustavo Leão — Full-Stack Developer (React, TypeScript, Node.js and Java) in Ponta Grossa, Brazil, looking for an internship or junior role, on-site or remote. Projects with live demos, APIs, PostgreSQL and applied AI.",
-    "keywords": "Gustavo Leão, Full-Stack Developer, React, TypeScript, Node.js, Java, Spring Boot, PostgreSQL, Portfolio",
+    "description": "Gustavo Leão — Full-Stack Developer (React, TypeScript, Node.js and PostgreSQL) in Ponta Grossa, Brazil, looking for an internship or junior role, on-site or remote. Projects with live demos, APIs and applied AI.",
+    "keywords": "Gustavo Leão, Full-Stack Developer, React, TypeScript, Node.js, PostgreSQL, Prisma, Portfolio",
     "ogTitle": "Gustavo Leão — Full-Stack Developer",
-    "ogDescription": "React · TypeScript · Node.js · Java. Looking for an internship/junior role in Ponta Grossa or remote — full-stack projects with live demos."
+    "ogDescription": "React · TypeScript · Node.js · PostgreSQL. Looking for an internship/junior role in Ponta Grossa or remote — full-stack projects with live demos."
   },
   "language": {
     "selectorLabel": "Select language",
@@ -26,26 +26,27 @@
     "role": "FULL-STACK DEVELOPER"
   },
   "hero": {
-    "available": "LOOKING FOR INTERNSHIP/JUNIOR · PONTA GROSSA OR REMOTE",
     "headline": [
       "FULL-STACK",
       "DEVELOPER"
     ],
-    "description": "I build complete web applications — interface, API and database — with React, TypeScript, Node.js and Java. Software Engineering student in Ponta Grossa, Brazil, looking for an internship or junior role, on-site or remote.",
+    "description": "I build complete web applications — from the interface to the API and database. Software Engineering student turning ideas into products with public demos and open code.",
     "viewProjects": "View Projects",
     "contact": "Contact",
     "scrollDown": "LEARN MORE",
     "stats": {
       "labels": {
         "projects": "Projects",
-        "technology": "Stack",
-        "education": "Education"
+        "demos": "Live demos",
+        "education": "Software Eng."
       },
       "values": {
-        "education": "Software Engineering"
+        "education": "4th term"
       }
     },
-    "downloadResume": "Download résumé"
+    "downloadResume": "Download résumé",
+    "availableRole": "Looking for internship or junior role",
+    "availablePlace": "Ponta Grossa or remote"
   },
   "about": {
     "sectionLabel": "// ABOUT ME",
@@ -54,7 +55,7 @@
     "titleStart": "Full-Stack",
     "titleHighlight": "Developer",
     "paragraph1": "I'm a Software Engineering student and full-stack developer: I build complete web applications, from the React interface to the API and database. I like turning ideas into products that actually work, with public demos and open code.",
-    "paragraph2": "Today I work with React and TypeScript on the front-end, Node.js/Express and Java/Spring Boot on the back-end, PostgreSQL with Prisma and Flyway for data — and applied AI in projects like Equinos and Code Review AI. I'm looking for an internship or junior role in Ponta Grossa or remote.",
+    "paragraph2": "My main stack is React and TypeScript on the front-end, Node.js/Express on the back-end and PostgreSQL with Prisma for data — with applied AI in projects like Equinos and Code Review AI. I'm also studying Java/Spring Boot, which I practice in the IRON.LOG project. I'm looking for an internship or junior role in Ponta Grossa or remote.",
     "values": {
       "precision": {
         "title": "Precision",
@@ -97,7 +98,7 @@
     "sectionLabel": "// EXPERIENCE",
     "titleStart": "The",
     "titleHighlight": "Journey",
-    "description": "Software Engineering student (4th term) at UniCesumar and full-stack developer — React, TypeScript, Node.js, Java and PostgreSQL. Looking for an internship or junior role in Ponta Grossa or remote, available mornings and afternoons until 6:30 pm.",
+    "description": "Software Engineering student (4th term) at UniCesumar and full-stack developer — React, TypeScript, Node.js and PostgreSQL. Looking for an internship or junior role in Ponta Grossa or remote, available mornings and afternoons until 6:30 pm.",
     "branchEducation": "Education",
     "mergeText": "Let's build something",
     "roles": {
@@ -470,10 +471,10 @@
     "helpCommand": "available commands:",
     "whoami": [
       "Gustavo Leão — Full-Stack Developer and Software Engineering student (UniCesumar).",
-      "React · TypeScript · Node.js · Java · PostgreSQL.",
+      "React · TypeScript · Node.js · PostgreSQL.",
       "Ponta Grossa, Paraná, Brazil — looking for an internship or junior role, on-site or remote."
     ],
-    "skills": "React · TypeScript · Node.js · Java · Spring Boot · PostgreSQL · Prisma",
+    "skills": "React · TypeScript · Node.js · PostgreSQL · Prisma · Tailwind CSS",
     "downloadResume": "Download résumé (PDF)",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
