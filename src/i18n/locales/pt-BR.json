@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Gustavo Leão — Desenvolvedor Full-Stack",
-    "description": "Gustavo Leão — Desenvolvedor Full-Stack (React, TypeScript, Node.js e Java) em Ponta Grossa, buscando estágio ou vaga júnior, presencial ou remoto. Projetos com demos ao vivo, APIs, PostgreSQL e IA aplicada.",
-    "keywords": "Gustavo Leão, Desenvolvedor Full-Stack, React, TypeScript, Node.js, Java, Spring Boot, PostgreSQL, Ponta Grossa, Portfólio",
+    "description": "Gustavo Leão — Desenvolvedor Full-Stack (React, TypeScript, Node.js e PostgreSQL) em Ponta Grossa, buscando estágio ou vaga júnior, presencial ou remoto. Projetos com demos ao vivo, APIs e IA aplicada.",
+    "keywords": "Gustavo Leão, Desenvolvedor Full-Stack, React, TypeScript, Node.js, PostgreSQL, Prisma, Ponta Grossa, Portfólio",
     "ogTitle": "Gustavo Leão — Desenvolvedor Full-Stack",
-    "ogDescription": "React · TypeScript · Node.js · Java. Buscando estágio/júnior em Ponta Grossa ou remoto — projetos full-stack com demos ao vivo."
+    "ogDescription": "React · TypeScript · Node.js · PostgreSQL. Buscando estágio/júnior em Ponta Grossa ou remoto — projetos full-stack com demos ao vivo."
   },
   "language": {
     "selectorLabel": "Selecionar idioma",
@@ -26,26 +26,27 @@
     "role": "DESENVOLVEDOR FULL-STACK"
   },
   "hero": {
-    "available": "BUSCANDO ESTÁGIO/JÚNIOR · PONTA GROSSA OU REMOTO",
     "headline": [
       "DESENVOLVEDOR",
       "FULL-STACK"
     ],
-    "description": "Construo aplicações web completas — interface, API e banco de dados — com React, TypeScript, Node.js e Java. Estudante de Engenharia de Software em Ponta Grossa, buscando estágio ou vaga júnior, presencial ou remoto.",
+    "description": "Construo aplicações web completas — da interface à API e ao banco de dados. Estudante de Engenharia de Software, transformo ideias em produtos com demos públicas e código aberto.",
     "viewProjects": "Ver Projetos",
     "contact": "Contato",
     "scrollDown": "SAIBA MAIS",
     "stats": {
       "labels": {
         "projects": "Projetos",
-        "technology": "Stack",
-        "education": "Formação"
+        "demos": "Demos ao vivo",
+        "education": "Eng. de Software"
       },
       "values": {
-        "education": "Engenharia de Software"
+        "education": "4º período"
       }
     },
-    "downloadResume": "Baixar currículo"
+    "downloadResume": "Baixar currículo",
+    "availableRole": "Buscando estágio ou júnior",
+    "availablePlace": "Ponta Grossa ou remoto"
   },
   "about": {
     "sectionLabel": "// SOBRE MIM",
@@ -54,7 +55,7 @@
     "titleStart": "Desenvolvedor",
     "titleHighlight": "Full-Stack",
     "paragraph1": "Sou estudante de Engenharia de Software e desenvolvedor full-stack: construo aplicações web completas, da interface em React à API e ao banco de dados. Gosto de transformar ideias em produtos que funcionam de verdade, com demos públicas e código aberto.",
-    "paragraph2": "Hoje trabalho com React e TypeScript no front-end, Node.js/Express e Java/Spring Boot no back-end, PostgreSQL com Prisma e Flyway nos dados — e IA aplicada em projetos como o Equinos e o Code Review AI. Busco estágio ou vaga júnior em Ponta Grossa ou remoto.",
+    "paragraph2": "Minha stack principal é React e TypeScript no front-end, Node.js/Express no back-end e PostgreSQL com Prisma nos dados — com IA aplicada em projetos como o Equinos e o Code Review AI. Também estudo Java/Spring Boot, que pratico no projeto IRON.LOG. Busco estágio ou vaga júnior em Ponta Grossa ou remoto.",
     "values": {
       "precision": {
         "title": "Precisão",
@@ -97,7 +98,7 @@
     "sectionLabel": "// EXPERIÊNCIA",
     "titleStart": "A",
     "titleHighlight": "Trajetória",
-    "description": "Estudante de Engenharia de Software (4º período) na UniCesumar e desenvolvedor full-stack — React, TypeScript, Node.js, Java e PostgreSQL. Buscando estágio ou posição júnior em Ponta Grossa ou remoto, com disponibilidade manhã e tarde até 18h30.",
+    "description": "Estudante de Engenharia de Software (4º período) na UniCesumar e desenvolvedor full-stack — React, TypeScript, Node.js e PostgreSQL. Buscando estágio ou posição júnior em Ponta Grossa ou remoto, com disponibilidade manhã e tarde até 18h30.",
     "branchEducation": "Formação",
     "mergeText": "Vamos construir algo",
     "roles": {
@@ -470,10 +471,10 @@
     "helpCommand": "comandos disponíveis:",
     "whoami": [
       "Gustavo Leão — Desenvolvedor Full-Stack e estudante de Engenharia de Software (UniCesumar).",
-      "React · TypeScript · Node.js · Java · PostgreSQL.",
+      "React · TypeScript · Node.js · PostgreSQL.",
       "Ponta Grossa, Paraná — buscando estágio ou vaga júnior, presencial ou remoto."
     ],
-    "skills": "React · TypeScript · Node.js · Java · Spring Boot · PostgreSQL · Prisma",
+    "skills": "React · TypeScript · Node.js · PostgreSQL · Prisma · Tailwind CSS",
     "downloadResume": "Baixar currículo (PDF)",
     "emailLabel": "E-mail",
     "linkedinLabel": "LinkedIn",
