@@ -11,7 +11,8 @@ import {
   Target,
   Sparkles,
 } from "lucide-react";
-import WatchHub from "../assets/img/watchhub-logo.svg";
+const WatchHub =
+  "https://raw.githubusercontent.com/G-Leao/watch-hub/main/src/assets/logoWATCH.png";
 import { useTranslation } from "react-i18next";
 import Port from "../assets/img/logoGustavo.png";
 import Gestao from "../assets/img/sistema-pro-logo.svg";
