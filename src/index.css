@@ -463,3 +463,67 @@ html.retro::after {
 @media (prefers-reduced-motion: reduce) {
   html.retro::after { background: rgba(217,70,239,.05); }
 }
+
+/* Easter egg: Modo Disciplina transforma o portfólio inteiro */
+html.discipline {
+  --background: 0 0% 2%;
+  --foreground: 36 100% 94%;
+  --card: 24 35% 6%;
+  --card-foreground: 36 100% 94%;
+  --popover: 24 35% 5%;
+  --popover-foreground: 36 100% 94%;
+  --primary: 38 100% 50%;
+  --primary-foreground: 0 0% 2%;
+  --secondary: 24 30% 9%;
+  --muted: 24 25% 12%;
+  --muted-foreground: 32 35% 72%;
+  --accent: 16 100% 50%;
+  --border: 32 45% 20%;
+  --input: 32 45% 20%;
+  --ring: 38 100% 50%;
+  --radius: 0.25rem;
+}
+html.discipline body { background: #050505; }
+html.discipline::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(245,158,11,.20), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(234,88,12,.16), transparent 62%),
+    linear-gradient(135deg, rgba(245,158,11,.08), transparent 45%, rgba(220,38,38,.07));
+  mix-blend-mode: screen;
+}
+html.discipline h1,
+html.discipline h2,
+html.discipline h3 {
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  text-shadow: 0 0 28px rgba(245,158,11,.18);
+}
+html.discipline .text-gradient,
+html.discipline .text-gradient-subtle {
+  background-image: linear-gradient(90deg, #fde68a, #f59e0b, #ea580c, #dc2626);
+}
+html.discipline .glass,
+html.discipline .glass-strong {
+  border-color: rgba(245,158,11,.28);
+  background-color: rgba(10,5,0,.58);
+}
+html.discipline [class*="text-cyan-"],
+html.discipline [class*="text-sky-"] { color: #fbbf24 !important; }
+html.discipline [class*="border-cyan-"] { border-color: rgba(245,158,11,.48) !important; }
+html.discipline [class*="shadow-cyan"] { box-shadow: 0 0 42px rgba(245,158,11,.18) !important; }
+html.discipline [class*="rounded"] { border-radius: .25rem !important; }
+html.discipline img { filter: saturate(.82) contrast(1.08); }
+html.discipline ::selection { background: #f59e0b; color: #050505; }
+
+/* No Modo Disciplina, a prova vem primeiro na navegação */
+html.discipline nav button[data-nav-id="projects"] { order: 1; }
+html.discipline nav button[data-nav-id="experience"] { order: 2; }
+html.discipline nav button[data-nav-id="about"] { order: 3; }
+html.discipline nav button[data-nav-id="home"] { order: 4; }
+html.discipline nav button[data-nav-id="contact"] { order: 5; }
