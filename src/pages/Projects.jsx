@@ -11,26 +11,36 @@ import {
   Target,
   Sparkles,
 } from "lucide-react";
-const WatchHub =
-  "https://raw.githubusercontent.com/G-Leao/watch-hub/main/src/assets/logoWATCH.png";
 import { useTranslation } from "react-i18next";
 import Port from "../assets/img/logoGustavo.png";
-import Gestao from "../assets/img/sistema-pro-logo.svg";
-import Cadastro from "../assets/img/cadastro-logo.svg";
-import login from "../assets/img/login-logo.svg";
-import Advocacia from "../assets/img/bilobran-logo.svg";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
-import PubliBus from "../assets/img/publibus-logo.svg";
-import Lumen from "../assets/img/lumen-logo.svg";
-import Mercurio from "../assets/img/mercurio-logo.svg";
-import Finanly from "../assets/img/finanly-logo.svg";
-import Crm from "../assets/img/crm-logo.svg";
-import IronLog from "../assets/img/ironlog-logo.svg";
-import CodeReview from "../assets/img/codereview-logo.svg";
-import Equinos from "../assets/img/equinos-logo.svg";
-import Dashboard from "../assets/img/dev-dashboard-logo.svg";
-import Seiko from "../assets/img/seiko-catalogo-logo.svg";
-import Holding from "../assets/img/holding-logo.svg";
+import {
+  PubliBus,
+  Crm,
+  Gestao,
+  CodeReview,
+  Mercurio,
+  Cadastro,
+  login,
+} from "../assets/img/logos-sem-oficial.js";
+
+// Logo oficial de cada projeto, direto do repositorio ou do site do produto.
+const WatchHub =
+  "https://raw.githubusercontent.com/G-Leao/watch-hub/main/src/assets/logoWATCH.png";
+const Finanly = "https://finan-ly.vercel.app/icon-v2-512.png";
+const Equinos = "https://equinos-xi.vercel.app/icons/icon-512.png";
+const IronLog =
+  "https://raw.githubusercontent.com/G-Leao/ironlog/main/frontend/public/icon-512.png";
+const Lumen =
+  "https://raw.githubusercontent.com/G-Leao/LuMen/main/assets/icon-512.png";
+const Dashboard =
+  "https://github-dev-dashboard-one.vercel.app/icons/icon-512.png";
+const Advocacia =
+  "https://raw.githubusercontent.com/G-Leao/Advocacia/main/assets/logoSemfundo.png";
+const Seiko =
+  "https://raw.githubusercontent.com/G-Leao/Catalogo_seiko_joalheria/main/assets/logo/logoGravina.png";
+const Holding =
+  "https://raw.githubusercontent.com/G-Leao/Holding-Vera-Global/master/assets/holdingSemFundo.png";
 // Destaques primeiro: os 6 projetos que melhor representam o trabalho atual.
 // O restante fica em "Outros projetos" — nada foi removido da vitrine.
 const PROJECTS = [
