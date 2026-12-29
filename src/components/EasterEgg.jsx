@@ -1,11 +1,151 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Flame } from "lucide-react";
+import { Crown, Flame, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
+const CHAVE_SEGREDOS = "leao-segredos-v1";
+const SEGREDOS = ["terminal", "disciplina", "retro", "mestre"];
 const semAcento = (valor) => valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const movimentoReduzido = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function lerSegredos() {
+  try {
+    const salvos = JSON.parse(window.localStorage.getItem(CHAVE_SEGREDOS) || "[]");
+    return Array.isArray(salvos) ? salvos.filter((id) => SEGREDOS.includes(id)) : [];
+  } catch {
+    return [];
+  }
+}
+
+// Pontos de uma cabeça de leão: juba em estrela, rosto, orelhas, olhos e focinho.
+function pontosDoLeao(total, cx, cy, raio) {
+  const pontos = [];
+  const empurrar = (x, y) => pontos.push({ x: cx + x * raio, y: cy + y * raio });
+  const fatia = (fracao, gerar) => {
+    const n = Math.max(1, Math.round(total * fracao));
+    for (let i = 0; i < n; i += 1) gerar(i / n);
+  };
+  // Juba: anel com pontas, mais denso na borda externa.
+  fatia(0.46, () => {
+    const a = Math.random() * Math.PI * 2;
+    const ponta = 1 + 0.16 * Math.sin(a * 12);
+    const r = ponta * (0.8 + 0.2 * Math.pow(Math.random(), 0.5));
+    empurrar(Math.cos(a) * r, Math.sin(a) * r);
+  });
+  // Rosto: contorno oval com preenchimento leve.
+  fatia(0.3, (f) => {
+    if (f < 0.62) {
+      const a = Math.random() * Math.PI * 2;
+      empurrar(Math.cos(a) * 0.54, Math.sin(a) * 0.6);
+    } else {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.sqrt(Math.random()) * 0.92;
+      empurrar(Math.cos(a) * 0.54 * r, Math.sin(a) * 0.6 * r);
+    }
+  });
+  // Orelhas.
+  fatia(0.08, () => {
+    const lado = Math.random() < 0.5 ? -1 : 1;
+    const a = Math.random() * Math.PI * 2;
+    empurrar(lado * 0.46 + Math.cos(a) * 0.15, -0.56 + Math.sin(a) * 0.15);
+  });
+  // Olhos.
+  fatia(0.06, () => {
+    const lado = Math.random() < 0.5 ? -1 : 1;
+    empurrar(lado * 0.21 + (Math.random() - 0.5) * 0.07, -0.1 + (Math.random() - 0.5) * 0.05);
+  });
+  // Focinho e boca.
+  fatia(0.1, (f) => {
+    if (f < 0.55) {
+      const t = Math.random();
+      const lado = Math.random() < 0.5 ? -1 : 1;
+      empurrar(lado * 0.13 * t, 0.16 + 0.16 * t);
+    } else if (f < 0.8) {
+      empurrar((Math.random() - 0.5) * 0.26, 0.16 + (Math.random() - 0.5) * 0.03);
+    } else {
+      empurrar((Math.random() - 0.5) * 0.03, 0.32 + Math.random() * 0.14);
+    }
+  });
+  return pontos;
+}
+
+// Partículas azuis que formam o leão ao liberar e explodem ao sair do Modo Mestre.
+function ParticulasLeao({ modo, aoTerminar }) {
+  const canvasRef = useRef(null);
+  const fimRef = useRef(aoTerminar);
+  fimRef.current = aoTerminar;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const largura = window.innerWidth;
+    const altura = window.innerHeight;
+    canvas.width = largura * dpr;
+    canvas.height = altura * dpr;
+    ctx.scale(dpr, dpr);
+    const movel = largura < 768;
+    const total = movel ? 420 : 760;
+    const raio = Math.min(largura, altura) * 0.32;
+    const alvos = pontosDoLeao(total, largura / 2, altura / 2, raio);
+    const cores = ["#38bdf8", "#22d3ee", "#60a5fa", "#93c5fd", "#e0f2fe"];
+    const particulas = alvos.map((alvo, i) => ({
+      alvo,
+      x: modo === "formar" ? Math.random() * largura : alvo.x,
+      y: modo === "formar" ? Math.random() * altura : alvo.y,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.5) * 14 - 3,
+      tamanho: 1 + Math.random() * 2.2,
+      cor: cores[i % cores.length],
+      atraso: Math.random() * 0.25,
+    }));
+    const duracao = modo === "formar" ? 2400 : 700;
+    const inicio = performance.now();
+    let quadro;
+    const desenhar = (agora) => {
+      const decorrido = agora - inicio;
+      const progresso = Math.min(decorrido / duracao, 1);
+      ctx.clearRect(0, 0, largura, altura);
+      for (const p of particulas) {
+        let alpha = 1;
+        if (modo === "formar") {
+          const local = Math.min(Math.max((progresso - p.atraso) / (1 - p.atraso), 0), 1);
+          const suave = 1 - Math.pow(1 - local, 3);
+          const tremor = local >= 1 ? Math.sin(agora / 280 + p.alvo.x) * 1.4 : 0;
+          p.x += (p.alvo.x + tremor - p.x) * (0.04 + suave * 0.12);
+          p.y += (p.alvo.y - p.y) * (0.04 + suave * 0.12);
+          alpha = Math.min(local * 2, 1) * (progresso > 0.86 ? 1 - (progresso - 0.86) / 0.14 : 1);
+        } else {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          alpha = 1 - progresso;
+        }
+        ctx.globalAlpha = Math.max(alpha, 0) * 0.95;
+        ctx.fillStyle = p.cor;
+        ctx.shadowColor = p.cor;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tamanho, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (progresso < 1) {
+        quadro = requestAnimationFrame(desenhar);
+      } else {
+        fimRef.current?.();
+      }
+    };
+    quadro = requestAnimationFrame(desenhar);
+    return () => cancelAnimationFrame(quadro);
+  }, [modo]);
+
+  return <canvas ref={canvasRef} aria-hidden="true" className="fixed inset-0 z-[130] h-full w-full pointer-events-none" />;
+}
 
 export default function EasterEgg({ onNavigate }) {
   const { t, i18n } = useTranslation();
@@ -15,34 +155,95 @@ export default function EasterEgg({ onNavigate }) {
   const [linhas, setLinhas] = useState([]);
   const [texto, setTexto] = useState("");
   const [aviso, setAviso] = useState("");
+  const [segredos, setSegredos] = useState(lerSegredos);
+  const [mestreAberto, setMestreAberto] = useState(false);
+  const [mestreSaindo, setMestreSaindo] = useState(false);
+  const [particulas, setParticulas] = useState(null);
   const digitado = useRef("");
   const teclas = useRef([]);
   const toques = useRef({ n: 0, t: 0 });
   const fim = useRef(null);
   const dialogo = useRef(null);
+  const dialogoMestre = useRef(null);
   const gatilho = useRef(null);
   const focoAnterior = useRef(null);
   const avisoTimer = useRef(null);
+  const segredosRef = useRef(segredos);
   const emIngles = i18n.language?.startsWith("en");
   const focoAutomatico = typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
+  const mestreLiberado = segredos.length >= SEGREDOS.length;
 
   const mostrarAviso = useCallback((mensagem) => {
     setAviso(mensagem);
     window.clearTimeout(avisoTimer.current);
-    avisoTimer.current = window.setTimeout(() => setAviso(""), 3200);
+    avisoTimer.current = window.setTimeout(() => setAviso(""), 3400);
   }, []);
+
+  const abrirMestre = useCallback(() => {
+    setAberto(false);
+    setMestreSaindo(false);
+    setMestreAberto(true);
+  }, []);
+
+  const celebrar = useCallback(() => {
+    if (movimentoReduzido()) {
+      abrirMestre();
+      return;
+    }
+    setParticulas("formar");
+  }, [abrirMestre]);
+
+  // Registra um segredo da caça. Retorna quantos faltam depois do registro.
+  const registrarSegredo = useCallback(
+    (id) => {
+      if (segredosRef.current.includes(id)) return SEGREDOS.length - segredosRef.current.length;
+      const novos = [...segredosRef.current, id];
+      segredosRef.current = novos;
+      setSegredos(novos);
+      try {
+        window.localStorage.setItem(CHAVE_SEGREDOS, JSON.stringify(novos));
+      } catch {
+        // Sem armazenamento, a caça continua só nesta visita.
+      }
+      if (novos.length >= SEGREDOS.length) {
+        mostrarAviso(t("easterEgg.masterUnlocked"));
+        window.setTimeout(celebrar, 350);
+      } else {
+        mostrarAviso(t("easterEgg.secretFound", { n: novos.length, total: SEGREDOS.length }));
+      }
+      return SEGREDOS.length - novos.length;
+    },
+    [celebrar, mostrarAviso, t]
+  );
 
   const abrir = useCallback(() => {
     focoAnterior.current = document.activeElement;
     setDisciplina(true);
-    setLinhas([t("easterEgg.welcome")]);
+    registrarSegredo("terminal");
+    setLinhas([
+      t("easterEgg.welcome"),
+      t("easterEgg.secretsProgress", { n: segredosRef.current.length, total: SEGREDOS.length }),
+    ]);
     setAberto(true);
-  }, [t]);
+  }, [registrarSegredo, t]);
 
   const fechar = useCallback(() => {
     setAberto(false);
     const destino = focoAnterior.current && focoAnterior.current !== document.body ? focoAnterior.current : gatilho.current;
     window.requestAnimationFrame(() => destino?.focus?.());
+  }, []);
+
+  const fecharMestre = useCallback(() => {
+    if (movimentoReduzido()) {
+      setMestreAberto(false);
+      return;
+    }
+    setMestreSaindo(true);
+    setParticulas("explodir");
+    window.setTimeout(() => {
+      setMestreAberto(false);
+      setMestreSaindo(false);
+    }, 480);
   }, []);
 
   const alternarDisciplina = useCallback(() => {
@@ -54,10 +255,11 @@ export default function EasterEgg({ onNavigate }) {
 
   const alternarRetro = useCallback(() => {
     setRetro((valor) => {
+      if (!valor) registrarSegredo("retro");
       mostrarAviso(valor ? t("easterEgg.retroOff") : t("easterEgg.retroOn"));
       return !valor;
     });
-  }, [mostrarAviso, t]);
+  }, [mostrarAviso, registrarSegredo, t]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -110,11 +312,11 @@ export default function EasterEgg({ onNavigate }) {
     }
   };
 
-  const prenderFoco = (e) => {
+  const prenderFoco = (e, ref, aoFechar) => {
     e.stopPropagation();
-    if (e.key === "Escape") return fechar();
-    if (e.key !== "Tab" || !dialogo.current) return;
-    const focaveis = dialogo.current.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])');
+    if (e.key === "Escape") return aoFechar();
+    if (e.key !== "Tab" || !ref.current) return;
+    const focaveis = ref.current.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])');
     if (!focaveis.length) return;
     const primeiro = focaveis[0];
     const ultimo = focaveis[focaveis.length - 1];
@@ -127,6 +329,17 @@ export default function EasterEgg({ onNavigate }) {
     }
   };
 
+  const textoSegredos = () => {
+    const nomes = {
+      terminal: t("easterEgg.secretTerminal"),
+      disciplina: t("easterEgg.secretDiscipline"),
+      retro: t("easterEgg.secretRetro"),
+      mestre: t("easterEgg.secretMaster"),
+    };
+    const lista = SEGREDOS.map((id) => `${segredosRef.current.includes(id) ? "[x]" : "[ ]"} ${nomes[id]}`).join("\n");
+    return `${t("easterEgg.secretsProgress", { n: segredosRef.current.length, total: SEGREDOS.length })}\n${lista}`;
+  };
+
   const executarComando = (bruto) => {
     const cmd = semAcento(bruto.trim().toLowerCase()).replace(/\s+/g, " ");
     if (!cmd) return;
@@ -135,16 +348,42 @@ export default function EasterEgg({ onNavigate }) {
 
     let saida = t("easterEgg.unknown");
     if (cmd === "help" || cmd === "ajuda") saida = t("easterEgg.help");
+    if (["segredos", "secrets", "caca", "hunt"].includes(cmd)) saida = textoSegredos();
+    if (["esquecer", "forget", "reset"].includes(cmd)) {
+      segredosRef.current = [];
+      setSegredos([]);
+      try {
+        window.localStorage.removeItem(CHAVE_SEGREDOS);
+      } catch {
+        // Nada a limpar fora desta visita.
+      }
+      saida = t("easterEgg.secretsReset");
+    }
+    if (["mestre", "master"].includes(cmd)) {
+      const jaCompleta = segredosRef.current.length >= SEGREDOS.length;
+      const faltam = registrarSegredo("mestre");
+      if (faltam === 0) {
+        // Se a caça já estava completa, abre direto. Se completou agora,
+        // a celebração das partículas abre o painel ao terminar.
+        saida = t("easterEgg.masterOpening");
+        if (jaCompleta) window.setTimeout(abrirMestre, movimentoReduzido() ? 0 : 300);
+      } else {
+        saida = `${t("easterEgg.masterLocked", { n: segredosRef.current.length, total: SEGREDOS.length })}\n${textoSegredos()}`;
+      }
+    }
     if (["inspiracoes", "inspiracao", "inspirations", "inspiration"].includes(cmd)) {
       setDisciplina(true);
+      registrarSegredo("disciplina");
       saida = t("easterEgg.inspirations");
     }
     if (["goggins", "stay hard", "stayhard"].includes(cmd)) {
       setDisciplina(true);
+      registrarSegredo("disciplina");
       saida = t("easterEgg.goggins");
     }
     if (cmd === "disciplina" || cmd === "discipline") {
       setDisciplina(true);
+      registrarSegredo("disciplina");
       saida = t("easterEgg.discipline");
     }
     if (["normal", "padrao", "default"].includes(cmd)) {
@@ -213,9 +452,16 @@ export default function EasterEgg({ onNavigate }) {
     { rotulo: t("easterEgg.quickInspirations"), comando: emIngles ? "inspirations" : "inspiracoes" },
     { rotulo: "Goggins", comando: "goggins" },
     { rotulo: t("easterEgg.quickDiscipline"), comando: emIngles ? "discipline" : "disciplina" },
-    { rotulo: t("easterEgg.quickProjects"), comando: emIngles ? "projects" : "projetos" },
+    { rotulo: t("easterEgg.quickSecrets"), comando: emIngles ? "secrets" : "segredos" },
+    { rotulo: t("easterEgg.quickMaster"), comando: emIngles ? "master" : "mestre" },
     { rotulo: t("easterEgg.quickNormal"), comando: "normal" },
     { rotulo: t("easterEgg.quickRetro"), comando: "retro" },
+  ];
+
+  const secoesMestre = [
+    { titulo: t("easterEgg.masterJourneyTitle"), corpo: t("easterEgg.masterJourneyBody") },
+    { titulo: t("easterEgg.masterGoalsTitle"), corpo: t("easterEgg.masterGoalsBody") },
+    { titulo: t("easterEgg.masterNowTitle"), corpo: t("easterEgg.masterNowBody") },
   ];
 
   return (
@@ -232,9 +478,15 @@ export default function EasterEgg({ onNavigate }) {
         <span className={`mt-1 block text-[8px] normal-case tracking-[0.12em] ${disciplina ? "text-amber-700" : "text-slate-700"}`}>
           {t("easterEgg.hint")}
         </span>
+        {segredos.length > 0 && (
+          <span className="mt-1 flex items-center gap-1 text-[8px] normal-case tracking-[0.12em] text-sky-400">
+            <Sparkles className="h-3 w-3" aria-hidden="true" />
+            {t("easterEgg.secretsCounter", { n: segredos.length, total: SEGREDOS.length })}
+          </span>
+        )}
       </button>
 
-      {disciplina && !aberto && (
+      {disciplina && !aberto && !mestreAberto && (
         <button
           type="button"
           onClick={abrir}
@@ -245,10 +497,32 @@ export default function EasterEgg({ onNavigate }) {
         </button>
       )}
 
+      {mestreLiberado && !aberto && !mestreAberto && (
+        <button
+          type="button"
+          onClick={abrirMestre}
+          className="master-badge fixed right-3 top-14 md:right-6 md:top-32 z-[60] flex items-center gap-2 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] focus:outline-none focus-visible:ring-2"
+        >
+          <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("easterEgg.masterBadge")}
+        </button>
+      )}
+
       {aviso && (
-        <div role="status" className={`fixed bottom-32 md:bottom-20 left-1/2 z-[110] -translate-x-1/2 rounded-full border px-4 py-2 font-mono text-xs shadow-2xl ${disciplina ? "border-amber-400/40 bg-black/90 text-amber-200" : "border-cyan-400/30 bg-[#020617]/90 text-cyan-200"}`}>
+        <div role="status" className={`fixed bottom-32 md:bottom-20 left-1/2 z-[140] -translate-x-1/2 rounded-full border px-4 py-2 font-mono text-xs shadow-2xl ${disciplina ? "border-amber-400/40 bg-black/90 text-amber-200" : "border-cyan-400/30 bg-[#020617]/90 text-cyan-200"}`}>
           {aviso}
         </div>
+      )}
+
+      {particulas && (
+        <ParticulasLeao
+          modo={particulas}
+          aoTerminar={() => {
+            const modo = particulas;
+            setParticulas(null);
+            if (modo === "formar") abrirMestre();
+          }}
+        />
       )}
 
       {aberto && (
@@ -258,7 +532,7 @@ export default function EasterEgg({ onNavigate }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="terminal-secreto-titulo"
-            onKeyDown={prenderFoco}
+            onKeyDown={(e) => prenderFoco(e, dialogo, fechar)}
             className={`max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border p-4 font-mono text-sm shadow-2xl ${disciplina ? "border-amber-400/50 bg-[#0a0500] text-amber-100 shadow-orange-500/25" : "border-cyan-400/30 bg-[#020617] text-cyan-200 shadow-cyan-500/20"}`}
           >
             <div className={`mb-3 flex items-center justify-between gap-3 ${disciplina ? "text-amber-500" : "text-slate-500"}`}>
@@ -266,9 +540,15 @@ export default function EasterEgg({ onNavigate }) {
                 <Flame className="h-4 w-4" aria-hidden="true" />
                 {disciplina ? "leao@portfolio:~/disciplina" : "leao@portfolio"}
               </span>
-              <button type="button" onClick={fechar} className={`rounded px-2 py-1 focus:outline-none focus-visible:ring-2 ${disciplina ? "hover:text-amber-100 focus-visible:ring-amber-400/70" : "hover:text-cyan-200 focus-visible:ring-cyan-400/70"}`}>
-                {t("easterEgg.close")}
-              </button>
+              <span className="flex items-center gap-2">
+                <span className="flex items-center gap-1 rounded-full border border-sky-400/40 px-2 py-0.5 text-[10px] text-sky-300" aria-label={t("easterEgg.secretsProgress", { n: segredos.length, total: SEGREDOS.length })}>
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  {t("easterEgg.secretsCounter", { n: segredos.length, total: SEGREDOS.length })}
+                </span>
+                <button type="button" onClick={fechar} className={`rounded px-2 py-1 focus:outline-none focus-visible:ring-2 ${disciplina ? "hover:text-amber-100 focus-visible:ring-amber-400/70" : "hover:text-cyan-200 focus-visible:ring-cyan-400/70"}`}>
+                  {t("easterEgg.close")}
+                </button>
+              </span>
             </div>
 
             <div className="mb-3 grid grid-cols-2 gap-2" aria-label={t("easterEgg.orderLabel")}>
@@ -316,6 +596,39 @@ export default function EasterEgg({ onNavigate }) {
                 autoComplete="off"
               />
             </form>
+          </div>
+        </div>
+      )}
+
+      {mestreAberto && (
+        <div className="master-backdrop fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) fecharMestre(); }}>
+          <div
+            ref={dialogoMestre}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modo-mestre-titulo"
+            onKeyDown={(e) => prenderFoco(e, dialogoMestre, fecharMestre)}
+            className={`master-panel max-h-[92dvh] w-full max-w-2xl overflow-y-auto p-5 sm:p-7 ${mestreSaindo ? "master-glitch-out" : "master-glitch-in"}`}
+          >
+            <div className="master-panel-head">
+              <span className="master-kicker">
+                <Crown className="h-4 w-4" aria-hidden="true" />
+                {t("easterEgg.masterKicker", { n: segredos.length, total: SEGREDOS.length })}
+              </span>
+              <button type="button" autoFocus={!focoAutomatico} onClick={fecharMestre} className="master-close focus:outline-none focus-visible:ring-2">
+                {t("easterEgg.close")}
+              </button>
+            </div>
+            <h2 id="modo-mestre-titulo" className="master-title">{t("easterEgg.masterTitle")}</h2>
+            <p className="master-subtitle">{t("easterEgg.masterSubtitle")}</p>
+            <div className="master-grid">
+              {secoesMestre.map((secao) => (
+                <section key={secao.titulo} className="master-card">
+                  <h3 className="master-card-title">{secao.titulo}</h3>
+                  <p className="master-card-body">{secao.corpo}</p>
+                </section>
+              ))}
+            </div>
           </div>
         </div>
       )}
