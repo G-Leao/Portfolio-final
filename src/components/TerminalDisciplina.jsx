@@ -2,7 +2,12 @@ import { useState } from "react";
 
 const assinar = (autor, frases) => frases.map((f) => [f, autor]);
 const FRASES = [
-  ...assinar("David Goggins", ["Don't stop when you're tired. Stop when you're done.", "Stay hard.", "Be uncommon amongst uncommon people.", "Nobody cares. Work harder.", "Most of us are living at about 40% of our capability."]),
+  ...assinar("David Goggins", [
+    "Don't stop when you're tired. Stop when you're done.", "Stay hard.", "Be uncommon amongst uncommon people.", "Nobody cares. Work harder.", "Most of us are living at about 40% of our capability.",
+    "Tudo na vida é um jogo mental! Sempre que somos tragados pelos dramas da vida, tanto os grandes quanto os pequenos, esquecemos que, por pior que a dor se torne, tudo que é ruim tem um fim.",
+    "Porque, quando somos humildes o suficiente para entendermos que nunca saberemos tudo, toda lição que aprendemos só nos torna mais ávidos por aprender mais, e isso nos coloca em um caminho que garante que vamos crescer até morrer.",
+    "O crescimento contínuo surge apenas quando estamos dispostos a ser humildes. #NeverFinished #TrainedHumility",
+  ]),
   ...assinar("Major Cadar", ["Teimosia e coragem.", "Quem é bom de desculpa não precisa ser bom em nada."]),
   ...assinar("Arda Saatçi", ["Cada passo, não importa quão pequeno ou lento, encurta a distância até o objetivo."]),
   ...assinar("Togi", ["Factually, I could."]),
