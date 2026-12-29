@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Crown, Flame, Heart, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
 import { ARQUIVO, foto, tr } from "@/data/mestre";
+import TerminalDisciplina from "@/components/TerminalDisciplina";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
@@ -141,6 +142,7 @@ function ParticulasLeao({ modo, aoTerminar }) {
 export default function EasterEgg({ onNavigate }) {
   const { t, i18n } = useTranslation();
   const [aberto, setAberto] = useState(false);
+  const [treino, setTreino] = useState(false);
   const [disciplina, setDisciplina] = useState(false);
   const [retro, setRetro] = useState(false);
   const [linhas, setLinhas] = useState([]);
@@ -389,7 +391,8 @@ export default function EasterEgg({ onNavigate }) {
       saida = t("easterEgg.goggins");
     }
     if (cmd === "disciplina" || cmd === "discipline") {
-      setDisciplina(true);
+      setAberto(false);
+      setTreino(true);
       saida = t("easterEgg.discipline");
     }
     if (["normal", "padrao", "default"].includes(cmd)) {
@@ -524,6 +527,15 @@ export default function EasterEgg({ onNavigate }) {
           }}
         />
       )}
+
+      <TerminalDisciplina
+        aberto={treino}
+        aoFechar={() => {
+          setTreino(false);
+          window.requestAnimationFrame(() => gatilho.current?.focus?.());
+        }}
+        en={emIngles}
+      />
 
       {aberto && (
         <div className="fixed inset-0 z-[100] bg-[#020617]" onMouseDown={(e) => { if (e.target === e.currentTarget) fechar(); }}>
