@@ -6,20 +6,10 @@ import { ARQUIVO, foto, tr } from "@/data/mestre";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
-const CHAVE_SEGREDOS = "leao-segredos-v1";
 const SEGREDOS = ["terminal", "disciplina", "retro", "mestre"];
 const semAcento = (valor) => valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const movimentoReduzido = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function lerSegredos() {
-  try {
-    const salvos = JSON.parse(window.localStorage.getItem(CHAVE_SEGREDOS) || "[]");
-    return Array.isArray(salvos) ? salvos.filter((id) => SEGREDOS.includes(id)) : [];
-  } catch {
-    return [];
-  }
-}
 
 // Pontos de uma cabeça de leão: juba em estrela, rosto, orelhas, olhos e focinho.
 function pontosDoLeao(total, cx, cy, raio) {
@@ -156,7 +146,7 @@ export default function EasterEgg({ onNavigate }) {
   const [linhas, setLinhas] = useState([]);
   const [texto, setTexto] = useState("");
   const [aviso, setAviso] = useState("");
-  const [segredos, setSegredos] = useState(lerSegredos);
+  const [segredos, setSegredos] = useState([]);
   const [mestreAberto, setMestreAberto] = useState(false);
   const [mestreSaindo, setMestreSaindo] = useState(false);
   const [particulas, setParticulas] = useState(null);
@@ -174,6 +164,16 @@ export default function EasterEgg({ onNavigate }) {
   const emIngles = i18n.language?.startsWith("en");
   const focoAutomatico = typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
   const mestreLiberado = segredos.length >= SEGREDOS.length;
+
+  // A caça vive só nesta visita: atualizar a página zera o progresso.
+  // Remove também o registro salvo por versões anteriores.
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem("leao-segredos-v1");
+    } catch {
+      // Sem acesso ao armazenamento, nada fica salvo do mesmo jeito.
+    }
+  }, []);
 
   const mostrarAviso = useCallback((mensagem) => {
     setAviso(mensagem);
@@ -195,18 +195,13 @@ export default function EasterEgg({ onNavigate }) {
     setParticulas("formar");
   }, [abrirMestre]);
 
-  // Registra um segredo da caça. Retorna quantos faltam depois do registro.
+  // Registra um segredo da caça nesta visita, sem salvar. Retorna quantos faltam.
   const registrarSegredo = useCallback(
     (id) => {
       if (segredosRef.current.includes(id)) return SEGREDOS.length - segredosRef.current.length;
       const novos = [...segredosRef.current, id];
       segredosRef.current = novos;
       setSegredos(novos);
-      try {
-        window.localStorage.setItem(CHAVE_SEGREDOS, JSON.stringify(novos));
-      } catch {
-        // Sem armazenamento, a caça continua só nesta visita.
-      }
       if (novos.length >= SEGREDOS.length) {
         mostrarAviso(t("easterEgg.masterUnlocked"));
         window.setTimeout(celebrar, 350);
@@ -354,11 +349,6 @@ export default function EasterEgg({ onNavigate }) {
     if (["esquecer", "forget", "reset"].includes(cmd)) {
       segredosRef.current = [];
       setSegredos([]);
-      try {
-        window.localStorage.removeItem(CHAVE_SEGREDOS);
-      } catch {
-        // Nada a limpar fora desta visita.
-      }
       saida = t("easterEgg.secretsReset");
     }
     if (["mestre", "master"].includes(cmd)) {
