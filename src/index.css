@@ -448,3 +448,18 @@ section {
 @media (min-width: 768px) { .cube-scroll { padding-bottom: 0; } }
 .cube-scroll .min-h-screen { min-height: 100%; }
 .cube-scroll .h-screen { height: 100%; }
+
+/* Easter egg: tema retrô suave (Konami) */
+html.retro, html.retro * { font-family: "Courier New", monospace !important; }
+html.retro::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background: repeating-linear-gradient(rgba(0,0,0,.10) 0 1px, transparent 1px 4px), rgba(217,70,239,.06);
+  mix-blend-mode: soft-light;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.retro::after { background: rgba(217,70,239,.05); }
+}

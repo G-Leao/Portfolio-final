@@ -6,6 +6,7 @@ import ParticleField from "@/components/ParticleField";
 import FloatingNav from "@/components/FloatingNav";
 import CubeStage from "@/components/CubeStage";
 import Loader from "@/components/Loader";
+import EasterEgg from "@/components/EasterEgg";
 
 // Layers de background definidos como componente memo — nunca re-renderiza
 const BackgroundLayers = memo(function BackgroundLayers() {
@@ -65,12 +66,7 @@ function Experience() {
             <CubeStage activePage={activePage} onNavigate={handleNavigate} warm={warm} />
           </div>
 
-          {/* Corner brand mark */}
-          <div className="fixed bottom-20 md:bottom-5 left-4 md:left-6 z-40 pointer-events-none">
-            <div className="text-[10px] font-mono tracking-[0.3em] text-slate-600">
-              <span className="typewriter-text">Gustavo Leão © 2026</span>
-            </div>
-          </div>
+          <EasterEgg onNavigate={handleNavigate} />
           {/* Corner status — pulse substituído por CSS simpler */}
           <div className="fixed bottom-20 md:bottom-5 right-4 md:right-6 z-40 pointer-events-none hidden md:block">
             <div className="flex items-center gap-2 text-[10px] font-mono tracking-[0.2em] text-slate-600">

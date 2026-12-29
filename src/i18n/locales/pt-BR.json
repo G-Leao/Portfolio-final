@@ -580,5 +580,25 @@
       "level": "Intermediário",
       "note": "Leitura técnica de documentações oficiais (React, MDN) e materiais de estudo."
     }
-  }
+  },
+    "easterEgg": {
+      "hint": "digite \"leao\" ou toque 5x no nome",
+      "triggerLabel": "Gustavo Leão, 2026",
+      "welcome": "Modo Disciplina liberado. Digite help.",
+      "help": "Comandos: projetos, sobre, contato, github, curriculo, stack, corrida, contratar, retro, clear, exit\nDizem que ↑↑↓↓←→←→BA muda tudo...",
+      "stack": "React, TypeScript, Node.js, PostgreSQL",
+      "run": "Meta: 5 km abaixo de 24 min. Disciplina supera motivação.",
+      "unknown": "Comando não encontrado. Digite help.",
+      "openingProjects": "Abrindo projetos...",
+      "openingAbout": "Abrindo sobre...",
+      "openingContact": "Abrindo contato...",
+      "openingLinkedin": "Boa escolha. Abrindo o LinkedIn...",
+      "openingGithub": "Abrindo o GitHub...",
+      "downloadingResume": "Baixando o currículo...",
+      "retroToggled": "Tema alternado.",
+      "retroOn": "Modo retrô liberado",
+      "retroOff": "Modo retrô desligado",
+      "close": "fechar",
+      "commandLabel": "Comando"
+    }
 }
