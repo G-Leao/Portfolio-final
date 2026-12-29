@@ -527,3 +527,88 @@ html.discipline nav button[data-nav-id="experience"] { order: 2; }
 html.discipline nav button[data-nav-id="about"] { order: 3; }
 html.discipline nav button[data-nav-id="home"] { order: 4; }
 html.discipline nav button[data-nav-id="contact"] { order: 5; }
+
+/* Easter egg: Modo Mestre, vidro azul sobre o site, sem mexer no resto */
+.master-backdrop {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,.16), transparent 60%), rgba(2,6,23,.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.master-panel {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(125,211,252,.38);
+  background: linear-gradient(150deg, rgba(14,116,233,.20), rgba(8,47,110,.32) 45%, rgba(2,20,50,.55));
+  box-shadow: 0 30px 80px rgba(2,132,199,.35), inset 0 1px 0 rgba(224,242,254,.35);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  color: #e0f2fe;
+}
+.master-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(125,211,252,.35) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 18%, rgba(56,189,248,.30) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 72% 88%, rgba(34,211,238,.28) 0 1.5px, transparent 2.5px),
+    repeating-linear-gradient(0deg, rgba(186,230,253,.045) 0 1px, transparent 1px 5px);
+}
+.master-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.master-kicker {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: #7dd3fc;
+}
+.master-close {
+  border-radius: 999px; border: 1px solid rgba(125,211,252,.4);
+  padding: .35rem .8rem; font-family: ui-monospace, monospace; font-size: 12px; color: #bae6fd;
+}
+.master-close:hover { background: rgba(56,189,248,.16); }
+.master-title {
+  margin-top: 1rem; font-size: clamp(1.9rem, 7vw, 3rem); font-weight: 800; line-height: 1.05;
+  background: linear-gradient(90deg, #f0f9ff, #7dd3fc, #38bdf8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.master-subtitle { margin-top: .6rem; color: rgba(224,242,254,.82); line-height: 1.6; }
+.master-grid { margin-top: 1.4rem; display: grid; gap: .8rem; }
+@media (min-width: 640px) { .master-grid { grid-template-columns: repeat(3, 1fr); } }
+.master-card {
+  border-radius: 1.1rem; border: 1px solid rgba(125,211,252,.28);
+  background: rgba(8,47,110,.28); padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(224,242,254,.22);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.master-card-title {
+  font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase; color: #7dd3fc;
+}
+.master-card-body { margin-top: .55rem; font-size: .9rem; line-height: 1.65; color: rgba(240,249,255,.92); }
+.master-badge {
+  border-radius: 999px; border: 1px solid rgba(125,211,252,.55);
+  background: rgba(8,47,110,.55); color: #bae6fd;
+  box-shadow: 0 18px 40px rgba(2,132,199,.35);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+
+/* Glitch com partículas na entrada e na saída do Modo Mestre */
+@keyframes masterGlitchIn {
+  0% { opacity: 0; transform: translateY(14px) skewX(-4deg); filter: hue-rotate(50deg) saturate(2.4); clip-path: inset(12% 0 58% 0); }
+  25% { opacity: 1; transform: translate(-6px, 0) skewX(3deg); clip-path: inset(48% 0 18% 0); }
+  45% { transform: translate(5px, 0); filter: hue-rotate(-30deg); clip-path: inset(4% 0 76% 0); }
+  65% { transform: translate(-3px, 0); clip-path: inset(70% 0 6% 0); }
+  100% { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes masterGlitchOut {
+  0% { opacity: 1; transform: none; filter: none; }
+  35% { transform: translate(6px, 0) skewX(4deg); filter: hue-rotate(60deg) saturate(2.2); clip-path: inset(30% 0 42% 0); }
+  70% { opacity: .55; transform: translate(-7px, -4px) skewX(-5deg); clip-path: inset(62% 0 10% 0); }
+  100% { opacity: 0; transform: translateY(-12px); filter: blur(3px); clip-path: inset(46% 0 46% 0); }
+}
+.master-glitch-in { animation: masterGlitchIn .55s steps(2, end) both; }
+.master-glitch-out { animation: masterGlitchOut .48s steps(2, end) both; }
+@media (prefers-reduced-motion: reduce) {
+  .master-glitch-in, .master-glitch-out { animation: none; }
+}
