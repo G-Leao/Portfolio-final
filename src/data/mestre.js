@@ -12,27 +12,49 @@ export const tr = (s = "", en) => s.split("|")[en ? 1 : 0] ?? s;
 
 export const ARQUIVO = [
   { id: "identity", grupos: [
-    ["Filosofia|Philosophy", [["Disciplina supera motivação|Discipline beats motivation", ""]]],
-    ["Princípios e valores|Principles and values", []],
-    ["Frases que me representam|Words I live by", []],
+    ["Filosofia|Philosophy", [
+      ["Disciplina supera motivação.|Discipline beats motivation.", ""],
+    ]],
+    ["Princípios e valores|Principles and values", [
+      ["Evoluir sempre, na vida e no trabalho.|Always grow, in life and work.", ""],
+      ["Responder pelas minhas escolhas.|Own my choices.", ""],
+      ["Não desistir só porque ficou difícil.|Don't quit just because it got hard.", ""],
+      ["Valorizar quem caminha comigo.|Value those who walk with me.", ""],
+      ["Construir minha independência e meu futuro.|Build my independence and future.", ""],
+      ["Humildade para continuar aprendendo.|Stay humble and keep learning.", ""],
+      ["Fazer o que precisa, mesmo sem motivação.|Do what must be done, motivated or not.", ""],
+    ]],
+    ["Frases que me representam|Words I live by", [
+      ["Disciplina supera motivação|Discipline beats motivation", ""],
+      ["Não preciso ser melhor que ninguém. Preciso ser melhor do que fui ontem.|I only need to be better than I was yesterday.", ""],
+      ["O desconforto faz parte do crescimento.|Discomfort is part of growth.", ""],
+      ["Construa uma vida da qual você tenha orgulho.|Build a life you're proud of.", ""],
+    ]],
   ] },
   { id: "influences", grupos: [
     ["Inspirações|Inspirations", [
-      ["David Goggins", "Ex-Navy SEAL e ultramaratonista.|Former Navy SEAL and ultramarathoner.", "goggins"],
+      ["David Goggins", "Disciplina, resiliência e superar os próprios limites.|Discipline, resilience and pushing past limits.", "goggins"],
       ["Major Cadar", "", "cadar"],
       ["Arda Saatçi", "Atleta de ultrarresistência.|Ultra-endurance athlete.", "arda"],
     ]],
-    ["Livros que li|Books I read", []],
-    ["Quero ler|To read", []],
-    ["Aprendizados marcantes|Key lessons", []],
   ] },
   { id: "achievements", grupos: [
     ["Conquistas|Wins", [
       ["Faixa marrom no judô|Judo brown belt", "", "judo"],
       ["21 km de corrida|21 km run", "", "21km"],
     ]],
-    ["Evolução esportiva|Athletic progress", []],
-    ["Vitórias pessoais|Personal wins", []],
+    ["Evolução esportiva|Athletic progress", [
+      ["Judô até a faixa marrom.|Judo up to brown belt.", ""],
+      ["Corridas e mais resistência física.|Races and more endurance.", ""],
+      ["5 km em cerca de 25 minutos.|5 km in about 25 minutes.", ""],
+      ["Barras e peso corporal como complemento.|Pull-ups and bodyweight training.", ""],
+    ]],
+    ["Vitórias pessoais|Personal wins", [
+      ["Conciliar trabalho, faculdade e evolução pessoal.|Balancing work, college and personal growth.", ""],
+      ["Evoluir na programação com outras responsabilidades.|Growing as a programmer alongside other duties.", ""],
+      ["Transformar ideias em aplicações que funcionam.|Turning ideas into working apps.", ""],
+      ["Seguir buscando evolução nas dificuldades.|Keeping at it through hard times.", ""],
+    ]],
   ] },
   { id: "judo", grupos: [
     ["Amigos|Friends", [
@@ -46,17 +68,31 @@ export const ARQUIVO = [
     ]],
   ] },
   { id: "battles", grupos: [
-    ["Dificuldades superadas|Hardships overcome", []],
-    ["Momentos de superação|Breakthroughs", []],
-    ["Lições|Lessons", []],
+    ["Dificuldades superadas|Hardships overcome", [
+      ["Conciliar trabalho, faculdade e objetivos.|Balancing work, college and goals.", ""],
+      ["Enfrentar problemas técnicos nos projetos.|Facing technical problems in projects.", ""],
+      ["Aprender o novo mesmo quando parece complicado.|Learning new tech even when it feels hard.", ""],
+    ]],
+    ["Momentos de superação|Breakthroughs", [
+      ["Chegar à faixa marrom no judô.|Reaching judo brown belt.", ""],
+      ["Completar desafios de longa distância.|Finishing long-distance challenges.", ""],
+      ["Persistir nos meus próprios projetos.|Sticking with my own projects.", ""],
+    ]],
+    ["Lições|Lessons", [
+      ["Evolução exige constância.|Growth takes consistency.", ""],
+      ["Nem todo progresso aparece de imediato.|Not all progress shows right away.", ""],
+      ["Disciplina vale mais que esperar motivação.|Discipline over waiting for motivation.", ""],
+      ["Errar faz parte de aprender.|Mistakes are part of learning.", ""],
+      ["O grande se constrói com pequenas ações repetidas.|Big goals are built from small repeated actions.", ""],
+    ]],
   ] },
   { id: "projects", grupos: [
     ["Minha evolução|My evolution", [
-      ["Advocacia", "Site no ar para um escritório real.|Live site for a real law firm."],
-      ["PUBLI-BUS", "Full stack: React, Express, Prisma e PostgreSQL.|Full stack: React, Express, Prisma and PostgreSQL."],
-      ["Finan.ly", "Projeto de finanças publicado.|Published finance project."],
+      ["IRON.LOG", "Disciplina virando sistema, com backend em Java.|Discipline as a system, with a Java backend."],
+      ["PUBLI-BUS", "Gestão full stack com banco de dados e autenticação.|Full stack management with database and auth."],
+      ["CRM de Vendas", "Full stack com Prisma, autenticação e análises.|Full stack with Prisma, auth and analytics."],
       ["Code Review AI", "Análise de código com IA e login do GitHub.|AI code review with GitHub login."],
-      ["IRON.LOG", "Disciplina virando sistema: missões, XP e treinos.|Discipline as a system: missions, XP and training."],
+      ["Advocacia", "Site no ar para um escritório real.|Live site for a real law firm."],
     ]],
   ] },
   { id: "fabiane", especial: true, grupos: [] },

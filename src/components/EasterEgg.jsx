@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Crown, Flame, Sparkles } from "lucide-react";
+import { Crown, Flame, Heart, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
 import { ARQUIVO, foto, tr } from "@/data/mestre";
 
@@ -618,6 +618,7 @@ export default function EasterEgg({ onNavigate }) {
               {aba === "fabiane" ? (
                 <figure className="archive-special">
                   {foto("fabiane") ? <img src={foto("fabiane")} alt="Fabiane" /> : <span aria-hidden="true" />}
+                  <Heart className="h-7 w-7 text-blue-400" fill="none" aria-hidden="true" />
                   <figcaption>Fabiane</figcaption>
                 </figure>
               ) : (
