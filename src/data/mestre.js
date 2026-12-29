@@ -1,11 +1,12 @@
 import { FOTO_FABIANE } from "./fabiane-foto.js";
+import { FOTOS_INSPIRACOES } from "./inspiracoes-fotos.js";
 
 // Hidden Archive. Cada item: [título, texto, idFoto?]; título e texto podem ser "pt|en".
 // Fotos em src/assets/mestre/<idFoto>.jpg. Grupo vazio aparece como "arquivo selado".
 const fotos = import.meta.glob("../assets/mestre/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
 export const foto = (id) =>
   Object.entries(fotos).find(([p]) => p.split("/").pop().split(".")[0] === id)?.[1] ??
-  (id === "fabiane" ? FOTO_FABIANE : undefined);
+  (id === "fabiane" ? FOTO_FABIANE : FOTOS_INSPIRACOES[id]);
 export const tr = (s = "", en) => s.split("|")[en ? 1 : 0] ?? s;
 
 export const ARQUIVO = [
