@@ -194,6 +194,7 @@ function Panel({ icon: Icon, title, tagLabel, tagColor = "indigo", children }) {
 export default function Experience({ onNavigate }) {
   const { t } = useTranslation();
   const [isLogoHovered, setIsLogoHovered] = useState(false);
+  const [burst, setBurst] = useState(0);
 
   const FREELANCE = [t("experience.roles.freelance", { returnObjects: true })];
   const WORK = [t("experience.roles.salesConsultant", { returnObjects: true })];
@@ -241,6 +242,8 @@ export default function Experience({ onNavigate }) {
               <div className="absolute -inset-3 rounded-full bg-blue-500/10 blur-2xl" />
               <ParticleField isHovered={isLogoHovered} />
               <div className="relative">
+                <button type="button" aria-label="Soltar partículas" className="relative block cursor-pointer"
+                  onClick={() => { setBurst((n) => n + 1); window.dispatchEvent(new Event("leao:logo")); }}>
                 <img
                   src={logoImg}
                   alt="Gustavo Leão"
@@ -250,6 +253,17 @@ export default function Experience({ onNavigate }) {
                       "drop-shadow(0 0 25px rgba(59,130,246,0.30)) drop-shadow(0 0 60px rgba(59,130,246,0.15))",
                   }}
                 />
+                </button>
+                {burst > 0 && (
+                  <span key={burst} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2">
+                    {Array.from({ length: 48 }, (_, n) => (
+                      <motion.span key={n} className="absolute h-1 w-1 rounded-full bg-blue-400" style={{ boxShadow: "0 0 10px #3b82f6" }}
+                        initial={{ x: 0, y: 0, opacity: 1 }}
+                        animate={{ x: Math.cos(n / 48 * 6.283) * (70 + (n * 37) % 90), y: Math.sin(n / 48 * 6.283) * (70 + (n * 37) % 90), opacity: 0 }}
+                        transition={{ duration: 1.1, ease: "easeOut" }} />
+                    ))}
+                  </span>
+                )}
               </div>
             </div>
           </motion.div>

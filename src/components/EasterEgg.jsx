@@ -161,6 +161,8 @@ export default function EasterEgg({ onNavigate }) {
   const focoAnterior = useRef(null);
   const avisoTimer = useRef(null);
   const segredosRef = useRef(segredos);
+  const [desperto, setDesperto] = useState(false);
+  const segurar = useRef(null);
   const emIngles = i18n.language?.startsWith("en");
   const focoAutomatico = typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
   const mestreLiberado = segredos.length >= SEGREDOS.length;
@@ -169,7 +171,7 @@ export default function EasterEgg({ onNavigate }) {
   // Remove também o registro salvo por versões anteriores.
   useEffect(() => {
     try {
-      window.localStorage.removeItem("leao-segredos-v1");
+      window.localStorage.removeItem("leao-segredos-v2");
     } catch {
       // Sem acesso ao armazenamento, nada fica salvo do mesmo jeito.
     }
@@ -215,7 +217,7 @@ export default function EasterEgg({ onNavigate }) {
 
   const abrir = useCallback(() => {
     focoAnterior.current = document.activeElement;
-    setDisciplina(true);
+    setDesperto(true);
     registrarSegredo("terminal");
     setLinhas([
       t("easterEgg.welcome"),
@@ -257,6 +259,17 @@ export default function EasterEgg({ onNavigate }) {
       return !valor;
     });
   }, [mostrarAviso, registrarSegredo, t]);
+
+  useEffect(() => {
+    const naLogo = () => registrarSegredo("disciplina");
+    window.addEventListener("leao:logo", naLogo);
+    return () => window.removeEventListener("leao:logo", naLogo);
+  }, [registrarSegredo]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("desperto", desperto);
+    return () => document.documentElement.classList.remove("desperto");
+  }, [desperto]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -353,7 +366,7 @@ export default function EasterEgg({ onNavigate }) {
     }
     if (["mestre", "master"].includes(cmd)) {
       const jaCompleta = segredosRef.current.length >= SEGREDOS.length;
-      const faltam = registrarSegredo("mestre");
+      const faltam = segredosRef.current.filter((x) => x !== "mestre").length >= 3 ? registrarSegredo("mestre") : 1;
       if (faltam === 0) {
         // Se a caça já estava completa, abre direto. Se completou agora,
         // a celebração das partículas abre o painel ao terminar.
@@ -365,17 +378,14 @@ export default function EasterEgg({ onNavigate }) {
     }
     if (["inspiracoes", "inspiracao", "inspirations", "inspiration"].includes(cmd)) {
       setDisciplina(true);
-      registrarSegredo("disciplina");
       saida = t("easterEgg.inspirations");
     }
     if (["goggins", "stay hard", "stayhard"].includes(cmd)) {
       setDisciplina(true);
-      registrarSegredo("disciplina");
       saida = t("easterEgg.goggins");
     }
     if (cmd === "disciplina" || cmd === "discipline") {
       setDisciplina(true);
-      registrarSegredo("disciplina");
       saida = t("easterEgg.discipline");
     }
     if (["normal", "padrao", "default"].includes(cmd)) {
@@ -420,9 +430,17 @@ export default function EasterEgg({ onNavigate }) {
       downloadResume();
       saida = t("easterEgg.downloadingResume");
     }
-    if (cmd === "retro") {
-      alternarRetro();
-      saida = t("easterEgg.retroToggled");
+    if (cmd === "retro") saida = emIngles ? "No shortcuts. Old gamers know the way." : "Sem atalho. Gamer antigo sabe o caminho.";
+    if (cmd === "pistas" || cmd === "hints") {
+      saida = emIngles
+        ? "1. You're already here.\n2. A logo hides energy (Experience).\n3. Up, up, down, down... On a phone, hold my name.\n4. Find three, then call the master."
+        : "1. Você já está nele.\n2. Uma logo guarda energia (Experiência).\n3. Cima, cima, baixo, baixo... No celular, segure meu nome.\n4. Ache três e chame o mestre.";
+    }
+    if (cmd === "desafio" || cmd === "challenge") {
+      const lista = emIngles
+        ? ["20 pull-ups, in as many sets as needed.", "Run 5 km today.", "Ship one commit before bed.", "Study 30 minutes without your phone."]
+        : ["20 barras, em quantas séries precisar.", "Corra 5 km hoje.", "Suba um commit antes de dormir.", "Estude 30 minutos sem o celular."];
+      saida = lista[Math.floor(Math.random() * lista.length)];
     }
     setLinhas((l) => [...l, `> ${cmd}`, saida]);
   };
@@ -433,23 +451,9 @@ export default function EasterEgg({ onNavigate }) {
     setTexto("");
   };
 
-  const ordemDoModo = [
-    { numero: "01", titulo: t("easterEgg.inspirationsTitle"), descricao: t("easterEgg.inspirationsDesc"), comando: emIngles ? "inspirations" : "inspiracoes" },
-    { numero: "02", titulo: t("easterEgg.disciplineTitle"), descricao: t("easterEgg.disciplineDesc"), comando: emIngles ? "discipline" : "disciplina" },
-    { numero: "03", titulo: t("easterEgg.projectsTitle"), descricao: t("easterEgg.projectsDesc"), comando: emIngles ? "projects" : "projetos" },
-    { numero: "04", titulo: t("easterEgg.contactTitle"), descricao: t("easterEgg.contactDesc"), comando: emIngles ? "contact" : "contato" },
-  ];
 
-  const comandosRapidos = [
-    { rotulo: t("easterEgg.quickInspirations"), comando: emIngles ? "inspirations" : "inspiracoes" },
-    { rotulo: "Goggins", comando: "goggins" },
-    { rotulo: t("easterEgg.quickDiscipline"), comando: emIngles ? "discipline" : "disciplina" },
-    { rotulo: t("easterEgg.quickSecrets"), comando: emIngles ? "secrets" : "segredos" },
-    { rotulo: t("easterEgg.quickMaster"), comando: emIngles ? "master" : "mestre" },
-    { rotulo: t("easterEgg.quickNormal"), comando: "normal" },
-    { rotulo: t("easterEgg.quickRetro"), comando: "retro" },
-  ];
-
+  const comandosRapidos = (emIngles ? ["help", "hints", "secrets", "challenge", "exit"] : ["ajuda", "pistas", "segredos", "desafio", "sair"])
+    .map((c) => ({ rotulo: c, comando: c }));
 
   return (
     <>
@@ -457,6 +461,11 @@ export default function EasterEgg({ onNavigate }) {
         ref={gatilho}
         type="button"
         onClick={tocar}
+        onPointerDown={() => { segurar.current = window.setTimeout(alternarRetro, 1500); }}
+        onPointerUp={() => window.clearTimeout(segurar.current)}
+        onPointerLeave={() => window.clearTimeout(segurar.current)}
+        onPointerCancel={() => window.clearTimeout(segurar.current)}
+        onContextMenu={(e) => e.preventDefault()}
         aria-label={t("easterEgg.triggerLabel")}
         title={t("easterEgg.hint")}
         className={`fixed bottom-16 md:bottom-2 left-2 md:left-4 z-40 px-3 py-3 text-left text-[10px] font-mono tracking-[0.3em] select-none touch-manipulation focus:outline-none focus-visible:ring-2 rounded ${disciplina ? "text-amber-500 focus-visible:ring-amber-400/70" : "text-slate-600 focus-visible:ring-cyan-400/70"}`}
@@ -513,15 +522,16 @@ export default function EasterEgg({ onNavigate }) {
       )}
 
       {aberto && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) fechar(); }}>
+        <div className="fixed inset-0 z-[100] bg-[#020617]" onMouseDown={(e) => { if (e.target === e.currentTarget) fechar(); }}>
           <div
             ref={dialogo}
             role="dialog"
             aria-modal="true"
             aria-labelledby="terminal-secreto-titulo"
             onKeyDown={(e) => prenderFoco(e, dialogo, fechar)}
-            className={`max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border p-4 font-mono text-sm shadow-2xl ${disciplina ? "border-amber-400/50 bg-[#0a0500] text-amber-100 shadow-orange-500/25" : "border-cyan-400/30 bg-[#020617] text-cyan-200 shadow-cyan-500/20"}`}
+            className={`terminal-cheio font-mono text-sm ${disciplina ? "text-amber-100" : "text-cyan-200"}`}
           >
+            <div className="blocos" aria-hidden="true">{Array.from({ length: 14 }, (_, n) => <i key={n} style={{ left: `${(n * 37) % 100}%`, width: 14 + (n % 4) * 14, height: 14 + (n % 4) * 14, animationDuration: `${9 + (n % 5) * 3}s`, animationDelay: `-${n * 1.7}s` }} />)}</div>
             <div className={`mb-3 flex items-center justify-between gap-3 ${disciplina ? "text-amber-500" : "text-slate-500"}`}>
               <span id="terminal-secreto-titulo" className="flex items-center gap-2">
                 <Flame className="h-4 w-4" aria-hidden="true" />
@@ -538,33 +548,18 @@ export default function EasterEgg({ onNavigate }) {
               </span>
             </div>
 
-            <div className="mb-3 grid grid-cols-2 gap-2" aria-label={t("easterEgg.orderLabel")}>
-              {ordemDoModo.map((item) => (
-                <button
-                  key={item.numero}
-                  type="button"
-                  onClick={() => executarComando(item.comando)}
-                  className={`rounded-xl border p-3 text-left transition focus:outline-none focus-visible:ring-2 ${disciplina ? "border-amber-400/25 bg-amber-400/[0.06] hover:border-amber-300/60 focus-visible:ring-amber-300" : "border-cyan-400/20 bg-cyan-400/[0.05] hover:border-cyan-300/50 focus-visible:ring-cyan-300"}`}
-                >
-                  <span className={disciplina ? "text-[10px] text-orange-400" : "text-[10px] text-cyan-400"}>{item.numero}</span>
-                  <span className="mt-1 block font-bold uppercase tracking-wide">{item.titulo}</span>
-                  <span className={`mt-1 block text-xs leading-relaxed ${disciplina ? "text-amber-200/70" : "text-slate-400"}`}>{item.descricao}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="h-52 overflow-y-auto whitespace-pre-wrap space-y-2 pr-1 sm:h-64" aria-live="polite">
+            <div className="min-h-0 flex-1 overflow-y-auto whitespace-pre-wrap space-y-2 pr-1" aria-live="polite">
               {linhas.map((l, i) => <p key={i}>{l}</p>)}
               <div ref={fim} />
             </div>
 
-            <div className="flex flex-wrap gap-2 border-t border-white/10 pt-3" aria-label={t("easterEgg.quickLabel")}>
+            <div className="flex gap-2 overflow-x-auto shrink-0 border-t border-white/10 pt-3" aria-label={t("easterEgg.quickLabel")}>
               {comandosRapidos.map((item) => (
                 <button
                   key={item.comando}
                   type="button"
                   onClick={() => executarComando(item.comando)}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition focus:outline-none focus-visible:ring-2 ${disciplina ? "border-amber-400/35 text-amber-200 hover:bg-amber-400/10 focus-visible:ring-amber-300" : "border-cyan-400/30 text-cyan-200 hover:bg-cyan-400/10 focus-visible:ring-cyan-300"}`}
+                  className={`shrink-0 rounded-full border px-4 py-3 text-xs transition focus:outline-none focus-visible:ring-2 ${disciplina ? "border-amber-400/35 text-amber-200 hover:bg-amber-400/10 focus-visible:ring-amber-300" : "border-cyan-400/30 text-cyan-200 hover:bg-cyan-400/10 focus-visible:ring-cyan-300"}`}
                 >
                   {item.rotulo}
                 </button>

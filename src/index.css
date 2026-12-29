@@ -636,3 +636,28 @@ html.discipline nav button[data-nav-id="contact"] { order: 5; }
 .archive-special figcaption { font-family: Georgia, serif; font-style: italic; font-size: 1.6rem; letter-spacing: .12em; color: #dbeafe; }
 @keyframes arquivo { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .archive-page { animation: none; } }
+
+/* Terminal secreto em tela cheia */
+.terminal-cheio {
+  position: relative; display: flex; flex-direction: column;
+  height: 100dvh; width: 100%; max-width: 56rem; margin: 0 auto;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.terminal-cheio > *:not(.blocos) { position: relative; z-index: 1; }
+.blocos { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.blocos i {
+  position: absolute; bottom: -4rem; display: block; border-radius: .35rem;
+  border: 1px solid rgba(56,189,248,.28); background: rgba(37,99,235,.10);
+  animation: blocoSubindo linear infinite;
+}
+@keyframes blocoSubindo {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: .8; }
+  to { transform: translateY(-115dvh) rotate(160deg); opacity: 0; }
+}
+html.desperto body { filter: saturate(1.12); }
+@media (prefers-reduced-motion: reduce) {
+  .blocos i { animation: none; opacity: .25; }
+  html.desperto body { filter: none; }
+}
