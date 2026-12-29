@@ -610,6 +610,13 @@ export default function EasterEgg({ onNavigate }) {
               ))}
             </div>
             <div key={aba} className="archive-page">
+              {aba === "influences" && (
+                <figure className="archive-god">
+                  <h3>Deus</h3>
+                  <blockquote>“Porque eu, o Senhor, teu Deus, te tomo pela tua mão direita e te digo: não temas, que eu te ajudo.”</blockquote>
+                  <figcaption>Isaías 41:13</figcaption>
+                </figure>
+              )}
               {aba === "fabiane" ? (
                 <figure className="archive-special">
                   {foto("fabiane") ? <img src={foto("fabiane")} alt="Fabiane" /> : <span aria-hidden="true" />}
@@ -624,11 +631,12 @@ export default function EasterEgg({ onNavigate }) {
                       <p className="archive-sealed">{emIngles ? "Sealed file. Coming soon." : "Arquivo selado. Em breve."}</p>
                     ) : (
                       <div className="master-grid">
-                        {itens.map(([nome, txt, id]) => (
+                        {itens.map(([nome, txt, id, cita]) => (
                           <article key={nome} className="master-card">
                             {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="lazy" className={`master-photo${id?.startsWith("judo-") ? " master-photo-judo" : ""}`} />}
                             <h4 className="master-card-title">{tr(nome, emIngles)}</h4>
                             {txt && <p className="master-card-body">{tr(txt, emIngles)}</p>}
+                            {cita && <p className="master-card-body archive-quote">{cita}</p>}
                           </article>
                         ))}
                       </div>

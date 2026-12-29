@@ -33,9 +33,12 @@ export const ARQUIVO = [
   ] },
   { id: "influences", grupos: [
     ["Inspirações|Inspirations", [
-      ["David Goggins", "Disciplina, resiliência e superar os próprios limites.|Discipline, resilience and pushing past limits.", "goggins"],
-      ["Major Cadar", "", "cadar"],
-      ["Arda Saatçi", "Atleta de ultrarresistência.|Ultra-endurance athlete.", "arda"],
+      ["David Goggins", "Disciplina, resiliência e superar os próprios limites.|Discipline, resilience and pushing past limits.", "goggins", "Don't stop when you're tired. Stop when you're done."],
+      ["Major Cadar", "", "cadar", '“Teimosia e coragem.” “Quem é bom de desculpa não precisa ser bom em nada.”'],
+      ["Arda Saatçi", "Atleta de ultrarresistência.|Ultra-endurance athlete.", "arda", 'Cada passo, não importa quão pequeno ou lento, encurta a distância até o objetivo.'],
+      ["Togi", "", "togi", "Factually, I could."],
+      ["Renato Garcia", "", "renato", "Seja rico daquilo que o dinheiro não compra."],
+      ["Alfredo Neto, CEO Ironberg Brasil", "", "alfredo", "Ninguém chega longe sozinho; tenha a coragem de colocar do seu lado gente melhor que você, porque quem anda com os melhores acaba crescendo junto."],
     ]],
   ] },
   { id: "achievements", grupos: [
