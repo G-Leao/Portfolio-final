@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Crown, Flame, Heart, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
 import { ARQUIVO, foto, tr } from "@/data/mestre";
+import TerminalDisciplina from "@/components/TerminalDisciplina";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
@@ -141,6 +142,7 @@ function ParticulasLeao({ modo, aoTerminar }) {
 export default function EasterEgg({ onNavigate }) {
   const { t, i18n } = useTranslation();
   const [aberto, setAberto] = useState(false);
+  const [treino, setTreino] = useState(false);
   const [disciplina, setDisciplina] = useState(false);
   const [retro, setRetro] = useState(false);
   const [linhas, setLinhas] = useState([]);
@@ -218,6 +220,7 @@ export default function EasterEgg({ onNavigate }) {
   const abrir = useCallback(() => {
     focoAnterior.current = document.activeElement;
     setDesperto(true);
+    setDisciplina(true);
     registrarSegredo("terminal");
     setLinhas([
       t("easterEgg.welcome"),
@@ -261,7 +264,10 @@ export default function EasterEgg({ onNavigate }) {
   }, [mostrarAviso, registrarSegredo, t]);
 
   useEffect(() => {
-    const naLogo = () => registrarSegredo("disciplina");
+    const naLogo = () => {
+      setDisciplina(true);
+      registrarSegredo("disciplina");
+    };
     window.addEventListener("leao:logo", naLogo);
     return () => window.removeEventListener("leao:logo", naLogo);
   }, [registrarSegredo]);
@@ -385,7 +391,8 @@ export default function EasterEgg({ onNavigate }) {
       saida = t("easterEgg.goggins");
     }
     if (cmd === "disciplina" || cmd === "discipline") {
-      setDisciplina(true);
+      setAberto(false);
+      setTreino(true);
       saida = t("easterEgg.discipline");
     }
     if (["normal", "padrao", "default"].includes(cmd)) {
@@ -452,7 +459,7 @@ export default function EasterEgg({ onNavigate }) {
   };
 
 
-  const comandosRapidos = (emIngles ? ["help", "hints", "secrets", "challenge", "exit"] : ["ajuda", "pistas", "segredos", "desafio", "sair"])
+  const comandosRapidos = (emIngles ? ["help", "discipline", "normal", "hints", "secrets", "challenge", "exit"] : ["ajuda", "disciplina", "normal", "pistas", "segredos", "desafio", "sair"])
     .map((c) => ({ rotulo: c, comando: c }));
 
   return (
@@ -520,6 +527,15 @@ export default function EasterEgg({ onNavigate }) {
           }}
         />
       )}
+
+      <TerminalDisciplina
+        aberto={treino}
+        aoFechar={() => {
+          setTreino(false);
+          window.requestAnimationFrame(() => gatilho.current?.focus?.());
+        }}
+        en={emIngles}
+      />
 
       {aberto && (
         <div className="fixed inset-0 z-[100] bg-[#020617]" onMouseDown={(e) => { if (e.target === e.currentTarget) fechar(); }}>
