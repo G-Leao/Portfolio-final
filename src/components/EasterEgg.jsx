@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Crown, Flame, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
+import { ABAS, foto } from "@/data/mestre";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
@@ -159,6 +160,7 @@ export default function EasterEgg({ onNavigate }) {
   const [mestreAberto, setMestreAberto] = useState(false);
   const [mestreSaindo, setMestreSaindo] = useState(false);
   const [particulas, setParticulas] = useState(null);
+  const [aba, setAba] = useState("vitorias");
   const digitado = useRef("");
   const teclas = useRef([]);
   const toques = useRef({ n: 0, t: 0 });
@@ -621,13 +623,28 @@ export default function EasterEgg({ onNavigate }) {
             </div>
             <h2 id="modo-mestre-titulo" className="master-title">{t("easterEgg.masterTitle")}</h2>
             <p className="master-subtitle">{t("easterEgg.masterSubtitle")}</p>
-            <div className="master-grid">
-              {secoesMestre.map((secao) => (
-                <section key={secao.titulo} className="master-card">
-                  <h3 className="master-card-title">{secao.titulo}</h3>
-                  <p className="master-card-body">{secao.corpo}</p>
-                </section>
+            <div className="master-tabs">
+              {[{ id: "jornada", pt: "Jornada", en: "Journey" }, ...ABAS.filter((x) => x.itens.length)].map((x) => (
+                <button key={x.id} type="button" aria-pressed={aba === x.id} onClick={() => setAba(x.id)} className="master-tab">
+                  {emIngles ? x.en : x.pt}
+                </button>
               ))}
+            </div>
+            <div className="master-grid">
+              {aba === "jornada"
+                ? secoesMestre.map((secao) => (
+                    <section key={secao.titulo} className="master-card">
+                      <h3 className="master-card-title">{secao.titulo}</h3>
+                      <p className="master-card-body">{secao.corpo}</p>
+                    </section>
+                  ))
+                : ABAS.find((x) => x.id === aba)?.itens.map((item) => (
+                    <section key={item.id} className="master-card">
+                      {foto(item.id) && <img src={foto(item.id)} alt={item.nome} loading="lazy" className="master-photo" />}
+                      <h3 className="master-card-title">{(emIngles && item.nomeEn) || item.nome}</h3>
+                      <p className="master-card-body">{emIngles ? item.en : item.txt}</p>
+                    </section>
+                  ))}
             </div>
           </div>
         </div>

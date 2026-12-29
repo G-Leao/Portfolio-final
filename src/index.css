@@ -612,3 +612,16 @@ html.discipline nav button[data-nav-id="contact"] { order: 5; }
 @media (prefers-reduced-motion: reduce) {
   .master-glitch-in, .master-glitch-out { animation: none; }
 }
+
+/* Modo Mestre: abas, fotos e ajustes por tela */
+.master-tabs { display: flex; gap: .5rem; overflow-x: auto; margin: 1rem 0; padding: 2px; }
+.master-tab { flex: 1 0 auto; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(96,165,250,.35); color: #bfdbfe; }
+.master-tab[aria-pressed="true"] { background: #2563eb; border-color: #60a5fa; color: #fff; }
+.master-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .75rem; margin-bottom: .75rem; }
+.master-panel .master-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+@media (min-width: 768px) { .master-panel { max-width: 60rem; } }
+@media (max-width: 639px) {
+  .master-backdrop { padding: 0; }
+  .master-panel { max-height: 100dvh; height: 100dvh; border-radius: 0; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+  .master-panel .master-grid { grid-template-columns: 1fr; }
+}
