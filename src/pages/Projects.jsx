@@ -11,25 +11,25 @@ import {
   Target,
   Sparkles,
 } from "lucide-react";
-import WatchHub from "../assets/img/WATCHHUB.png";
+import WatchHub from "../assets/img/watchhub-logo.svg";
 import { useTranslation } from "react-i18next";
-import Port from "../assets/img/Portfolio.png";
-import Gestao from "../assets/img/siSTEMAGESTAO.png";
-import Cadastro from "../assets/img/cadastro.png";
-import login from "../assets/img/login.png";
-import Advocacia from "../assets/img/bilobran.png";
+import Port from "../assets/img/logoGustavo.png";
+import Gestao from "../assets/img/sistema-pro-logo.svg";
+import Cadastro from "../assets/img/cadastro-logo.svg";
+import login from "../assets/img/login-logo.svg";
+import Advocacia from "../assets/img/bilobran-logo.svg";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import PubliBus from "../assets/img/publibus-logo.svg";
 import Lumen from "../assets/img/lumen-logo.svg";
-import Mercurio from "../assets/img/mercurio.webp";
-import Finanly from "../assets/img/finanly.png";
+import Mercurio from "../assets/img/mercurio-logo.svg";
+import Finanly from "../assets/img/finanly-logo.svg";
 import Crm from "../assets/img/crm-logo.svg";
-import IronLog from "../assets/img/ironlog.svg";
-import CodeReview from "../assets/img/codereview.svg";
-import Equinos from "../assets/img/equinos.svg";
-import Dashboard from "../assets/img/dashboard.svg";
-import Seiko from "../assets/img/seiko.svg";
-import Holding from "../assets/img/holding.svg";
+import IronLog from "../assets/img/ironlog-logo.svg";
+import CodeReview from "../assets/img/codereview-logo.svg";
+import Equinos from "../assets/img/equinos-logo.svg";
+import Dashboard from "../assets/img/dev-dashboard-logo.svg";
+import Seiko from "../assets/img/seiko-catalogo-logo.svg";
+import Holding from "../assets/img/holding-logo.svg";
 // Destaques primeiro: os 6 projetos que melhor representam o trabalho atual.
 // O restante fica em "Outros projetos" — nada foi removido da vitrine.
 const PROJECTS = [
