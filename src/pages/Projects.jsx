@@ -12,31 +12,26 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Port from "../assets/img/logoGustavo.png";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import {
   PubliBus,
+  Finanly,
   Crm,
+  Equinos,
+  IronLog,
+  Lumen,
   Gestao,
   CodeReview,
+  Dashboard,
   Mercurio,
+  Advocacia,
+  Seiko,
+  Holding,
+  Port,
+  WatchHub,
   Cadastro,
   login,
-} from "../assets/img/logos-sem-oficial.js";
-import { Equinos, IronLog, Lumen } from "../assets/img/logos-escolhidas.js";
-
-// Logo oficial de cada projeto, direto do repositorio ou do site do produto.
-const WatchHub =
-  "https://raw.githubusercontent.com/G-Leao/watch-hub/main/src/assets/logoWATCH.png";
-const Finanly = "https://finan-ly.vercel.app/icon-v2-512.png";
-const Dashboard =
-  "https://github-dev-dashboard-one.vercel.app/icons/icon-512.png";
-const Advocacia =
-  "https://raw.githubusercontent.com/G-Leao/Advocacia/main/assets/logoSemfundo.png";
-const Seiko =
-  "https://raw.githubusercontent.com/G-Leao/Catalogo_seiko_joalheria/main/assets/logo/logoGravina.png";
-const Holding =
-  "https://raw.githubusercontent.com/G-Leao/Holding-Vera-Global/master/assets/holdingSemFundo.png";
+} from "../assets/img/logos-padronizadas.js";
 // Destaques primeiro: os 6 projetos que melhor representam o trabalho atual.
 // O restante fica em "Outros projetos" — nada foi removido da vitrine.
 const PROJECTS = [
