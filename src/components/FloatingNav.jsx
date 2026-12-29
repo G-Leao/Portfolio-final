@@ -46,6 +46,7 @@ export default function FloatingNav({
             return (
               <button
                 key={item.id}
+                data-nav-id={item.id}
                 onClick={() => onNavigate(item.id)}
                 onPointerEnter={() => onPrewarm?.({ id: item.id })}
                 onFocus={() => onPrewarm?.({ id: item.id })}
