@@ -19,11 +19,11 @@ import Cadastro from "../assets/img/cadastro.png";
 import login from "../assets/img/login.png";
 import Advocacia from "../assets/img/bilobran.png";
 import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
-import PubliBus from "../assets/img/publibus.png";
-import Lumen from "../assets/img/lumen.png";
+import PubliBus from "../assets/img/publibus-logo.svg";
+import Lumen from "../assets/img/lumen-logo.svg";
 import Mercurio from "../assets/img/mercurio.webp";
 import Finanly from "../assets/img/finanly.png";
-import Crm from "../assets/img/crm.png";
+import Crm from "../assets/img/crm-logo.svg";
 import IronLog from "../assets/img/ironlog.svg";
 import CodeReview from "../assets/img/codereview.svg";
 import Equinos from "../assets/img/equinos.svg";

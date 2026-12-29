@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Logo do Lumen">
+  <defs>
+    <linearGradient id="lumen-prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset=".5" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="lumen-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#000000"/>
+  <!-- Feixe de luz entrando no prisma -->
+  <rect x="0" y="296" width="252" height="8" fill="#ffffff" filter="url(#lumen-glow)"/>
+  <!-- Prisma -->
+  <path d="M168 452 L348 148 L528 452 Z" fill="none" stroke="url(#lumen-prism)" stroke-width="6" stroke-linejoin="round" filter="url(#lumen-glow)"/>
+  <!-- Luz refratada em ondas -->
+  <g filter="url(#lumen-glow)">
+    <path d="M292 306 C420 268 520 176 626 176 c48 0 84 18 104 52 c-34 -16 -66 -22 -98 -16 c-104 20 -196 82 -340 94 Z" fill="#00d5f5"/>
+    <path d="M330 318 C440 286 520 262 600 278 c54 11 96 34 146 20 c-28 34 -72 50 -124 46 c-96 -8 -176 -34 -292 -26 Z" fill="#7c3aed"/>
+    <path d="M312 326 C430 322 520 352 592 404 c52 38 104 44 152 18 c-30 42 -82 62 -140 52 c-104 -18 -176 -96 -292 -148 Z" fill="#fb7185"/>
+  </g>
+</svg>
