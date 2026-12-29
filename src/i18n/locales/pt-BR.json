@@ -584,7 +584,7 @@
   "easterEgg": {
     "hint": "digite \"leao\" ou toque 5x no nome",
     "triggerLabel": "Gustavo Leão, 2026",
-    "welcome": "Terminal secreto aberto. A caça aos segredos começou.\nDigite ajuda ou pistas.",
+    "welcome": "Terminal secreto aberto. Modo Disciplina ativo no site inteiro.\nA caça aos segredos começou. Digite ajuda ou pistas. Para voltar ao tema normal, digite normal.",
     "help": "Comandos: ajuda, pistas, segredos, desafio, inspiracoes, goggins, disciplina, projetos, experiencia, sobre, contato, github, curriculo, stack, corrida, contratar, normal, clear, sair\nA caça tem 4 segredos. Use pistas se travar.",
     "orderLabel": "Ordem do Modo Disciplina",
     "inspirationsTitle": "Inspirações",

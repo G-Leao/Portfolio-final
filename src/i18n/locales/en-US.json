@@ -584,7 +584,7 @@
   "easterEgg": {
     "hint": "type \"leao\" or tap the name 5 times",
     "triggerLabel": "Gustavo Leão, 2026",
-    "welcome": "Secret terminal open. The secret hunt has begun.\nType help or hints.",
+    "welcome": "Secret terminal open. Discipline Mode is on across the whole site.\nThe secret hunt has begun. Type help or hints. Type normal to restore the normal theme.",
     "help": "Commands: help, hints, secrets, challenge, inspirations, goggins, discipline, projects, experience, about, contact, github, resume, stack, run, hire, normal, clear, exit\nThe hunt has 4 secrets. Use hints if you get stuck.",
     "orderLabel": "Discipline Mode order",
     "inspirationsTitle": "Inspirations",

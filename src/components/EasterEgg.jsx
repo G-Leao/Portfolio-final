@@ -218,6 +218,7 @@ export default function EasterEgg({ onNavigate }) {
   const abrir = useCallback(() => {
     focoAnterior.current = document.activeElement;
     setDesperto(true);
+    setDisciplina(true);
     registrarSegredo("terminal");
     setLinhas([
       t("easterEgg.welcome"),
@@ -261,7 +262,10 @@ export default function EasterEgg({ onNavigate }) {
   }, [mostrarAviso, registrarSegredo, t]);
 
   useEffect(() => {
-    const naLogo = () => registrarSegredo("disciplina");
+    const naLogo = () => {
+      setDisciplina(true);
+      registrarSegredo("disciplina");
+    };
     window.addEventListener("leao:logo", naLogo);
     return () => window.removeEventListener("leao:logo", naLogo);
   }, [registrarSegredo]);
@@ -452,7 +456,7 @@ export default function EasterEgg({ onNavigate }) {
   };
 
 
-  const comandosRapidos = (emIngles ? ["help", "hints", "secrets", "challenge", "exit"] : ["ajuda", "pistas", "segredos", "desafio", "sair"])
+  const comandosRapidos = (emIngles ? ["help", "discipline", "normal", "hints", "secrets", "challenge", "exit"] : ["ajuda", "disciplina", "normal", "pistas", "segredos", "desafio", "sair"])
     .map((c) => ({ rotulo: c, comando: c }));
 
   return (
