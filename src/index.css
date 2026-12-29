@@ -625,3 +625,13 @@ html.discipline nav button[data-nav-id="contact"] { order: 5; }
   .master-panel { max-height: 100dvh; height: 100dvh; border-radius: 0; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
   .master-panel .master-grid { grid-template-columns: 1fr; }
 }
+
+/* Hidden Archive */
+.archive-page { display: grid; gap: 1.5rem; animation: arquivo .45s ease both; }
+.archive-page section > h3 { margin-bottom: .6rem; }
+.archive-sealed { border: 1px dashed rgba(34,211,238,.3); border-radius: .75rem; padding: .9rem; color: #64748b; }
+.archive-special { display: grid; justify-items: center; gap: 1.25rem; padding: 2.5rem 0; }
+.archive-special img, .archive-special span { width: min(65vw, 15rem); aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 1px solid rgba(147,197,253,.45); box-shadow: 0 0 60px rgba(96,165,250,.25); }
+.archive-special figcaption { font-family: Georgia, serif; font-style: italic; font-size: 1.6rem; letter-spacing: .12em; color: #dbeafe; }
+@keyframes arquivo { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .archive-page { animation: none; } }

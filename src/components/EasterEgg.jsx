@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Crown, Flame, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
-import { ABAS, foto } from "@/data/mestre";
+import { ARQUIVO, foto, tr } from "@/data/mestre";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
@@ -160,7 +160,7 @@ export default function EasterEgg({ onNavigate }) {
   const [mestreAberto, setMestreAberto] = useState(false);
   const [mestreSaindo, setMestreSaindo] = useState(false);
   const [particulas, setParticulas] = useState(null);
-  const [aba, setAba] = useState("vitorias");
+  const [aba, setAba] = useState("identity");
   const digitado = useRef("");
   const teclas = useRef([]);
   const toques = useRef({ n: 0, t: 0 });
@@ -460,11 +460,6 @@ export default function EasterEgg({ onNavigate }) {
     { rotulo: t("easterEgg.quickRetro"), comando: "retro" },
   ];
 
-  const secoesMestre = [
-    { titulo: t("easterEgg.masterJourneyTitle"), corpo: t("easterEgg.masterJourneyBody") },
-    { titulo: t("easterEgg.masterGoalsTitle"), corpo: t("easterEgg.masterGoalsBody") },
-    { titulo: t("easterEgg.masterNowTitle"), corpo: t("easterEgg.masterNowBody") },
-  ];
 
   return (
     <>
@@ -621,30 +616,40 @@ export default function EasterEgg({ onNavigate }) {
                 {t("easterEgg.close")}
               </button>
             </div>
-            <h2 id="modo-mestre-titulo" className="master-title">{t("easterEgg.masterTitle")}</h2>
-            <p className="master-subtitle">{t("easterEgg.masterSubtitle")}</p>
+            <h2 id="modo-mestre-titulo" className="master-title">Hidden Archive</h2>
             <div className="master-tabs">
-              {[{ id: "jornada", pt: "Jornada", en: "Journey" }, ...ABAS.filter((x) => x.itens.length)].map((x) => (
+              {ARQUIVO.map((x) => (
                 <button key={x.id} type="button" aria-pressed={aba === x.id} onClick={() => setAba(x.id)} className="master-tab">
-                  {emIngles ? x.en : x.pt}
+                  {x.id === "fabiane" ? "Special person" : x.id[0].toUpperCase() + x.id.slice(1)}
                 </button>
               ))}
             </div>
-            <div className="master-grid">
-              {aba === "jornada"
-                ? secoesMestre.map((secao) => (
-                    <section key={secao.titulo} className="master-card">
-                      <h3 className="master-card-title">{secao.titulo}</h3>
-                      <p className="master-card-body">{secao.corpo}</p>
-                    </section>
-                  ))
-                : ABAS.find((x) => x.id === aba)?.itens.map((item) => (
-                    <section key={item.id} className="master-card">
-                      {foto(item.id) && <img src={foto(item.id)} alt={item.nome} loading="lazy" className="master-photo" />}
-                      <h3 className="master-card-title">{(emIngles && item.nomeEn) || item.nome}</h3>
-                      <p className="master-card-body">{emIngles ? item.en : item.txt}</p>
-                    </section>
-                  ))}
+            <div key={aba} className="archive-page">
+              {aba === "fabiane" ? (
+                <figure className="archive-special">
+                  {foto("fabiane") ? <img src={foto("fabiane")} alt="Fabiane" /> : <span aria-hidden="true" />}
+                  <figcaption>Fabiane</figcaption>
+                </figure>
+              ) : (
+                ARQUIVO.find((x) => x.id === aba)?.grupos.map(([titulo, itens]) => (
+                  <section key={titulo}>
+                    <h3 className="master-card-title">{tr(titulo, emIngles)}</h3>
+                    {itens.length === 0 ? (
+                      <p className="archive-sealed">{emIngles ? "Sealed file. Coming soon." : "Arquivo selado. Em breve."}</p>
+                    ) : (
+                      <div className="master-grid">
+                        {itens.map(([nome, txt, id]) => (
+                          <article key={nome} className="master-card">
+                            {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="lazy" className="master-photo" />}
+                            <h4 className="master-card-title">{tr(nome, emIngles)}</h4>
+                            {txt && <p className="master-card-body">{tr(txt, emIngles)}</p>}
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                ))
+              )}
             </div>
           </div>
         </div>
