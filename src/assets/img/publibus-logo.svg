@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Logo do PUBLI-BUS">
+  <defs>
+    <linearGradient id="publibus-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset=".55" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="publibus-counter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b3df0"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#publibus-bg)"/>
+  <ellipse cx="180" cy="560" rx="330" ry="150" fill="#ffffff" opacity=".08"/>
+  <path d="M150 300 C260 210 330 120 560 70 L800 20 L800 0 L0 0 L0 330 Z" fill="#ffffff" opacity=".05"/>
+  <!-- Letra P com janelas de ônibus -->
+  <path fill="#ffffff" fill-rule="evenodd" d="M235 105 h190 c95 0 155 52 155 128 c0 78 -62 128 -155 128 h-58 v134 c0 22 -14 34 -36 34 h-62 c-22 0 -34 -13 -34 -36 Z M367 185 v96 h52 c48 0 76 -17 76 -48 c0 -31 -28 -48 -76 -48 Z"/>
+  <rect x="262" y="232" width="42" height="68" rx="14" fill="url(#publibus-counter)"/>
+  <rect x="316" y="232" width="42" height="68" rx="14" fill="url(#publibus-counter)"/>
+  <!-- Play dentro do corte do P -->
+  <path d="M392 205 c0 -9 10 -15 18 -10 l52 32 c8 5 8 16 0 21 l-52 32 c-8 5 -18 -1 -18 -10 Z" fill="#ffffff"/>
+  <!-- Rota até o pin -->
+  <path d="M392 448 c52 4 92 -12 118 -46" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="522" cy="390" r="7" fill="#ffffff"/>
+  <path d="M536 372 c34 -30 74 -46 116 -46" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/>
+  <path d="M652 326 c-26 -26 -40 -48 -40 -70 c0 -27 18 -46 40 -46 c22 0 40 19 40 46 c0 22 -14 44 -40 70 Z" fill="#ffffff"/>
+  <circle cx="652" cy="256" r="16" fill="#5b21b6"/>
+</svg>
