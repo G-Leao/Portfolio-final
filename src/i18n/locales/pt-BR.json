@@ -584,7 +584,7 @@
   "easterEgg": {
     "hint": "digite \"leao\" ou toque 5x no nome",
     "triggerLabel": "Gustavo Leão, 2026",
-    "welcome": "Modo Disciplina ativado. O portfólio inteiro mudou de tema.\nComece por inspiracoes ou digite help.",
+    "welcome": "Terminal secreto aberto. A caça aos segredos começou.\nDigite ajuda ou pistas.",
     "help": "Comandos: ajuda, pistas, segredos, desafio, inspiracoes, goggins, disciplina, projetos, experiencia, sobre, contato, github, curriculo, stack, corrida, contratar, normal, clear, sair\nA caça tem 4 segredos. Use pistas se travar.",
     "orderLabel": "Ordem do Modo Disciplina",
     "inspirationsTitle": "Inspirações",
