@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ExternalLink,
   Github,
   X,
@@ -12,7 +13,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import ScrollHint from "../components/ScrollHint"; // TEMP-TEST
 import {
   PubliBus,
   Finanly,
@@ -435,6 +435,8 @@ export default function Projects({ onNavigate }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const isAnimating = useRef(false);
   const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
+  const [showScrollCue, setShowScrollCue] = useState(true);
   const wheelCooldown = useRef(null);
 
   const total = visibleProjects.length;
@@ -455,6 +457,19 @@ export default function Projects({ onNavigate }) {
       document.body.style.overflow = "";
     };
   }, [selectedProject]);
+
+  // O indicador de rolagem do mobile some assim que a pessoa rola a face
+  // e volta quando ela retorna ao topo da descrição.
+  useEffect(() => {
+    const onScroll = (e) => {
+      const el = e.target;
+      if (!el || typeof el.scrollTop !== "number") return;
+      if (!el.classList?.contains("cube-scroll")) return;
+      setShowScrollCue(el.scrollTop < 48);
+    };
+    document.addEventListener("scroll", onScroll, true);
+    return () => document.removeEventListener("scroll", onScroll, true);
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -500,6 +515,7 @@ export default function Projects({ onNavigate }) {
     (e) => {
       if (selectedProject) return;
       touchStartX.current = e.touches[0].clientX;
+      touchStartY.current = e.touches[0].clientY;
     },
     [selectedProject],
   );
@@ -509,17 +525,24 @@ export default function Projects({ onNavigate }) {
       if (selectedProject) return;
       if (touchStartX.current === null) return;
       const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-      if (Math.abs(deltaX) > 50) {
+      const deltaY =
+        touchStartY.current === null
+          ? 0
+          : e.changedTouches[0].clientY - touchStartY.current;
+      // Só troca de projeto no gesto horizontal. O gesto vertical rola a
+      // descrição no mobile, sem disparar o carrossel no caminho.
+      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
         goTo(deltaX < 0 ? 1 : -1);
       }
       touchStartX.current = null;
+      touchStartY.current = null;
     },
     [selectedProject, goTo],
   );
 
   return (
     <section
-      className="relative w-full h-screen overflow-hidden px-6 md:px-10 lg:px-16 flex flex-col justify-center"
+      className="relative w-full min-h-full md:h-full overflow-visible md:overflow-hidden px-6 md:px-10 lg:px-16 pt-24 pb-40 md:py-0 flex flex-col justify-start md:justify-center"
       onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -529,7 +552,7 @@ export default function Projects({ onNavigate }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          className="mb-8 md:mb-10 flex items-end justify-between gap-4"
+          className="mb-6 md:mb-10 flex items-end justify-between gap-4"
         >
           <div>
             <div className="text-[10px] font-mono tracking-[0.3em] text-cyan-400/80 mb-3">
@@ -570,7 +593,7 @@ export default function Projects({ onNavigate }) {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
           <div className="relative w-full aspect-[4/3]">
             {/* Borda estática com gradiente — muito mais leve que conic-gradient rotativo */}
             <div className="absolute -inset-[1px] rounded-2xl border border-cyan-400/30 shadow-[0_0_30px_rgba(34,211,238,0.12),inset_0_0_30px_rgba(34,211,238,0.04)]" />
@@ -628,7 +651,7 @@ export default function Projects({ onNavigate }) {
             </button>
           </div>
 
-          <div className="relative min-h-[280px]">
+          <div className="relative md:min-h-[280px]">
             <AnimatePresence custom={direction} mode="wait" initial={false}>
               <motion.div
                 key={project.id}
@@ -714,7 +737,7 @@ export default function Projects({ onNavigate }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-10 flex items-center gap-3 text-sm text-slate-500"
+          className="mt-8 md:mt-10 flex items-center gap-3 text-sm text-slate-500"
         >
           <span className="font-mono text-cyan-400/60 md:hidden">
             {String(index + 1).padStart(2, "0")} /{" "}
@@ -736,8 +759,28 @@ export default function Projects({ onNavigate }) {
           onClose={() => setSelectedProject(null)}
         />
       )}
-      <ScrollHint />
-      {/* TEMP-TEST */}
+      {/* Espaço reservado acima da navegação inferior no mobile: o
+          indicador fica nessa faixa, sem cobrir a descrição, e some
+          quando a rolagem começa. O pb-40 da seção garante que o fim
+          do conteúdo também pare nessa área livre. */}
+      <AnimatePresence>
+        {showScrollCue && !selectedProject && (
+          <motion.div
+            key="scroll-cue"
+            initial={{ opacity: 0, x: "-50%", y: 8 }}
+            animate={{ opacity: 1, x: "-50%", y: 0 }}
+            exit={{ opacity: 0, x: "-50%", y: 8 }}
+            transition={{ duration: 0.3 }}
+            aria-hidden="true"
+            className="md:hidden pointer-events-none fixed left-1/2 bottom-24 z-30 flex items-center gap-2 rounded-full border border-cyan-400/30 bg-[#020617]/85 backdrop-blur-md px-4 py-2 shadow-[0_8px_30px_rgba(2,6,23,0.6)]"
+          >
+            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-cyan-200">
+              {t("projects.scrollHint")}
+            </span>
+            <ChevronDown className="w-4 h-4 text-cyan-300 animate-bounce" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
