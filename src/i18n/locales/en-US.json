@@ -157,6 +157,7 @@
     "code": "Code",
     "details": "View details",
     "seeExperience": "View experience →",
+    "scrollHint": "Scroll to see the description",
     "closeModal": "Close details",
     "prevProject": "Previous project",
     "nextProject": "Next project",
