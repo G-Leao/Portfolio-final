@@ -620,7 +620,7 @@ export default function EasterEgg({ onNavigate }) {
             <div className="master-tabs">
               {ARQUIVO.map((x) => (
                 <button key={x.id} type="button" aria-pressed={aba === x.id} onClick={() => setAba(x.id)} className="master-tab">
-                  {x.id === "fabiane" ? "Special person" : x.id[0].toUpperCase() + x.id.slice(1)}
+                  {x.id === "fabiane" ? "Special person" : x.id === "judo" ? "Judô" : x.id[0].toUpperCase() + x.id.slice(1)}
                 </button>
               ))}
             </div>
@@ -640,7 +640,7 @@ export default function EasterEgg({ onNavigate }) {
                       <div className="master-grid">
                         {itens.map(([nome, txt, id]) => (
                           <article key={nome} className="master-card">
-                            {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="lazy" className="master-photo" />}
+                            {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="lazy" className={`master-photo${id?.startsWith("judo-") ? " master-photo-judo" : ""}`} />}
                             <h4 className="master-card-title">{tr(nome, emIngles)}</h4>
                             {txt && <p className="master-card-body">{tr(txt, emIngles)}</p>}
                           </article>
