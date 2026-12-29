@@ -23,16 +23,12 @@ import {
   Cadastro,
   login,
 } from "../assets/img/logos-sem-oficial.js";
+import { Equinos, IronLog, Lumen } from "../assets/img/logos-escolhidas.js";
 
 // Logo oficial de cada projeto, direto do repositorio ou do site do produto.
 const WatchHub =
   "https://raw.githubusercontent.com/G-Leao/watch-hub/main/src/assets/logoWATCH.png";
 const Finanly = "https://finan-ly.vercel.app/icon-v2-512.png";
-const Equinos = "https://equinos-xi.vercel.app/icons/icon-512.png";
-const IronLog =
-  "https://raw.githubusercontent.com/G-Leao/ironlog/main/frontend/public/icon-512.png";
-const Lumen =
-  "https://raw.githubusercontent.com/G-Leao/LuMen/main/assets/icon-512.png";
 const Dashboard =
   "https://github-dev-dashboard-one.vercel.app/icons/icon-512.png";
 const Advocacia =
