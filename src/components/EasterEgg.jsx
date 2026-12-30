@@ -3,11 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Crown, Flame, Heart, Sparkles } from "lucide-react";
 import { downloadResume } from "@/lib/downloadResume";
 import { ARQUIVO, foto, tr } from "@/data/mestre";
+import Cubos from "@/components/Cubos";
 import TerminalDisciplina from "@/components/TerminalDisciplina";
 
 const SENHA = "leao";
 const KONAMI = "arrowup,arrowup,arrowdown,arrowdown,arrowleft,arrowright,arrowleft,arrowright,b,a";
-const SEGREDOS = ["terminal", "disciplina", "retro", "mestre"];
+const SEGREDOS = ["terminal", "disciplina", "retro", "treino", "distancia", "mestre"];
 const semAcento = (valor) => valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const movimentoReduzido = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -203,6 +204,8 @@ export default function EasterEgg({ onNavigate }) {
   const registrarSegredo = useCallback(
     (id) => {
       if (segredosRef.current.includes(id)) return SEGREDOS.length - segredosRef.current.length;
+      document.documentElement.classList.add("bug");
+      window.setTimeout(() => document.documentElement.classList.remove("bug"), 1000);
       const novos = [...segredosRef.current, id];
       segredosRef.current = novos;
       setSegredos(novos);
@@ -220,7 +223,6 @@ export default function EasterEgg({ onNavigate }) {
   const abrir = useCallback(() => {
     focoAnterior.current = document.activeElement;
     setDesperto(true);
-    setDisciplina(true);
     registrarSegredo("terminal");
     setLinhas([
       t("easterEgg.welcome"),
@@ -265,7 +267,6 @@ export default function EasterEgg({ onNavigate }) {
 
   useEffect(() => {
     const naLogo = () => {
-      setDisciplina(true);
       registrarSegredo("disciplina");
     };
     window.addEventListener("leao:logo", naLogo);
@@ -351,6 +352,8 @@ export default function EasterEgg({ onNavigate }) {
       disciplina: t("easterEgg.secretDiscipline"),
       retro: t("easterEgg.secretRetro"),
       mestre: t("easterEgg.secretMaster"),
+      treino: emIngles ? "Training room" : "Sala de treino",
+      distancia: emIngles ? "Long distance" : "Longa distância",
     };
     const lista = SEGREDOS.map((id) => `${segredosRef.current.includes(id) ? "[x]" : "[ ]"} ${nomes[id]}`).join("\n");
     return `${t("easterEgg.secretsProgress", { n: segredosRef.current.length, total: SEGREDOS.length })}\n${lista}`;
@@ -370,9 +373,13 @@ export default function EasterEgg({ onNavigate }) {
       setSegredos([]);
       saida = t("easterEgg.secretsReset");
     }
+    if (["21km", "21k", "21 km"].includes(cmd)) {
+      registrarSegredo("distancia");
+      saida = emIngles ? "21 km: one step at a time. Secret found." : "21 km: um passo de cada vez. Segredo encontrado.";
+    }
     if (["mestre", "master"].includes(cmd)) {
       const jaCompleta = segredosRef.current.length >= SEGREDOS.length;
-      const faltam = segredosRef.current.filter((x) => x !== "mestre").length >= 3 ? registrarSegredo("mestre") : 1;
+      const faltam = segredosRef.current.filter((x) => x !== "mestre").length >= SEGREDOS.length - 1 ? registrarSegredo("mestre") : 1;
       if (faltam === 0) {
         // Se a caça já estava completa, abre direto. Se completou agora,
         // a celebração das partículas abre o painel ao terminar.
@@ -383,16 +390,15 @@ export default function EasterEgg({ onNavigate }) {
       }
     }
     if (["inspiracoes", "inspiracao", "inspirations", "inspiration"].includes(cmd)) {
-      setDisciplina(true);
       saida = t("easterEgg.inspirations");
     }
     if (["goggins", "stay hard", "stayhard"].includes(cmd)) {
-      setDisciplina(true);
       saida = t("easterEgg.goggins");
     }
     if (cmd === "disciplina" || cmd === "discipline") {
       setAberto(false);
       setTreino(true);
+      registrarSegredo("treino");
       saida = t("easterEgg.discipline");
     }
     if (["normal", "padrao", "default"].includes(cmd)) {
@@ -440,8 +446,8 @@ export default function EasterEgg({ onNavigate }) {
     if (cmd === "retro") saida = emIngles ? "No shortcuts. Old gamers know the way." : "Sem atalho. Gamer antigo sabe o caminho.";
     if (cmd === "pistas" || cmd === "hints") {
       saida = emIngles
-        ? "1. You're already here.\n2. A logo hides energy (Experience).\n3. Up, up, down, down... On a phone, hold my name.\n4. Find three, then call the master."
-        : "1. Você já está nele.\n2. Uma logo guarda energia (Experiência).\n3. Cima, cima, baixo, baixo... No celular, segure meu nome.\n4. Ache três e chame o mestre.";
+        ? "1. You're already here.\n2. A logo hides energy (Experience).\n3. Up, up, down, down... On a phone, hold my name.\n4. Some word opens a training room.\\n5. My longest run is also a command.\\n6. Find five, then call the master."
+        : "1. Você já está nele.\n2. Uma logo guarda energia (Experiência).\n3. Cima, cima, baixo, baixo... No celular, segure meu nome.\n4. Uma palavra abre a sala de treino.\\n5. Minha maior corrida também é um comando.\\n6. Ache cinco e chame o mestre.";
     }
     if (cmd === "desafio" || cmd === "challenge") {
       const lista = emIngles
@@ -459,7 +465,7 @@ export default function EasterEgg({ onNavigate }) {
   };
 
 
-  const comandosRapidos = (emIngles ? ["help", "discipline", "normal", "hints", "secrets", "challenge", "exit"] : ["ajuda", "disciplina", "normal", "pistas", "segredos", "desafio", "sair"])
+  const comandosRapidos = (emIngles ? ["help", "normal", "hints", "secrets", "challenge", "exit"] : ["ajuda", "normal", "pistas", "segredos", "desafio", "sair"])
     .map((c) => ({ rotulo: c, comando: c }));
 
   return (
@@ -528,6 +534,7 @@ export default function EasterEgg({ onNavigate }) {
         />
       )}
 
+      {mestreLiberado && <Cubos grade />}
       <TerminalDisciplina
         aberto={treino}
         aoFechar={() => {
@@ -547,7 +554,7 @@ export default function EasterEgg({ onNavigate }) {
             onKeyDown={(e) => prenderFoco(e, dialogo, fechar)}
             className={`terminal-cheio font-mono text-sm ${disciplina ? "text-amber-100" : "text-cyan-200"}`}
           >
-            <div className="blocos" aria-hidden="true">{Array.from({ length: 14 }, (_, n) => <i key={n} style={{ left: `${(n * 37) % 100}%`, width: 14 + (n % 4) * 14, height: 14 + (n % 4) * 14, animationDuration: `${9 + (n % 5) * 3}s`, animationDelay: `-${n * 1.7}s` }} />)}</div>
+            <Cubos />
             <div className={`mb-3 flex items-center justify-between gap-3 ${disciplina ? "text-amber-500" : "text-slate-500"}`}>
               <span id="terminal-secreto-titulo" className="flex items-center gap-2">
                 <Flame className="h-4 w-4" aria-hidden="true" />
