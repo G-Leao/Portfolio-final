@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Terminal secreto com partículas azuis formando um leão">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#020617"/><stop offset=".6" stop-color="#082f49"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#67e8f9" stop-opacity=".9"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="26" fill="url(#bg)"/>
+  <circle cx="880" cy="160" r="150" fill="url(#glow)" opacity=".35"><animate attributeName="r" values="125;160;125" dur="4s" repeatCount="indefinite"/></circle>
+  <rect x="56" y="48" width="610" height="224" rx="18" fill="#020617" fill-opacity=".72" stroke="#164e63" stroke-width="2"/>
+  <circle cx="88" cy="78" r="7" fill="#f87171"/><circle cx="114" cy="78" r="7" fill="#fbbf24"/><circle cx="140" cy="78" r="7" fill="#34d399"/>
+  <g font-family="Consolas, monospace" font-size="25">
+    <text x="84" y="132" fill="#67e8f9">gustavo@portfolio:~$</text>
+    <text x="84" y="178" fill="#f8fafc">segredo encontrado</text>
+    <text x="84" y="224" fill="#93c5fd">4 de 4 desbloqueia o arquivo</text>
+    <rect x="84" y="242" width="14" height="24" fill="#67e8f9"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+  </g>
+  <g fill="#7dd3fc">
+    <circle cx="880" cy="70" r="5"><animate attributeName="cy" values="70;60;70" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="800" cy="105" r="4"><animate attributeName="cx" values="800;790;800" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="960" cy="105" r="4"><animate attributeName="cx" values="960;972;960" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="770" cy="170" r="5"><animate attributeName="cy" values="170;182;170" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="990" cy="170" r="5"><animate attributeName="cy" values="170;158;170" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="240" r="4"><animate attributeName="cy" values="240;230;240" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="940" cy="240" r="4"><animate attributeName="cy" values="240;250;240" dur="2.8s" repeatCount="indefinite"/></circle>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M880 62 L942 92 L982 160 L948 238 L880 268 L812 238 L778 160 L818 92 Z" stroke-dasharray="12 14"><animate attributeName="stroke-dashoffset" from="260" to="0" dur="6s" repeatCount="indefinite"/></path>
+    <path d="M826 132 Q852 116 868 134 M892 134 Q908 116 934 132"/>
+    <path d="M880 158 L862 190 Q880 204 898 190 L880 158 M880 204 V224 M880 224 Q862 240 842 228 M880 224 Q898 240 918 228"/>
+  </g>
+  <circle cx="848" cy="146" r="6" fill="#e0f2fe"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle>
+  <circle cx="912" cy="146" r="6" fill="#e0f2fe"><animate attributeName="r" values="8;5;8" dur="2s" repeatCount="indefinite"/></circle>
+</svg>
