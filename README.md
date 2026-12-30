@@ -2,20 +2,22 @@
 
 <img src="assets/banner.svg" alt="Gustavo Leão Mota, desenvolvedor full-stack e estudante de Engenharia de Software" width="100%" />
 
-Construo aplicações web completas, da interface ao banco de dados.<br />
+Desenvolvedor full-stack. Este portfólio é uma aplicação front-end; nos meus projetos também construo back-end e banco de dados.<br />
 Ponta Grossa, PR · Buscando **estágio ou vaga júnior**, presencial ou remoto
 
 [![Portfólio](https://img.shields.io/badge/Portfólio-ao_vivo-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://gustavol.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-conectar-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/gustavo-leaodev)
 [![E-mail](https://img.shields.io/badge/E--mail-falar_comigo-0891b2?style=for-the-badge&logo=gmail&logoColor=white)](mailto:Dev.g.leao@gmail.com)
 
-![React](https://img.shields.io/badge/React-20232a?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-0f172a?logo=tailwindcss)
+**Stack deste portfólio:**
 
-[Projetos](#projetos-em-destaque) · [Stack](#stack) · [Como trabalho](#como-eu-trabalho) · [Rodar localmente](#rodando-localmente) · [Contato](#contato)
+![React](https://img.shields.io/badge/React-20232a?logo=react)
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0f172a?logo=tailwindcss)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055ff?logo=framer&logoColor=white)
+
+[Projetos](#projetos-em-destaque) · [Minha stack principal](#minha-stack-principal) · [Como trabalho](#como-eu-trabalho) · [Rodar localmente](#rodando-localmente) · [Contato](#contato)
 
 </div>
 
@@ -23,11 +25,16 @@ Ponta Grossa, PR · Buscando **estágio ou vaga júnior**, presencial ou remoto
 
 ## Este portfólio
 
-- **Navegação em cubo 3D** entre as seções.
-- **Bilíngue**: português e inglês.
-- **Mapa de domínio técnico** por níveis qualitativos, sem percentuais inventados.
-- **Terminal de contato** e currículo para baixar.
-- **Alguns segredos** para quem gosta de procurar.
+Aplicação front-end em React e JavaScript, sem back-end e sem banco de dados próprios. Node.js e PostgreSQL fazem parte da minha stack principal em outros projetos, não deste site.
+
+- **Navegação em cubo 3D** entre Início, Sobre, Projetos, Experiência e Contato, com navegação flutuante e uso pensado para o celular.
+- **Bilíngue**: português e inglês, com i18next.
+- **17 projetos** em carrossel, com logo de cada projeto, descrição, tecnologias, demo e código quando públicos.
+- **Mapa orbital de habilidades** na seção Sobre, por categoria e nível qualitativo, sem percentuais inventados, ligado aos projetos onde cada tecnologia foi usada.
+- **Anel de certificações** e trajetória na seção de Experiência.
+- **Terminal de contato**, e-mail copiável e currículo para baixar.
+- **Partículas e animações** com Framer Motion, respeitando quem prefere menos movimento.
+- **Caça a quatro segredos**: terminal secreto, tema retrô, terminal de disciplina com frases e um arquivo escondido liberado ao completar a caça. O progresso zera ao atualizar a página.
 
 <img src="assets/divisor.svg" alt="" width="100%" />
 
@@ -59,17 +66,30 @@ Ponta Grossa, PR · Buscando **estágio ou vaga júnior**, presencial ou remoto
 
 <img src="assets/divisor.svg" alt="" width="100%" />
 
-## Stack
+## Minha stack principal
 
-| Área | Tecnologias |
+Esta é a mesma lista do mapa orbital de habilidades do site, com o nível real de cada tecnologia. Base sólida é uso recorrente em vários projetos. Em prática é tecnologia já usada em projeto real, ganhando profundidade. Em estudo é aprendizado ativo ou uso inicial e acadêmico.
+
+| Área | Base sólida | Em prática em projetos | Em estudo |
+| --- | --- | --- | --- |
+| **Linguagens** | JavaScript (ES6+) | TypeScript, Python | Java, C, C++ |
+| **Front-end** | React, HTML5, CSS3, Responsividade e Mobile First | Tailwind CSS, Vite, Lucide React, TanStack Query, Canvas 2D, WebGL2, GLSL |  |
+| **Back-end** |  | Node.js, Express, FastAPI, APIs REST, autenticação e sessões, Google Gemini | Spring Boot |
+| **Dados** |  | PostgreSQL, Prisma ORM, modelagem e migrations, Flyway, integração com APIs, manipulação de dados |  |
+| **Ferramentas** |  | Git, GitHub, VS Code, Docker Compose, GitHub Actions, testes automatizados, Vercel | Figma |
+
+Java com Spring Boot aparece como estudo e prática no IRON.LOG, sem chamar de domínio. Também uso Render e Neon no deploy de projetos, como está nas demos acima.
+
+### Stack deste portfólio
+
+| Parte | Tecnologias |
 | --- | --- |
-| **Front-end** | React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite |
-| **Back-end** | Node.js, Express, APIs REST, JWT, validação de dados |
-| **Banco de dados** | PostgreSQL com Prisma |
-| **Ferramentas e deploy** | Git, GitHub, Docker, Vercel, Render, Neon |
-| **Em estudo e prática** | Java com Spring Boot, Python com FastAPI |
+| **Interface** | React 18, JavaScript, HTML5, CSS3, Tailwind CSS 3, Framer Motion, Lucide React e React Icons |
+| **Navegação e idiomas** | React Router e i18next, em português e inglês |
+| **Build e qualidade** | Vite 6, ESLint e verificação de tipos com jsconfig |
+| **Deploy** | Vercel |
 
-Java e Python aparecem pelo nível real em que estou, sem chamar de domínio.
+Este site não tem servidor próprio nem banco de dados. Quando um projeto meu usa Node.js, Express, PostgreSQL ou Prisma, isso está indicado na descrição daquele projeto.
 
 <img src="assets/divisor.svg" alt="" width="100%" />
 
