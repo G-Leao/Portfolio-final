@@ -24,7 +24,7 @@ O site é bilíngue em português e inglês, tem navegação em cubo 3D, mapa de
 - **Finan.ly**: finanças pessoais com importação de extrato em PDF, categorização com confiança por linha e análise com IA. [Demo](https://finan-ly.vercel.app/) · [Código](https://github.com/G-Leao/Finan.ly)
 - **CRM de Vendas**: gestão comercial com clientes, atendimentos, oportunidades, vendas, metas, agenda e relatórios. A conta demo pública é `demo@crmvendas.dev` com a senha `Demo@2026`. [Demo](https://crm-vendas-virid.vercel.app/) · [Código](https://github.com/G-Leao/Crm-Vendas)
 - **Equinos**: análise de cavalos por fotografia com IA de visão, em piloto com um cliente. O repositório é privado e eu apresento o projeto em entrevista.
-- **WatchHub**: acervo de relógios com 186 referências de 65 manufaturas e 169 fotos oficiais, busca com sugestões, filtros e comparador. [Demo](https://watch-hub-nine.vercel.app/) · [Código](https://github.com/G-Leao/watch-hub)
+- **WatchHub**: acervo de relógios com 186 referências de 65 manufaturas e 184 fotos oficiais, busca com sugestões, filtros e comparador. [Demo](https://watch-hub-nine.vercel.app/) · [Código](https://github.com/G-Leao/watch-hub)
 - **GitHub Dev Dashboard**: análise e comparação de perfis do GitHub, com opinião da IA quando configurada, resumo honesto sem IA e exportação da comparação em Markdown. [Demo](https://github-dev-dashboard-one.vercel.app/) · [Código](https://github.com/G-Leao/Github-Dev-dashboard)
 
 ## Produtos e ferramentas recentes
@@ -62,6 +62,22 @@ Scripts disponíveis: `npm run build` para produção, `npm run lint`, `npm run 
 - E-mail: Dev.g.leao@gmail.com
 - LinkedIn: https://www.linkedin.com/in/gustavo-leaodev
 - GitHub: https://github.com/G-Leao
+
+<!-- Quem lê o código fonte também merece uma pista: o nome no canto do site guarda um segredo. -->
+
+<details>
+  <summary>Nota de rodapé que quase ninguém abre</summary>
+
+  <br />
+
+  <p align="center">
+    <img src="assets/readme-segredo.svg" alt="Terminal secreto com partículas azuis formando um leão" width="100%" />
+  </p>
+
+  Você achou a primeira pista. No site, toque cinco vezes no meu nome no canto da tela, ou digite a palavra certa fora de qualquer campo de texto. O terminal que abre guarda uma caça com quatro segredos. Quem completa os quatro libera o arquivo escondido, e quem digita `disciplina` no terminal encontra outro caminho, com frases que me empurram para frente.
+
+  O progresso zera quando a página atualiza. A graça é caçar de novo.
+</details>
 
 ## Licença
 
