@@ -146,14 +146,13 @@ const PROJECTS = [
     id: "cadastro",
     tech: ["HTML", "CSS", "JavaScript"],
     image: Cadastro,
-    github: "https://github.com/G-Leao/pagina-de-cadastro",
     live: "https://pagina-de-cadastro-nu.vercel.app/",
   },
   {
     id: "login",
     tech: ["HTML", "CSS", "JavaScript"],
     image: login,
-    github: "https://github.com/G-Leao/login",
+    github: "https://github.com/G-Leao/login-page",
     live: "https://login-page-eight-blush.vercel.app/",
   },
 ];
