@@ -34,7 +34,7 @@ Aplicação front-end em React e JavaScript, sem back-end e sem banco de dados p
 - **Anel de certificações** e trajetória na seção de Experiência.
 - **Terminal de contato**, e-mail copiável e currículo para baixar.
 - **Partículas e animações** com Framer Motion, respeitando quem prefere menos movimento.
-- **Caça a quatro segredos**: terminal secreto, tema retrô, terminal de disciplina com frases e um arquivo escondido liberado ao completar a caça. O progresso zera ao atualizar a página.
+- **Caça a seis segredos**: terminal secreto, energia da logo, tema retrô, sala de treino, longa distância e um arquivo escondido liberado ao completar a caça. O progresso zera ao atualizar a página.
 
 <img src="assets/divisor.svg" alt="" width="100%" />
 
@@ -134,7 +134,7 @@ Tem uma vaga ou um projeto? **[Dev.g.leao@gmail.com](mailto:Dev.g.leao@gmail.com
 
 Você achou a primeira pista. No site, toque cinco vezes no meu nome no canto da tela, ou digite a palavra certa fora de qualquer campo de texto.
 
-O terminal abre uma caça com **quatro segredos**. Complete os quatro para liberar o arquivo escondido. E no mesmo terminal, quem digita `disciplina` encontra outro caminho, com frases que me empurram para frente.
+O terminal abre uma caça com **seis segredos**. Complete os seis para liberar o arquivo escondido. E no mesmo terminal, quem digita `disciplina` encontra outro caminho, com frases que me empurram para frente.
 
 O progresso zera quando a página atualiza. A graça é caçar de novo.
 
