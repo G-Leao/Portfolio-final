@@ -210,7 +210,7 @@ export default function EasterEgg({ onNavigate }) {
       segredosRef.current = novos;
       setSegredos(novos);
       if (novos.length >= SEGREDOS.length) {
-        mostrarAviso(t("easterEgg.masterUnlocked"));
+        mostrarAviso(t("easterEgg.masterUnlocked", { n: novos.length, total: SEGREDOS.length }));
         window.setTimeout(celebrar, 350);
       } else {
         mostrarAviso(t("easterEgg.secretFound", { n: novos.length, total: SEGREDOS.length }));
@@ -534,7 +534,7 @@ export default function EasterEgg({ onNavigate }) {
         />
       )}
 
-      {mestreLiberado && <Cubos grade />}
+      {mestreLiberado && !mestreAberto && !aberto && <Cubos grade />}
       <TerminalDisciplina
         aberto={treino}
         aoFechar={() => {
@@ -656,7 +656,7 @@ export default function EasterEgg({ onNavigate }) {
                       <div className="master-grid">
                         {itens.map(([nome, txt, id, cita]) => (
                           <article key={nome} className="master-card">
-                            {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="lazy" className={`master-photo${id?.startsWith("judo-") ? " master-photo-judo" : ""}`} />}
+                            {id && foto(id) && <img src={foto(id)} alt={tr(nome, emIngles)} loading="eager" decoding="async" width="554" height="416" className={`master-photo${id?.startsWith("judo-") ? " master-photo-judo" : ""}`} />}
                             <h4 className="master-card-title">{tr(nome, emIngles)}</h4>
                             {txt && <p className="master-card-body">{tr(txt, emIngles)}</p>}
                             {cita && <p className="master-card-body archive-quote">{cita}</p>}
