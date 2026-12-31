@@ -39,6 +39,8 @@ export const ARQUIVO = [
       ["Togi", "", "togi", "Factually, I could."],
       ["Renato Garcia", "", "renato", "Seja rico daquilo que o dinheiro não compra."],
       ["Alfredo Neto, CEO Ironberg Brasil", "", "alfredo", "Ninguém chega longe sozinho; tenha a coragem de colocar do seu lado gente melhor que você, porque quem anda com os melhores acaba crescendo junto."],
+      ["Joshiro Maruyama", "2× campeão mundial (2019, 2021)|2× World Champion (2019, 2021)", "maruyama"],
+      ["Shohei Ono", "2× campeão olímpico (2016, 2021) e 3× campeão mundial (2013, 2015, 2019)|2× Olympic Champion (2016, 2021) and 3× World Champion (2013, 2015, 2019)", "ono"],
     ]],
   ] },
   { id: "achievements", grupos: [
